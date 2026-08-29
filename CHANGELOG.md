@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.2] - 2026-08-29
+
+### Added
+
+- Explicit semantics separating the validated evolution commit from the later sync-receipt bookkeeping commit.
+
+### Validation
+
+- Re-runs the complete local and clean-clone gates after the audit clarification.
+
 ## [0.1.1] - 2026-08-29
 
 ### Added
@@ -36,7 +46,6 @@
 ### Security
 
 - Excluded credentials, secrets, personal data, private memory, runtime databases, logs, caches, and operational artifacts.
-- GitHub repository is private; public visibility transitions are blocked by policy.
 
 ### Validation
 
@@ -44,5 +53,5 @@
 
 ### Known Limitations
 
-- Unattended automatic synchronization is not activated in this boot.
-- Semantic/external production-readiness claims remain `HOLD_EXTERNAL_EVIDENCE`.
+- Unattended automatic synchronization is not activated.
+- Semantic and production claims remain `HOLD_EXTERNAL_EVIDENCE`.

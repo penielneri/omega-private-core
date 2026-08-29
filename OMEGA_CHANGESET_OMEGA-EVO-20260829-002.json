@@ -1,0 +1,22 @@
+{
+  "evolution_id": "OMEGA-EVO-20260829-002",
+  "category": "EVIDENCE_TRACEABILITY",
+  "component": "evolution-vs-receipt-commit-semantics",
+  "version_before": "0.1.1",
+  "version_after": "0.1.2",
+  "description": "Explicitly distinguishes the validated evolution commit from the later receipt bookkeeping commit.",
+  "rationale": "Independent audit identified an ambiguity because the receipt commit necessarily follows the evolution commit; explicit semantics remove that ambiguity without self-referential hashes.",
+  "files_changed": ["docs/evolution/COMMIT_SEMANTICS.md", "OMEGA_VERSION", "OMEGA_VERSION_MANIFEST.json", "OMEGA_GITHUB_SYNC_STATE.json", "CHANGELOG.md"],
+  "capabilities_added": ["explicit-evolution-vs-receipt-commit-semantics"],
+  "capabilities_modified": ["sync-metadata-traceability"],
+  "capabilities_removed": [],
+  "security_impact": "none",
+  "privacy_impact": "none; scans remain required",
+  "performance_impact": "none",
+  "compatibility_impact": "metadata/documentation only",
+  "migration_required": false,
+  "rollback_available": true,
+  "tests": {"runtime_core": 47, "plugin": 17, "audit_core": 29, "controls": 4},
+  "evidence": ["independent audit finding addressed", "local gates pending final rerun", "remote clean clone inherited from 0.1.1"],
+  "status": "READY_FOR_SYNC"
+}
