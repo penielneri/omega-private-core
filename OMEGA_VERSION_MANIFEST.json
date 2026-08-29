@@ -8,10 +8,10 @@
   "capabilities_added": ["clean-clone-post-push-validation-receipt"],
   "capabilities_modified": ["environment-independent-plugin-test-contract"],
   "capabilities_removed": [],
-  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4",
+  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4;REMOTE_CI_PASS;CLEAN_CLONE_PASS",
   "security_status": "PASS_CONFIRMED0_LIKELY0",
   "privacy_status": "PASS",
-  "validation_status": "READY_FOR_SYNC",
-  "git_commit": null,
+  "validation_status": "POST_PUSH_VALIDATED",
+  "git_commit": "916d806375538ffcc207006257318912a6136b41",
   "known_limitations": ["automatic unattended sync not activated", "semantic and production claims remain HOLD", "external MCP loader tests require Hermes host runtime"]
 }

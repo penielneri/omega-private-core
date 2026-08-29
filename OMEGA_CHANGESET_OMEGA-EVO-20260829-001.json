@@ -17,6 +17,6 @@
   "migration_required": false,
   "rollback_available": true,
   "tests": {"runtime_core": 47, "plugin": 17, "audit_core": 29, "controls": 4},
-  "evidence": ["local tests passed", "remote CI passed on 0.1.0 baseline", "clean-clone validator passed on 0.1.0 baseline"],
-  "status": "READY_FOR_SYNC"
+  "evidence": ["local tests passed", "remote CI passed on 0.1.0 baseline", "clean-clone validator passed on 0.1.0 baseline", "canary commit pushed privately", "post-push clean-clone validator passed"],
+  "status": "POST_PUSH_VALIDATED"
 }
