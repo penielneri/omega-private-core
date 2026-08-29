@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 from unittest.mock import patch
 
 
@@ -49,7 +49,8 @@ class OmegaPluginRegistrationTests(unittest.TestCase):
             previous = os.environ.get("HERMES_HOME")
             os.environ["HERMES_HOME"] = environmental_tmp
             try:
-                with patch("hermes_constants.get_hermes_home", return_value=expected_tmp):
+                fake_constants = SimpleNamespace(get_hermes_home=lambda: expected_tmp)
+                with patch.dict(sys.modules, {"hermes_constants": fake_constants}):
                     plugin = load_plugin()
                     self.assertEqual(plugin._active_home(), Path(expected_tmp).resolve())
             finally:

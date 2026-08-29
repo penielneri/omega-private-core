@@ -49,8 +49,8 @@
     },
     {
       "path": "tests/test_plugin.py",
-      "bytes": 8806,
-      "sha256": "cac0b3f5f6c5ae1dada18ef4baed3b00449e23f477745669b121df6da83e200f"
+      "bytes": 8903,
+      "sha256": "777a2ab14127e11295a37621c200cd069ee980dc6ae5708913b71a87f67ea0e9"
     },
     {
       "path": "tests/test_security.py",
