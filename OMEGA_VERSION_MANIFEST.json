@@ -8,10 +8,10 @@
   "capabilities_added": ["explicit-evolution-vs-receipt-commit-semantics"],
   "capabilities_modified": ["sync-metadata-traceability"],
   "capabilities_removed": [],
-  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4;REMOTE_CI_PASS;CLEAN_CLONE_PASS",
+  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4;REMOTE_CLEAN_CLONE_PASS",
   "security_status": "PASS_CONFIRMED0_LIKELY0",
   "privacy_status": "PASS",
-  "validation_status": "READY_FOR_SYNC",
-  "git_commit": null,
+  "validation_status": "POST_PUSH_VALIDATED",
+  "git_commit": "48f5699ce70fbdf123c34933f0db8008aefd746a",
   "known_limitations": ["automatic unattended sync not activated", "semantic and production claims remain HOLD", "external MCP loader tests require Hermes host runtime"]
 }

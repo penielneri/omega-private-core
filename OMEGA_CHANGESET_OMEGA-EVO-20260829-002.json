@@ -17,6 +17,6 @@
   "migration_required": false,
   "rollback_available": true,
   "tests": {"runtime_core": 47, "plugin": 17, "audit_core": 29, "controls": 4},
-  "evidence": ["independent audit finding addressed", "local gates pending final rerun", "remote clean clone inherited from 0.1.1"],
-  "status": "READY_FOR_SYNC"
+  "evidence": ["independent audit finding addressed", "local gates passed", "remote clean clone passed", "evolution commit pushed privately"],
+  "status": "POST_PUSH_VALIDATED"
 }
