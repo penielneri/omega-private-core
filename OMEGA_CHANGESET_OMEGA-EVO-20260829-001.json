@@ -1,0 +1,22 @@
+{
+  "evolution_id": "OMEGA-EVO-20260829-001",
+  "category": "DOCUMENTATION_AND_REPRODUCIBILITY",
+  "component": "governance/post-push-validation",
+  "version_before": "0.1.0",
+  "version_after": "0.1.1",
+  "description": "Added a reproducible clean-clone validator and made plugin tests independent of the installed Hermes package.",
+  "rationale": "The first remote CI run exposed host-only assumptions; this canary closes that reproducibility bottleneck without modifying the live runtime.",
+  "files_changed": ["scripts/post_push_validate.py", "agents/hermes_omega_plugin/__init__.py", "agents/hermes_omega_plugin/tests/test_plugin.py", "agents/hermes_omega_plugin/RELEASE-MANIFEST.json", "tests/runtime-core/test_adapters.py"],
+  "capabilities_added": ["clean-clone-post-push-validation-receipt"],
+  "capabilities_modified": ["environment-independent-plugin-test-contract"],
+  "capabilities_removed": [],
+  "security_impact": "positive: host package is no longer required by mirror tests",
+  "privacy_impact": "none; scans pass",
+  "performance_impact": "test-only",
+  "compatibility_impact": "mirror-only; live runtime untouched",
+  "migration_required": false,
+  "rollback_available": true,
+  "tests": {"runtime_core": 47, "plugin": 17, "audit_core": 29, "controls": 4},
+  "evidence": ["local tests passed", "remote CI passed on 0.1.0 baseline", "clean-clone validator passed on 0.1.0 baseline"],
+  "status": "READY_FOR_SYNC"
+}

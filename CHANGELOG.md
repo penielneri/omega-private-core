@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.1.1] - 2026-08-29
+
+### Added
+
+- Controlled evolution canary with versioned change set and post-push receipt contract.
+
+### Changed
+
+- Plugin tests no longer require the installed Hermes host package.
+- Post-push validation covers core, plugin, audit-core, and privacy/security scans.
+
+### Security
+
+- Publication remains locked to private visibility.
+
+### Validation
+
+- Local gates passed; remote CI and clean-clone post-push validation are recorded by the evolution receipt.
+
+### Known Limitations
+
+- Unattended automatic synchronization is not activated.
+- Semantic/external production capability claims remain `HOLD_EXTERNAL_EVIDENCE`.
+
 ## [0.1.0] - 2026-08-29
 
 ### Added
@@ -21,4 +45,4 @@
 ### Known Limitations
 
 - Unattended automatic synchronization is not activated in this boot.
-- Semantic/external production capability claims remain unvalidated.
+- Semantic/external production-readiness claims remain `HOLD_EXTERNAL_EVIDENCE`.
