@@ -1,0 +1,32 @@
+{
+  "scope": "local HERMES↔GBrain overlay",
+  "filesystem": {
+    "brain_repo": "/opt/data/home/hermes-brain",
+    "brain_repo_mode": "0700",
+    "gbrain_home": "/opt/data/home/.gbrain",
+    "gbrain_home_mode": "0700",
+    "config_mode": "0600",
+    "remote_git": false,
+    "http_mcp": false,
+    "stdio_mcp": true
+  },
+  "secret_policy": {
+    "env_and_auth_excluded_from_backup": true,
+    "brain_gitignore_excludes": [".env", ".env.*", "*.key", "*.token", "*.pem", "*.db", "*.pglite"],
+    "secret_scan": "no credential-like values found in initial imported brain or integration artifacts",
+    "provider_keys_written": false
+  },
+  "trust_boundary": {
+    "mcp_surface": "verbs only",
+    "remote_http": "not enabled",
+    "memory_visibility_default": "explicit per request; imported pages private",
+    "cron_writer": "rejects CANDIDATE, secret-like content, missing provenance, and unsupported statuses",
+    "promotion": "HOLD_EXTERNAL_EVIDENCE"
+  },
+  "known_security_limits": [
+    "PGlite is single-writer; concurrent processes must not open the database directly.",
+    "The pre-existing haesd-oracle MCP now uses a dedicated user-writable venv at /opt/data/venvs/haesd-oracle with mcp 1.29.1; its 3-tool handshake passes.",
+    "No remote authorization boundary was exercised because HTTP MCP was not enabled."
+  ],
+  "status": "PASS_LOCAL_BOUNDARY_WITH_LIMITATIONS"
+}

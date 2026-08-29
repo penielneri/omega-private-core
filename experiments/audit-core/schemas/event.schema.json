@@ -1,0 +1,26 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:hermes-omega:event:1.0.0",
+  "title":"HERMES Event Envelope",
+  "type":"object",
+  "required":["event_id","event_type","run_id","trace_id","source","timestamp","payload","evidence_ids"],
+  "properties":{
+    "event_id":{"type":"string","minLength":1},
+    "event_type":{"type":"string","minLength":1},
+    "run_id":{"type":"string","minLength":1},
+    "trace_id":{"type":"string","minLength":1},
+    "parent_event_id":{"type":["string","null"]},
+    "source":{"type":"string","minLength":1},
+    "module_id":{"type":["string","null"]},
+    "agent_id":{"type":["string","null"]},
+    "architecture_version":{"type":["string","null"]},
+    "prompt_version":{"type":["string","null"]},
+    "model_id":{"type":["string","null"]},
+    "tool_id":{"type":["string","null"]},
+    "timestamp":{"type":"string","minLength":1},
+    "operation_id":{"type":["string","null"]},
+    "payload":{"type":"object"},
+    "evidence_ids":{"type":"array","items":{"type":"string"},"uniqueItems":true}
+  },
+  "additionalProperties":false
+}

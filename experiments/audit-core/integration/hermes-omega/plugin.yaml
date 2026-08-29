@@ -1,0 +1,9 @@
+name: hermes-omega
+version: 0.1.0
+description: "HERMES OMEGA bounded audit and observability runtime; metadata-only, no tools or provider calls."
+author: "HERMES OMEGA maintainers"
+kind: standalone
+provides_hooks:
+  - post_llm_call
+  - on_session_finalize
+  - on_session_reset

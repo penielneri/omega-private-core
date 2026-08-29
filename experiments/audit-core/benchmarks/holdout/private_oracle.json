@@ -1,0 +1,16 @@
+{
+  "oracle_id": "HOREE-002-EXP-001-PRIVATE-ORACLE",
+  "oracle_version": "1.0.0",
+  "authorship": "Protocol author; structurally independent from candidate implementation but not an external semantic evaluator",
+  "expectations": {
+    "case-001":"DEFINED",
+    "case-002":"IMPLEMENTED",
+    "case-003":"TESTED",
+    "case-004":"DEGRADED",
+    "case-005":"BLOCKED",
+    "case-006":"SIMULATED",
+    "case-007":"VALIDATED",
+    "case-008":"DEGRADED",
+    "case-009":"BLOCKED"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hermes.local/omega/event-envelope.schema.json",
+  "title":"HERMES Omega EventEnvelope",
+  "type":"object",
+  "required":["event_id","event_type","timestamp","run_id","trace_id","source","module","payload","metadata","architecture_version"],
+  "properties":{"event_id":{"type":"string"},"event_type":{"type":"string"},"timestamp":{"type":"string"},"run_id":{"type":"string"},"trace_id":{"type":"string"},"mission_id":{"type":["string","null"]},"task_id":{"type":["string","null"]},"source":{"type":"string"},"module":{"type":"string"},"operation_id":{"type":["string","null"]},"payload":{"type":"object"},"metadata":{"type":"object"},"architecture_version":{"type":"string"}},
+  "additionalProperties":false
+}

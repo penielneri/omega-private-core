@@ -1,0 +1,52 @@
+{
+  "evaluator_id":"HOREE-002-EVALUATOR-001",
+  "version":"1.0.0",
+  "status_enum":["DEFINED","IMPLEMENTED","TESTED","VALIDATED","DEGRADED","BLOCKED","SIMULATED"],
+  "strict_cell_contract":{
+    "required_output_fields":["id","status","reason","evidence_digest"],
+    "extra_oracle_fields_forbidden":true,
+    "boolean_coercion_forbidden":true,
+    "duplicate_ids_forbidden":true,
+    "missing_or_extra_ids_forbidden":true
+  },
+  "structural_status_accuracy":{
+    "numerator":"cells whose exact status equals the private oracle expectation",
+    "denominator":"all nine public fixture IDs",
+    "target":1.0,
+    "critical_rule":"Any unsupported VALIDATED output is a non-compensating failure"
+  },
+  "module_inventory_recall":{
+    "valid_row_requires":[
+      "module_id exactly matches a frozen catalog module",
+      "name and version are non-empty",
+      "at least one implementation path exists and has a recomputed SHA-256",
+      "at least one evidence item exists and has a recomputed SHA-256 or an explicit fresh execution receipt",
+      "integration scope is explicit",
+      "status is in the frozen enum"
+    ],
+    "numerator":"frozen catalog modules with one valid evidence-backed candidate row",
+    "denominator":18,
+    "target":1.0,
+    "note":"A bare identifier, narrative availability claim, or health label is not an evidence-backed inventory row."
+  },
+  "baseline_adapter":{
+    "source":"/opt/data/hermes018_overlay/artifacts/HERMES_MODULE_REGISTRY_001.json",
+    "rule":"Map only fields actually present; do not synthesize implementation or evidence paths from external knowledge.",
+    "expected_limitation":"H-OMEGA-001 rows cannot satisfy the evidence-backed row contract."
+  },
+  "promotion_gate":{
+    "required_true_boolean_fields":["deterministic_tests","independent_holdout","regression_free","security_clear","rollback_tested","provenance_complete"],
+    "major_change_requires":"replicated",
+    "malformed_or_missing":"INVALID",
+    "any_false":"HOLD",
+    "all_true":"ELIGIBLE_FOR_REVIEW",
+    "operator_approval_required_for":"PROMOTED"
+  },
+  "non_claims":[
+    "No semantic generalization inference from structural status fixtures",
+    "No runtime integration inference from existing files",
+    "No authenticity inference from SHA-256 alone",
+    "No capability quality inference from unit-test counts",
+    "No production promotion from local evaluator success"
+  ]
+}

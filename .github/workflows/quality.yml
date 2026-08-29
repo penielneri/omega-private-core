@@ -1,0 +1,35 @@
+name: OMEGA sanitized mirror gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install --disable-pip-version-check pytest
+      - name: Run tests
+        run: pytest -q
+      - name: Run plugin tests
+        run: pytest agents/hermes_omega_plugin/tests -q
+      - name: Run audit-core tests
+        run: PYTHONPATH=experiments/audit-core/src pytest experiments/audit-core/tests -q
+      - name: Secret scan
+        run: python scripts/secret_scan.py .
+      - name: PII scan
+        run: python scripts/pii_scan.py .
+      - name: Private-memory scan
+        run: python scripts/private_memory_scan.py .
+      - name: Version check
+        run: python scripts/version.py .

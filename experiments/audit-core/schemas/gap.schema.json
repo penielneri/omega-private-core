@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:hermes-omega:gap:1.0.0",
+  "title":"HERMES Gap Record",
+  "type":"object",
+  "required":["gap_id","description","symptoms","affected_modules","affected_capabilities","evidence_ids","unknown_information","impact","severity","frequency","dependency_centrality","fixability","implementation_cost","risk","expected_gain","complexity","root_cause_hypotheses","status","priority_index","priority_band","priority_semantics"],
+  "properties":{
+    "gap_id":{"type":"string"},"description":{"type":"string"},"symptoms":{"type":"array"},"affected_modules":{"type":"array"},"affected_capabilities":{"type":"array"},"evidence_ids":{"type":"array"},"unknown_information":{"type":"array"},"impact":{"type":"integer","minimum":1,"maximum":5},"severity":{"type":"integer","minimum":1,"maximum":5},"frequency":{"type":"integer","minimum":1,"maximum":5},"dependency_centrality":{"type":"integer","minimum":1,"maximum":5},"fixability":{"type":"integer","minimum":1,"maximum":5},"implementation_cost":{"type":"integer","minimum":1,"maximum":5},"risk":{"type":"integer","minimum":1,"maximum":5},"expected_gain":{"type":"integer","minimum":1,"maximum":5},"complexity":{"type":"integer","minimum":1,"maximum":5},"root_cause_hypotheses":{"type":"array"},"status":{"type":"string"},"priority_index":{"type":"integer"},"priority_band":{"enum":["HIGH","MEDIUM","LOW"]},"priority_semantics":{"const":"COMPARATIVE_NOT_CALIBRATED"}
+  },
+  "additionalProperties":false
+}

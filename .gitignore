@@ -1,0 +1,42 @@
+# Secrets, credentials, and private data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*
+secret*
+auth.json
+token.json
+
+# Runtime/private state
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+logs/
+*.log
+cache/
+tmp/
+temp/
+sessions/
+runtime/
+private/
+memory-data/
+uploads/
+artifacts/
+reports/
+
+# Tool/build noise
+.git/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+build/
+dist/
+*.egg-info/

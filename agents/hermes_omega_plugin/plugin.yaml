@@ -1,0 +1,12 @@
+name: hermes-omega
+version: 0.1.0
+description: "HERMES OMEGA bounded live mission adapter with metadata-only audit and fail-closed local execution."
+author: "HERMES OMEGA maintainers"
+kind: standalone
+provides_hooks:
+  - pre_llm_call
+  - post_llm_call
+  - api_request_error
+  - on_session_end
+  - on_session_finalize
+  - on_session_reset

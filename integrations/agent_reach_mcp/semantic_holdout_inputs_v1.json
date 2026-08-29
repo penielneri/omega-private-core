@@ -1,0 +1,79 @@
+{
+  "protocol_id": "HERMES-OMEGA-SEMANTIC-HOLDOUT-001",
+  "version": 1,
+  "scope": "public read/search channels only; no credentials or writes",
+  "candidate_tools": ["agent_reach_read_url", "agent_reach_search"],
+  "cases": [
+    {
+      "case_id": "web-python-asyncio-task",
+      "channel": "web",
+      "operation": "read_url",
+      "url": "https://docs.python.org/3/library/asyncio-task.html",
+      "max_chars": 16000
+    },
+    {
+      "case_id": "web-rfc-3986",
+      "channel": "web",
+      "operation": "read_url",
+      "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+      "max_chars": 16000
+    },
+    {
+      "case_id": "rss-hn-frontpage",
+      "channel": "rss",
+      "operation": "read_url",
+      "url": "https://hnrss.org/frontpage",
+      "max_chars": 20000,
+      "limit": 5
+    },
+    {
+      "case_id": "github-requests-read",
+      "channel": "github",
+      "operation": "read_url",
+      "url": "https://github.com/psf/requests",
+      "max_chars": 20000
+    },
+    {
+      "case_id": "github-python-asyncio-search",
+      "channel": "github",
+      "operation": "search",
+      "query": "python asyncio",
+      "limit": 3
+    },
+    {
+      "case_id": "bilibili-python-asyncio-search",
+      "channel": "bilibili",
+      "operation": "search",
+      "query": "Python asyncio",
+      "limit": 3
+    },
+    {
+      "case_id": "v2ex-python-asyncio-search",
+      "channel": "v2ex",
+      "operation": "search",
+      "query": "python asyncio",
+      "limit": 3
+    },
+    {
+      "case_id": "youtube-python-asyncio-search",
+      "channel": "youtube",
+      "operation": "search",
+      "query": "Python asyncio tutorial",
+      "limit": 3
+    },
+    {
+      "case_id": "youtube-bunny-metadata",
+      "channel": "youtube",
+      "operation": "read_url",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "max_chars": 12000
+    },
+    {
+      "case_id": "exa-python-asyncio-search",
+      "channel": "exa_search",
+      "operation": "search",
+      "query": "Python asyncio documentation",
+      "limit": 3
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "repository": "penielneri/omega-private-core",
+  "visibility": "private",
+  "private": true,
+  "publication_lock": true,
+  "source_runtime": "external-live-runtime-not-in-repo",
+  "local_version": "0.1.0",
+  "remote_version": null,
+  "latest_commit": null,
+  "last_successful_sync": null,
+  "pending_evolutions": [],
+  "failed_syncs": [],
+  "security_status": "PASS_CONFIRMED0_LIKELY0_POSSIBLE_REDACTED_CANDIDATES",
+  "privacy_status": "PASS",
+  "reproducibility_status": "PENDING_INITIAL_BOOT",
+  "automatic_evolution_detection": "IMPLEMENTED_NOT_ACTIVE",
+  "automatic_sync": "IMPLEMENTED_NOT_ACTIVE"
+}

@@ -1,0 +1,17 @@
+{
+  "omega_version": "0.1.0",
+  "previous_version": null,
+  "evolution_id": "OMEGA-BOOT-20260829-001",
+  "timestamp": "2026-08-29T00:00:00Z",
+  "source_version": "hermes-omega-runtime-working-tree",
+  "components_changed": ["runtime-core", "hermes-omega-plugin", "agent-reach-mcp", "gbrain-adapter", "audit-core-experiment"],
+  "capabilities_added": ["sanitized-source-mirror", "publication-lock", "evolution-ledger", "guarded-sync"],
+  "capabilities_modified": [],
+  "capabilities_removed": ["live-runtime-data", "private-memory", "operational-databases", "external-effect-smoke-scripts"],
+  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4",
+  "security_status": "PASS_CONFIRMED0_LIKELY0_POSSIBLE_REDACTED_CANDIDATES",
+  "privacy_status": "PASS",
+  "validation_status": "LOCAL_STAGING_VALIDATED",
+  "git_commit": null,
+  "known_limitations": ["automatic unattended sync not activated", "semantic and production claims remain HOLD", "external MCP loader tests require Hermes host runtime"]
+}

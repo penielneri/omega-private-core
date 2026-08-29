@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hermes.local/omega/global-state.schema.json",
+  "title":"HERMES Omega GlobalState",
+  "type":"object",
+  "required":["system_id","runtime_version","architecture_version","status","started_at","updated_at","workspace","resource_usage"],
+  "properties":{"system_id":{"type":"string"},"runtime_version":{"type":"string"},"architecture_version":{"type":"string"},"run_id":{"type":"string"},"trace_id":{"type":"string"},"status":{"type":"string"},"started_at":{"type":"string"},"updated_at":{"type":"string"},"workspace":{"type":"object"},"resource_usage":{"type":"object"},"memory_references":{"type":"array"},"evidence_references":{"type":"array"},"last_checkpoint":{"type":["string","null"]}},
+  "additionalProperties":true
+}

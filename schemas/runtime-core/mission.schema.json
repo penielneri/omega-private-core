@@ -1,0 +1,9 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://hermes.local/omega/mission.schema.json",
+  "title":"HERMES Omega Mission",
+  "type":"object",
+  "required":["mission_id","objective","target_state","status","tasks","success_criteria"],
+  "properties":{"mission_id":{"type":"string"},"objective":{"type":"string"},"target_state":{"type":"string"},"status":{"type":"string"},"tasks":{"type":"array","items":{"type":"string"}},"success_criteria":{"type":"array","items":{"type":"string"}}},
+  "additionalProperties":true
+}

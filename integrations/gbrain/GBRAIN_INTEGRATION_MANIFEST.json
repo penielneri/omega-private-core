@@ -1,0 +1,119 @@
+{
+  "manifest": "GBRAIN_INTEGRATION_MANIFEST",
+  "protocol": "HGCMI-001",
+  "generated_at_utc": "2026-08-24T23:25:43.119791+00:00",
+  "scope": "reversible local overlay sources, tests, reports and command wrappers",
+  "entries": [
+    {
+      "path": "hermes-gbrain-integration/gateway.py",
+      "sha256": "dc6b4b05fc5f59038afdb4561f0896bc4af705d2a79f071284c2610912ada51c",
+      "bytes": 8260
+    },
+    {
+      "path": "hermes-gbrain-integration/request.schema.json",
+      "sha256": "0f04852be47fbcc77f9307bd9f362021e0fa3eb18abda76baf8bf79e4644faa5",
+      "bytes": 1076
+    },
+    {
+      "path": "hermes-gbrain-integration/test_gateway.py",
+      "sha256": "cbfa3746fa841bb48b8ce284b27663bbf7bacc73fc737ced4d724de6216fef8b",
+      "bytes": 1767
+    },
+    {
+      "path": "hermes-gbrain-integration/cron_memory_writer.py",
+      "sha256": "3c334fbb1ca075a69b8776c207059bf3effda0d3164395a379347b3cbb394374",
+      "bytes": 5005
+    },
+    {
+      "path": "hermes-gbrain-integration/health_monitor.py",
+      "sha256": "416cf19b64a14dcc65e3d5047ed70907253d20e2e0260e2121de184a9592f135",
+      "bytes": 2027
+    },
+    {
+      "path": "hermes-gbrain-integration/dream_runner.py",
+      "sha256": "b068c936da106b3154ddccd4c187226e3b4f725ca0f4f4c10668a218f0cf48ac",
+      "bytes": 1311
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_CONFIG_REPORT.json",
+      "sha256": "3fb2bcbb1d073dafc392b02e262e5f6229baf694235a1f8382b13ad4ac42660c",
+      "bytes": 1689
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_SECURITY_REPORT.json",
+      "sha256": "8c9fd2c31ffb2437d1a0ca6d5fc4d16918d29dd481b3dcb20b0dd8b68e7911d2",
+      "bytes": 1384
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_MEMORY_SCHEMA.md",
+      "sha256": "c37ef49c7d9a3fdaf4aa6ba1bc4a19c90ea6f7ad538d9759cd3c47ec2fdfddbd",
+      "bytes": 1552
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_CRON_INTEGRATION_MAP.md",
+      "sha256": "d59e6e9caffe5f4291d56a597a9a95f9e1868b6dfccf8afbcbeec92a7bc85f7f",
+      "bytes": 1302
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_ROLLBACK_PLAN.md",
+      "sha256": "01d7aa5dda21ae2f965b46956afea77be00055a52d122be2d05051920d42976e",
+      "bytes": 1486
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_TEST_REPORT.json",
+      "sha256": "da94ceecdb00ce17571781e8b89d4420aa2ada3b23f9973659cfe0f8ab47a8b2",
+      "bytes": 72650
+    },
+    {
+      "path": "hermes-gbrain-integration/GBRAIN_TEST_CLEANUP.json",
+      "sha256": "03105adaab840cff5f90e021b84db58d77f75932d343eb8b16e9cc42d7633d16",
+      "bytes": 4084
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_BOOT",
+      "sha256": "ab765bdf25495294fdcef10c4c4ec7564f1790827a6df98541ccd90812dd1c7c",
+      "bytes": 483
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_AUDIT",
+      "sha256": "bc9bddd4f6f7a5ba02fb865cffa66f01a1c02e6143529b5b339891a4439173c2",
+      "bytes": 361
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_HEALTH",
+      "sha256": "091a611b5e473fc8592bfa1d8b7e536d4066942e199c0404c88710ce2bf297e2",
+      "bytes": 82
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_MEMORY_TEST",
+      "sha256": "99021730b4e6f9161d2c3e674bcc49fe953d93041442c3b48e0a9a35e6183930",
+      "bytes": 408
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_DREAM",
+      "sha256": "fea61a8c18d0289c3621f901dd65a596aad5891226365975f9c46ea9ada56088",
+      "bytes": 81
+    },
+    {
+      "path": "scripts/HERMES_GBRAIN_EVOLVE",
+      "sha256": "47b7e3aef66b4860723f92d889499906a2552b80e370cc13fee8e20851171229",
+      "bytes": 218
+    },
+    {
+      "path": "scripts/hermes_gbrain_dream.py",
+      "sha256": "b068c936da106b3154ddccd4c187226e3b4f725ca0f4f4c10668a218f0cf48ac",
+      "bytes": 1311
+    },
+    {
+      "path": "scripts/hermes_gbrain_health.py",
+      "sha256": "416cf19b64a14dcc65e3d5047ed70907253d20e2e0260e2121de184a9592f135",
+      "bytes": 2027
+    }
+  ],
+  "excluded": [
+    "HERMES_OMEGA_GBRAIN_INITIALIZATION_REPORT.json (narrative report; excluded to avoid circular narrative/digest scope)",
+    "runtime databases",
+    "credentials",
+    "env files"
+  ]
+}

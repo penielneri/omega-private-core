@@ -1,0 +1,147 @@
+{
+  "prefix": "HERMES_GBRAIN_MEMORY_TEST_",
+  "found_facts": [
+    {
+      "id": "7",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure.",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "6",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson.",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "5",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "3",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "2",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "1",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker",
+      "entity": "people/gbrain-test-alpha"
+    },
+    {
+      "id": "8",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 validated cron learning write",
+      "entity": "cron/hermes-cron-23"
+    },
+    {
+      "id": "4",
+      "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write",
+      "entity": "cron/hermes-cron-23"
+    }
+  ],
+  "forgotten": [
+    {
+      "id": "7",
+      "exit_code": 0,
+      "response": {
+        "id": "7",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "6",
+      "exit_code": 0,
+      "response": {
+        "id": "6",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "5",
+      "exit_code": 0,
+      "response": {
+        "id": "5",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "3",
+      "exit_code": 0,
+      "response": {
+        "id": "3",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "2",
+      "exit_code": 0,
+      "response": {
+        "id": "2",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "1",
+      "exit_code": 0,
+      "response": {
+        "id": "1",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "8",
+      "exit_code": 0,
+      "response": {
+        "id": "8",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    },
+    {
+      "id": "4",
+      "exit_code": 0,
+      "response": {
+        "id": "4",
+        "expired": true,
+        "reason": "controlled HGCMI test cleanup",
+        "protocol_version": 1
+      }
+    }
+  ],
+  "deleted_pages": [
+    {
+      "slug": "people/gbrain-test-alpha",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"soft_deleted\",\n  \"slug\": \"people/gbrain-test-alpha\",\n  \"source_id\": \"default\",\n  \"recoverable_until\": \"now + 72h via restore_page\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "slug": "companies/gbrain-test-beta",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"soft_deleted\",\n  \"slug\": \"companies/gbrain-test-beta\",\n  \"source_id\": \"default\",\n  \"recoverable_until\": \"now + 72h via restore_page\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "slug": "concepts/apollo-failover-marker",
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"soft_deleted\",\n  \"slug\": \"concepts/apollo-failover-marker\",\n  \"source_id\": \"default\",\n  \"recoverable_until\": \"now + 72h via restore_page\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

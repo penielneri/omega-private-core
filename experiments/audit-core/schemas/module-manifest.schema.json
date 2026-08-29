@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:hermes-omega:module-manifest:1.0.0",
+  "title":"HERMES Architecture Manifest Module",
+  "type":"object",
+  "required":["MODULE_ID","MODULE_NAME","PURPOSE","VERSION","DEPENDENCIES","INPUTS","OUTPUTS","PROMPTS","AGENTS","TOOLS","MODELS","MEMORIES","DATABASES","APIS","EVENTS","WORKFLOWS","BENCHMARKS","IMPLEMENTATION_FILES","KNOWN_FAILURES","KNOWN_LIMITATIONS","SECURITY_SCOPE","OBSERVABILITY","CURRENT_STATUS","INTEGRATION_STATUS","EVIDENCE_IDS"],
+  "properties":{
+    "MODULE_ID":{"type":"string"},
+    "MODULE_NAME":{"type":"string"},
+    "PURPOSE":{},"VERSION":{"type":"string"},"DEPENDENCIES":{},"INPUTS":{},"OUTPUTS":{},
+    "PROMPTS":{"type":"array"},"AGENTS":{"type":"array"},"TOOLS":{"type":"array"},"MODELS":{"type":"array"},"MEMORIES":{"type":"array"},"DATABASES":{"type":"array"},"APIS":{"type":"array"},"EVENTS":{"type":"array"},"WORKFLOWS":{"type":"array"},"BENCHMARKS":{"type":"array"},"IMPLEMENTATION_FILES":{"type":"array"},"KNOWN_FAILURES":{"type":"array"},"KNOWN_LIMITATIONS":{"type":"array"},"SECURITY_SCOPE":{"type":"string"},"OBSERVABILITY":{},"CURRENT_STATUS":{"enum":["DEFINED","IMPLEMENTED","TESTED","VALIDATED","DEGRADED","BLOCKED","SIMULATED"]},"INTEGRATION_STATUS":{"type":"string"},"EVIDENCE_IDS":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}

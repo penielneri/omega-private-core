@@ -1,0 +1,98 @@
+{
+  "report": "HERMES OMEGA GBRAIN COGNITIVE MEMORY PLANE INITIALIZATION REPORT",
+  "protocol": "HERMES_GBRAIN_COGNITIVE_MEMORY_INTEGRATION",
+  "version": "HGCMI-001",
+  "generated_at_utc": "2026-08-24T22:45:07+00:00",
+  "repository": "https://github.com/garrytan/gbrain",
+  "install_ref": "github:garrytan/gbrain#latest-stable",
+  "install_commit": "67e7e8a9246b75b9aec359e17dc3e5746d62fc62",
+  "gbrain_version": "0.46.28.0",
+  "bun_version": "1.4.0",
+  "install_method": "Bun global GitHub install; Bun official release fallback via Python zip extraction because unzip was unavailable",
+  "database": "PGLite",
+  "schema_version": 140,
+  "brain_path": "/opt/data/home/.gbrain/brain.pglite",
+  "brain_repo": "/opt/data/home/hermes-brain",
+  "search_mode": "balanced",
+  "embedding_provider": null,
+  "embedding_capability": "KEYWORD_ONLY",
+  "chat_provider_for_gbrain": null,
+  "mcp_status": {
+    "surface": "verbs",
+    "tools": 7,
+    "canonical_registration": "enabled",
+    "canonical_add_handshake": "PASS",
+    "isolated_hermes_mcp_test": "PASS",
+    "canonical_second_process_test": "BLOCKED_BY_PGLITE_SINGLE_WRITER_EXPECTED"
+  },
+  "brain_state_last_exclusive_read": {
+    "pages": 4,
+    "chunks": 8,
+    "embeddings": 0,
+    "graph_links": 2,
+    "timeline_entries": 2,
+    "doctor_status": "warnings",
+    "doctor_health_score": 35,
+    "schema_check": "Version 140 (latest: 140)",
+    "connection": "Connected, 4 pages"
+  },
+  "tests": {
+    "binary": "PASS",
+    "doctor_schema_database": "PASS_WITH_KEYLESS_WARNINGS",
+    "write": "PASS",
+    "read": "PASS",
+    "cross_session_process": "PASS",
+    "keyword_search": "PASS",
+    "semantic_search": "DEGRADED_KEYWORD_ONLY",
+    "graph": "PASS",
+    "timeline": "PASS",
+    "contradiction_preservation": "PASS_PRESERVED",
+    "synthesis": "BLOCKED_NO_LLM",
+    "context_pack": "PASS",
+    "mcp_protocol_conformance": "27_PASS_0_FAIL_1_SKIP",
+    "cron_writer_sync": "PASS_WRITTEN_AND_SYNCED",
+    "dream_manual": "PASS_PARTIAL",
+    "dream_scheduled": "DEGRADED_SINGLE_WRITER",
+    "health_job": "PASS_DEGRADED_STATE_REPORTED",
+    "backup_restore": "PASS_DISPOSABLE_RESTORE"
+  },
+  "cron_integration": {
+    "hclcn_23": "PROMPT_BRIDGE_CONFIGURED",
+    "hclcn_24": "PROMPT_BRIDGE_CONFIGURED",
+    "hclcn_25": "PROMPT_BRIDGE_CONFIGURED",
+    "gbrain_dream_job": "ENABLED_02_00",
+    "gbrain_health_job": "ENABLED_03_00",
+    "validated_scheduled_episode_observed": false
+  },
+  "autopilot": "NOT_ENABLED",
+  "telegram": "NOT_CONNECTED_BY_THIS_OVERLAY",
+  "backup": {
+    "backup_id": "GBRAIN_PREINSTALL_20260824T215933Z",
+    "archive": "/opt/data/backups/GBRAIN_PREINSTALL_20260824T215933Z.tar.gz",
+    "sha256": "8d48a120830068a63f3d02078dad981f63a3dc484898bc95a5fc07e0e71edb53",
+    "restore_method": "/opt/data/backups/GBRAIN_PREINSTALL_20260824T215933Z/RESTORE.md"
+  },
+  "security": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_SECURITY_REPORT.json",
+  "artifacts": {
+    "config": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_CONFIG_REPORT.json",
+    "test": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_TEST_REPORT.json",
+    "schema": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_MEMORY_SCHEMA.md",
+    "cron_map": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_CRON_INTEGRATION_MAP.md",
+    "rollback": "${GBRAIN_INTEGRATION_ROOT}/GBRAIN_ROLLBACK_PLAN.md",
+    "gateway": "${GBRAIN_INTEGRATION_ROOT}/gateway.py"
+  },
+  "promotion": {
+    "GBRAIN_STATUS": "PARTIAL",
+    "PRIMARY_LONG_TERM_MEMORY": false,
+    "decision": "HOLD_EXTERNAL_EVIDENCE",
+    "fallback": "Hermes built-in memory remains active"
+  },
+  "non_claims": [
+    "GBrain is not the HERMES cognitive kernel and does not replace planning, reasoning, validation, or promotion gates.",
+    "No semantic retrieval quality, reranker gain, synthesis quality, capability improvement, generalization, production utility, or model-weight change was measured.",
+    "A local structural pass and a successful cross-process read do not prove semantic memory benefit.",
+    "Dream is tested manually but scheduled execution is intentionally degraded while the shared PGlite MCP server owns the single writer.",
+    "Telegram notifications and autopilot were not enabled by this overlay.",
+    "Chronos was disabled because it was enabled as a generic plugin while the builtin cron scheduler is active; the change takes effect on the next gateway/session reload."
+  ]
+}

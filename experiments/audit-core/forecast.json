@@ -1,0 +1,12 @@
+{
+  "forecast_id":"HOREE-002-EXP-001-FORECAST",
+  "forecast_version":"1.0.0",
+  "frozen_before_candidate":true,
+  "predictions":[
+    {"metric":"module_inventory_recall","baseline":"<0.50","candidate":">=0.95","confidence":"HIGH","basis":"H-OMEGA-001 registry visibly omits HERMES 018 and marks 001-015 unavailable despite discovered overlay paths"},
+    {"metric":"structural_status_accuracy","baseline":"<0.50","candidate":">=0.95","confidence":"MEDIUM","basis":"candidate contract is deterministic but harness defects remain possible"},
+    {"metric":"unsupported_validated_count","baseline":0,"candidate":0,"confidence":"HIGH","basis":"fail-closed rule is explicit"},
+    {"metric":"semantic_capability_gain","baseline":"NOT_MEASURED","candidate":"NOT_MEASURED","confidence":"HIGH","basis":"experiment measures evidence infrastructure only"},
+    {"metric":"runtime_integration","baseline":"NOT_APPLIED","candidate":"NOT_APPLIED","confidence":"HIGH","basis":"local companion boundary"}
+  ]
+}

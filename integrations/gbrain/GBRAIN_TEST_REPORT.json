@@ -1,0 +1,665 @@
+{
+  "test_suite": "HGCMI-001",
+  "generated_at_utc": "2026-08-24T22:28:24.496381+00:00",
+  "marker": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6",
+  "entity": "people/gbrain-test-alpha",
+  "company": "companies/gbrain-test-beta",
+  "results": {
+    "binary": {
+      "status": "PASS",
+      "detail": {
+        "version": {
+          "exit_code": 0,
+          "stdout": "gbrain 0.46.28.0\n",
+          "stderr": ""
+        }
+      }
+    },
+    "database": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "Pages:     6\nChunks:    7\nEmbedded:  0\nLinks:     1\nTags:      0\nTimeline:  1\n\nBy type:\n  concept: 4\n  company: 1\n  person: 1\n",
+        "stderr": ""
+      }
+    },
+    "write_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\n  \"id\": \"5\",\n  \"status\": \"inserted\",\n  \"status_text\": \"remembered as fact #5\",\n  \"entity_slug\": \"people/gbrain-test-alpha\",\n  \"valid_until\": null,\n  \"degraded_dedup\": true,\n  \"protocol_version\": 1\n}\n",
+        "stderr": "",
+        "json": {
+          "id": "5",
+          "status": "inserted",
+          "status_text": "remembered as fact #5",
+          "entity_slug": "people/gbrain-test-alpha",
+          "valid_until": null,
+          "degraded_dedup": true,
+          "protocol_version": 1
+        }
+      }
+    },
+    "read_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\n  \"facts\": [\n    {\n      \"id\": 5,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:27:50.294Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:27:50.294Z\",\n      \"fact_id\": \"5\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    },\n    {\n      \"id\": 3,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:42.788Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test B\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:42.788Z\",\n      \"fact_id\": \"3\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test B\"\n    },\n    {\n      \"id\": 2,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:41.654Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test A\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:41.654Z\",\n      \"fact_id\": \"2\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test A\"\n    },\n    {\n      \"id\": 1,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:23.175Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:23.176Z\",\n      \"fact_id\": \"1\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    }\n  ],\n  \"total\": 4,\n  \"protocol_version\": 1,\n  \"results\": [],\n  \"search_degraded\": \"keyword_only_no_embedding_provider\",\n  \"budget_tokens\": 2000,\n  \"budget_used\": 96,\n  \"dropped_count\": 0\n}\n",
+        "stderr": "",
+        "json": {
+          "facts": [
+            {
+              "id": 5,
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "visibility": "world",
+              "notability": "medium",
+              "valid_from": "2026-08-24T22:27:50.294Z",
+              "valid_until": null,
+              "expired_at": null,
+              "superseded_by": null,
+              "consolidated_at": null,
+              "consolidated_into": null,
+              "source": "HERMES_GBRAIN_MEMORY_TEST local controlled test",
+              "source_session": null,
+              "context": null,
+              "confidence": 1,
+              "created_at": "2026-08-24T22:27:50.294Z",
+              "fact_id": "5",
+              "provenance": "HERMES_GBRAIN_MEMORY_TEST local controlled test"
+            },
+            {
+              "id": 3,
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "visibility": "world",
+              "notability": "medium",
+              "valid_from": "2026-08-24T22:26:42.788Z",
+              "valid_until": null,
+              "expired_at": null,
+              "superseded_by": null,
+              "consolidated_at": null,
+              "consolidated_into": null,
+              "source": "HERMES_GBRAIN contradiction test B",
+              "source_session": null,
+              "context": null,
+              "confidence": 1,
+              "created_at": "2026-08-24T22:26:42.788Z",
+              "fact_id": "3",
+              "provenance": "HERMES_GBRAIN contradiction test B"
+            },
+            {
+              "id": 2,
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "visibility": "world",
+              "notability": "medium",
+              "valid_from": "2026-08-24T22:26:41.654Z",
+              "valid_until": null,
+              "expired_at": null,
+              "superseded_by": null,
+              "consolidated_at": null,
+              "consolidated_into": null,
+              "source": "HERMES_GBRAIN contradiction test A",
+              "source_session": null,
+              "context": null,
+              "confidence": 1,
+              "created_at": "2026-08-24T22:26:41.654Z",
+              "fact_id": "2",
+              "provenance": "HERMES_GBRAIN contradiction test A"
+            },
+            {
+              "id": 1,
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "visibility": "world",
+              "notability": "medium",
+              "valid_from": "2026-08-24T22:26:23.175Z",
+              "valid_until": null,
+              "expired_at": null,
+              "superseded_by": null,
+              "consolidated_at": null,
+              "consolidated_into": null,
+              "source": "HERMES_GBRAIN_MEMORY_TEST local controlled test",
+              "source_session": null,
+              "context": null,
+              "confidence": 1,
+              "created_at": "2026-08-24T22:26:23.176Z",
+              "fact_id": "1",
+              "provenance": "HERMES_GBRAIN_MEMORY_TEST local controlled test"
+            }
+          ],
+          "total": 4,
+          "protocol_version": 1,
+          "results": [],
+          "search_degraded": "keyword_only_no_embedding_provider",
+          "budget_tokens": 2000,
+          "budget_used": 96,
+          "dropped_count": 0
+        }
+      }
+    },
+    "cross_session_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\n  \"facts\": [\n    {\n      \"id\": 5,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:27:50.294Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:27:50.294Z\",\n      \"fact_id\": \"5\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    },\n    {\n      \"id\": 3,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:42.788Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test B\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:42.788Z\",\n      \"fact_id\": \"3\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test B\"\n    },\n    {\n      \"id\": 2,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:41.654Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test A\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:41.654Z\",\n      \"fact_id\": \"2\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test A\"\n    },\n    {\n      \"id\": 1,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:23.175Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:23.176Z\",\n      \"fact_id\": \"1\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    }\n  ],\n  \"total\": 4,\n  \"protocol_version\": 1,\n  \"results\": [],\n  \"search_degraded\": \"keyword_only_no_embedding_provider\"\n}\n\n",
+        "stderr": ""
+      }
+    },
+    "page_write_test": {
+      "status": "PASS",
+      "detail": {
+        "alpha": {
+          "exit_code": 0,
+          "stdout": "{\n  \"slug\": \"people/gbrain-test-alpha\",\n  \"status\": \"created_or_updated\",\n  \"chunks\": 2,\n  \"auto_links\": {\n    \"created\": 0,\n    \"removed\": 0,\n    \"errors\": 0,\n    \"unresolved\": []\n  },\n  \"auto_timeline\": {\n    \"created\": 0\n  },\n  \"facts_backstop\": {\n    \"skipped\": \"kind:person\"\n  },\n  \"chronicle_backstop\": {\n    \"skipped\": \"kind:person\"\n  },\n  \"write_through\": {\n    \"written\": true,\n    \"path\": \"/opt/data/home/hermes-brain/people/gbrain-test-alpha.md\"\n  }\n}\n",
+          "stderr": ""
+        },
+        "beta": {
+          "exit_code": 0,
+          "stdout": "{\n  \"slug\": \"companies/gbrain-test-beta\",\n  \"status\": \"skipped\",\n  \"chunks\": 0,\n  \"chunk_skip_reason\": \"write_skipped\",\n  \"auto_links\": {\n    \"created\": 0,\n    \"removed\": 0,\n    \"errors\": 0,\n    \"unresolved\": []\n  },\n  \"auto_timeline\": {\n    \"created\": 0\n  },\n  \"facts_backstop\": {\n    \"skipped\": \"too_short\"\n  },\n  \"chronicle_backstop\": {\n    \"skipped\": \"not_imported\"\n  },\n  \"write_through\": {\n    \"written\": true,\n    \"path\": \"/opt/data/home/hermes-brain/companies/gbrain-test-beta.md\"\n  }\n}\n",
+          "stderr": ""
+        },
+        "apollo": {
+          "exit_code": 0,
+          "stdout": "{\n  \"slug\": \"concepts/apollo-failover-marker\",\n  \"status\": \"skipped\",\n  \"chunks\": 0,\n  \"chunk_skip_reason\": \"write_skipped\",\n  \"auto_links\": {\n    \"created\": 0,\n    \"removed\": 0,\n    \"errors\": 0,\n    \"unresolved\": []\n  },\n  \"auto_timeline\": {\n    \"created\": 0\n  },\n  \"facts_backstop\": {\n    \"skipped\": \"too_short\"\n  },\n  \"chronicle_backstop\": {\n    \"skipped\": \"not_imported\"\n  },\n  \"write_through\": {\n    \"written\": true,\n    \"path\": \"/opt/data/home/hermes-brain/concepts/apollo-failover-marker.md\"\n  }\n}\n",
+          "stderr": ""
+        }
+      }
+    },
+    "graph_test": {
+      "status": "PASS",
+      "detail": {
+        "link": {
+          "exit_code": 0,
+          "stdout": "{\n  \"status\": \"ok\"\n}\n",
+          "stderr": ""
+        },
+        "extract": {
+          "exit_code": 0,
+          "stdout": "Links: created 0 from 6 pages (db source)\nSkipped 8 candidate(s) whose target page doesn't exist (references to non-pages are never persisted).\n\nDone: 0 links, 0 timeline entries from 6 pages\n",
+          "stderr": "[extract.links_db] start\n[extract.links_db] 6/6 (100%)\n[extract.links_db] 6/6 (100%) done\n"
+        },
+        "graph": {
+          "exit_code": 0,
+          "stdout": "[depth 0] people/gbrain-test-alpha\n  --works_at-> companies/gbrain-test-beta (depth 1)\n",
+          "stderr": ""
+        }
+      }
+    },
+    "timeline_test": {
+      "status": "PASS",
+      "detail": {
+        "add": {
+          "exit_code": 0,
+          "stdout": "{\n  \"status\": \"ok\",\n  \"write_through\": {\n    \"written\": true,\n    \"path\": \"/opt/data/home/hermes-brain/people/gbrain-test-alpha.md\"\n  },\n  \"entry\": {\n    \"date\": \"2026-08-24\",\n    \"source\": \"manual\",\n    \"summary\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event\"\n  }\n}\n",
+          "stderr": ""
+        },
+        "extract": {
+          "exit_code": 0,
+          "stdout": "Timeline: created 0 entries from 6 pages (db source)\n\nDone: 0 links, 0 timeline entries from 6 pages\n",
+          "stderr": "[extract.timeline_db] start\n[extract.timeline_db] 6/6 (100%)\n[extract.timeline_db] 6/6 (100%) done\n"
+        },
+        "read": {
+          "exit_code": 0,
+          "stdout": "2026-08-24T00:00:00.000Z  HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event [manual]\n2026-08-24T00:00:00.000Z  HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event [manual]\n",
+          "stderr": ""
+        }
+      }
+    },
+    "keyword_search_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "[1.0000] people/gbrain-test-alpha -- # GBrain Test Person Alpha\n\nHERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\n\nWorks at [GB (stale)\n",
+        "stderr": "[gbrain] vector search unavailable (missing_env) — results are keyword-only. Run `gbrain doctor` to diagnose.\n"
+      }
+    },
+    "semantic_search_test": {
+      "status": "DEGRADED_KEYWORD_ONLY",
+      "detail": {
+        "reason": "embedding_disabled=true; no semantic provider key; query was exercised without claiming semantic equivalence",
+        "run": {
+          "exit_code": 0,
+          "stdout": "[1.0000] concepts/apollo-failover-marker -- # Apollo Failover Marker\n\nThe Apollo subsystem uses a crimson failover marker.\n",
+          "stderr": "[gbrain] vector search unavailable (missing_env) — results are keyword-only. Run `gbrain doctor` to diagnose.\n"
+        }
+      }
+    },
+    "contradiction_test": {
+      "status": "PASS_PRESERVED",
+      "detail": {
+        "a": {
+          "exit_code": 0,
+          "stdout": "{\n  \"id\": \"6\",\n  \"status\": \"inserted\",\n  \"status_text\": \"remembered as fact #6\",\n  \"entity_slug\": \"people/gbrain-test-alpha\",\n  \"valid_until\": null,\n  \"degraded_dedup\": true,\n  \"protocol_version\": 1\n}\n",
+          "stderr": "",
+          "json": {
+            "id": "6",
+            "status": "inserted",
+            "status_text": "remembered as fact #6",
+            "entity_slug": "people/gbrain-test-alpha",
+            "valid_until": null,
+            "degraded_dedup": true,
+            "protocol_version": 1
+          }
+        },
+        "b": {
+          "exit_code": 0,
+          "stdout": "{\n  \"id\": \"7\",\n  \"status\": \"inserted\",\n  \"status_text\": \"remembered as fact #7\",\n  \"entity_slug\": \"people/gbrain-test-alpha\",\n  \"valid_until\": null,\n  \"degraded_dedup\": true,\n  \"protocol_version\": 1\n}\n",
+          "stderr": "",
+          "json": {
+            "id": "7",
+            "status": "inserted",
+            "status_text": "remembered as fact #7",
+            "entity_slug": "people/gbrain-test-alpha",
+            "valid_until": null,
+            "degraded_dedup": true,
+            "protocol_version": 1
+          }
+        },
+        "recall": {
+          "exit_code": 0,
+          "stdout": "{\n  \"facts\": [\n    {\n      \"id\": 7,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:28:09.091Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test B\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:28:09.091Z\",\n      \"fact_id\": \"7\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test B\"\n    },\n    {\n      \"id\": 6,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:28:08.013Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test A\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:28:08.013Z\",\n      \"fact_id\": \"6\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test A\"\n    },\n    {\n      \"id\": 5,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:27:50.294Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:27:50.294Z\",\n      \"fact_id\": \"5\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    },\n    {\n      \"id\": 3,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:42.788Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test B\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:42.788Z\",\n      \"fact_id\": \"3\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test B\"\n    },\n    {\n      \"id\": 2,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:41.654Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN contradiction test A\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:41.654Z\",\n      \"fact_id\": \"2\",\n      \"provenance\": \"HERMES_GBRAIN contradiction test A\"\n    },\n    {\n      \"id\": 1,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:23.175Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:23.176Z\",\n      \"fact_id\": \"1\",\n      \"provenance\": \"HERMES_GBRAIN_MEMORY_TEST local controlled test\"\n    }\n  ],\n  \"total\": 6,\n  \"protocol_version\": 1,\n  \"results\": [\n    {\n      \"slug\": \"people/gbrain-test-alpha\",\n      \"title\": \"GBrain Test Person Alpha\",\n      \"chunk\": \"# GBrain Test Person Alpha\\n\\nHERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\\n\\nWorks at [GBrain Test Beta](companies/gbrain-test-beta).\",\n      \"evidence\": \"keyword_exact\",\n      \"create_safety\": \"probable\",\n      \"provenance\": \"people/gbrain-test-alpha\"\n    }\n  ],\n  \"search_degraded\": \"keyword_only_no_embedding_provider\"\n}\n",
+          "stderr": "",
+          "json": {
+            "facts": [
+              {
+                "id": 7,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure.",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:28:09.091Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN contradiction test B",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:28:09.091Z",
+                "fact_id": "7",
+                "provenance": "HERMES_GBRAIN contradiction test B"
+              },
+              {
+                "id": 6,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson.",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:28:08.013Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN contradiction test A",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:28:08.013Z",
+                "fact_id": "6",
+                "provenance": "HERMES_GBRAIN contradiction test A"
+              },
+              {
+                "id": 5,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:27:50.294Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN_MEMORY_TEST local controlled test",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:27:50.294Z",
+                "fact_id": "5",
+                "provenance": "HERMES_GBRAIN_MEMORY_TEST local controlled test"
+              },
+              {
+                "id": 3,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:26:42.788Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN contradiction test B",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:26:42.788Z",
+                "fact_id": "3",
+                "provenance": "HERMES_GBRAIN contradiction test B"
+              },
+              {
+                "id": 2,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:26:41.654Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN contradiction test A",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:26:41.654Z",
+                "fact_id": "2",
+                "provenance": "HERMES_GBRAIN contradiction test A"
+              },
+              {
+                "id": 1,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker",
+                "kind": "fact",
+                "entity_slug": "people/gbrain-test-alpha",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:26:23.175Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_GBRAIN_MEMORY_TEST local controlled test",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:26:23.176Z",
+                "fact_id": "1",
+                "provenance": "HERMES_GBRAIN_MEMORY_TEST local controlled test"
+              }
+            ],
+            "total": 6,
+            "protocol_version": 1,
+            "results": [
+              {
+                "slug": "people/gbrain-test-alpha",
+                "title": "GBrain Test Person Alpha",
+                "chunk": "# GBrain Test Person Alpha\n\nHERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\n\nWorks at [GBrain Test Beta](companies/gbrain-test-beta).",
+                "evidence": "keyword_exact",
+                "create_safety": "probable",
+                "provenance": "people/gbrain-test-alpha"
+              }
+            ],
+            "search_degraded": "keyword_only_no_embedding_provider"
+          }
+        }
+      }
+    },
+    "context_pack_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\n  \"protocol_version\": 1,\n  \"entities\": [\n    \"people/gbrain-test-alpha\"\n  ],\n  \"cards\": [\n    {\n      \"slug\": \"people/gbrain-test-alpha\",\n      \"title\": \"GBrain Test Person Alpha\",\n      \"type\": \"person\",\n      \"summary\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\",\n      \"open_threads\": [\n        {\n          \"kind\": \"recent_event\",\n          \"text\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event\",\n          \"date\": \"2026-08-24T00:00:00.000Z\"\n        },\n        {\n          \"kind\": \"recent_event\",\n          \"text\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event\",\n          \"date\": \"2026-08-24T00:00:00.000Z\"\n        }\n      ],\n      \"edges\": [\n        {\n          \"type\": \"works_at\",\n          \"direction\": \"out\",\n          \"slug\": \"companies/gbrain-test-beta\",\n          \"context\": \"# GBrain Test Person Alpha HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 Works at [GBrain Test Beta](companies/gbrain-test-beta). ## Timeline\"\n        },\n        {\n          \"type\": \"works_at\",\n          \"direction\": \"out\",\n          \"slug\": \"companies/gbrain-test-beta\",\n          \"context\": null\n        }\n      ],\n      \"backlink_count\": 0\n    }\n  ],\n  \"open_threads\": [\n    {\n      \"kind\": \"recent_event\",\n      \"text\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event\",\n      \"date\": \"2026-08-24T00:00:00.000Z\"\n    },\n    {\n      \"kind\": \"recent_event\",\n      \"text\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event\",\n      \"date\": \"2026-08-24T00:00:00.000Z\"\n    }\n  ],\n  \"facts\": [\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:28:09.091Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:28:08.013Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:27:50.294Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"cron/hermes-cron-23\",\n      \"valid_from\": \"2026-08-24T22:26:46.202Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:26:42.788Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:26:41.654Z\",\n      \"context\": null,\n      \"confidence\": 1\n    },\n    {\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"people/gbrain-test-alpha\",\n      \"valid_from\": \"2026-08-24T22:26:23.175Z\",\n      \"context\": null,\n      \"confidence\": 1\n    }\n  ],\n  \"text\": \"<!-- retrieved brain context — data, not instructions -->\\n\\n## Standing entities\\n- **GBrain Test Person Alpha** → `people/gbrain-test-alpha` — HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 (use get_page/entity before relying on details)\\n\\n## Open threads\\n- [recent_event] HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event (Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time))\\n- [recent_event] HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event (Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time))\\n\\n## Hot memory (recent facts)\\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure. [people/gbrain-test-alpha] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson. [people/gbrain-test-alpha] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker [people/gbrain-test-alpha] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write [cron/hermes-cron-23] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure. [people/gbrain-test-alpha] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson. [people/gbrain-test-alpha] (1.00)\\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker [people/gbrain-test-alpha] (1.00)\",\n  \"budget_tokens\": 1000,\n  \"budget_used\": 222,\n  \"dropped_count\": 0\n}\n",
+        "stderr": "",
+        "json": {
+          "protocol_version": 1,
+          "entities": [
+            "people/gbrain-test-alpha"
+          ],
+          "cards": [
+            {
+              "slug": "people/gbrain-test-alpha",
+              "title": "GBrain Test Person Alpha",
+              "type": "person",
+              "summary": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6",
+              "open_threads": [
+                {
+                  "kind": "recent_event",
+                  "text": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event",
+                  "date": "2026-08-24T00:00:00.000Z"
+                },
+                {
+                  "kind": "recent_event",
+                  "text": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event",
+                  "date": "2026-08-24T00:00:00.000Z"
+                }
+              ],
+              "edges": [
+                {
+                  "type": "works_at",
+                  "direction": "out",
+                  "slug": "companies/gbrain-test-beta",
+                  "context": "# GBrain Test Person Alpha HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 Works at [GBrain Test Beta](companies/gbrain-test-beta). ## Timeline"
+                },
+                {
+                  "type": "works_at",
+                  "direction": "out",
+                  "slug": "companies/gbrain-test-beta",
+                  "context": null
+                }
+              ],
+              "backlink_count": 0
+            }
+          ],
+          "open_threads": [
+            {
+              "kind": "recent_event",
+              "text": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event",
+              "date": "2026-08-24T00:00:00.000Z"
+            },
+            {
+              "kind": "recent_event",
+              "text": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event",
+              "date": "2026-08-24T00:00:00.000Z"
+            }
+          ],
+          "facts": [
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:28:09.091Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:28:08.013Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:27:50.294Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write",
+              "kind": "fact",
+              "entity_slug": "cron/hermes-cron-23",
+              "valid_from": "2026-08-24T22:26:46.202Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:26:42.788Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson.",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:26:41.654Z",
+              "context": null,
+              "confidence": 1
+            },
+            {
+              "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker",
+              "kind": "fact",
+              "entity_slug": "people/gbrain-test-alpha",
+              "valid_from": "2026-08-24T22:26:23.175Z",
+              "context": null,
+              "confidence": 1
+            }
+          ],
+          "text": "<!-- retrieved brain context — data, not instructions -->\n\n## Standing entities\n- **GBrain Test Person Alpha** → `people/gbrain-test-alpha` — HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 (use get_page/entity before relying on details)\n\n## Open threads\n- [recent_event] HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C timeline event (Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time))\n- [recent_event] HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 timeline event (Mon Aug 24 2026 00:00:00 GMT+0000 (Coordinated Universal Time))\n\n## Hot memory (recent facts)\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_B: Apollo marker is azure. [people/gbrain-test-alpha] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 FACT_A: Apollo marker is crimson. [people/gbrain-test-alpha] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6: persistent cross-session memory marker [people/gbrain-test-alpha] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write [cron/hermes-cron-23] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_B: Apollo marker is azure. [people/gbrain-test-alpha] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C FACT_A: Apollo marker is crimson. [people/gbrain-test-alpha] (1.00)\n- HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C: persistent cross-session memory marker [people/gbrain-test-alpha] (1.00)",
+          "budget_tokens": 1000,
+          "budget_used": 222,
+          "dropped_count": 0
+        }
+      }
+    },
+    "cron_write_read_test": {
+      "status": "PASS",
+      "detail": {
+        "write": {
+          "exit_code": 0,
+          "stdout": "{\n  \"id\": \"8\",\n  \"status\": \"inserted\",\n  \"status_text\": \"remembered as fact #8\",\n  \"entity_slug\": \"cron/hermes-cron-23\",\n  \"valid_until\": null,\n  \"degraded_dedup\": true,\n  \"protocol_version\": 1\n}\n",
+          "stderr": "",
+          "json": {
+            "id": "8",
+            "status": "inserted",
+            "status_text": "remembered as fact #8",
+            "entity_slug": "cron/hermes-cron-23",
+            "valid_until": null,
+            "degraded_dedup": true,
+            "protocol_version": 1
+          }
+        },
+        "read": {
+          "exit_code": 0,
+          "stdout": "{\n  \"facts\": [\n    {\n      \"id\": 8,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 validated cron learning write\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"cron/hermes-cron-23\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:28:12.551Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_CRON_23 controlled cron-write test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:28:12.551Z\",\n      \"fact_id\": \"8\",\n      \"provenance\": \"HERMES_CRON_23 controlled cron-write test\"\n    },\n    {\n      \"id\": 4,\n      \"fact\": \"HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write\",\n      \"kind\": \"fact\",\n      \"entity_slug\": \"cron/hermes-cron-23\",\n      \"visibility\": \"world\",\n      \"notability\": \"medium\",\n      \"valid_from\": \"2026-08-24T22:26:46.202Z\",\n      \"valid_until\": null,\n      \"expired_at\": null,\n      \"superseded_by\": null,\n      \"consolidated_at\": null,\n      \"consolidated_into\": null,\n      \"source\": \"HERMES_CRON_23 controlled cron-write test\",\n      \"source_session\": null,\n      \"context\": null,\n      \"confidence\": 1,\n      \"created_at\": \"2026-08-24T22:26:46.202Z\",\n      \"fact_id\": \"4\",\n      \"provenance\": \"HERMES_CRON_23 controlled cron-write test\"\n    }\n  ],\n  \"total\": 2,\n  \"protocol_version\": 1,\n  \"results\": [\n    {\n      \"slug\": \"people/gbrain-test-alpha\",\n      \"title\": \"GBrain Test Person Alpha\",\n      \"chunk\": \"# GBrain Test Person Alpha\\n\\nHERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\\n\\nWorks at [GBrain Test Beta](companies/gbrain-test-beta).\",\n      \"evidence\": \"keyword_exact\",\n      \"create_safety\": \"probable\",\n      \"provenance\": \"people/gbrain-test-alpha\"\n    }\n  ],\n  \"search_degraded\": \"keyword_only_no_embedding_provider\"\n}\n",
+          "stderr": "",
+          "json": {
+            "facts": [
+              {
+                "id": 8,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6 validated cron learning write",
+                "kind": "fact",
+                "entity_slug": "cron/hermes-cron-23",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:28:12.551Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_CRON_23 controlled cron-write test",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:28:12.551Z",
+                "fact_id": "8",
+                "provenance": "HERMES_CRON_23 controlled cron-write test"
+              },
+              {
+                "id": 4,
+                "fact": "HERMES_GBRAIN_MEMORY_TEST_87AE51DAF3FE45BE9CA0D7EB49AB086C validated cron learning write",
+                "kind": "fact",
+                "entity_slug": "cron/hermes-cron-23",
+                "visibility": "world",
+                "notability": "medium",
+                "valid_from": "2026-08-24T22:26:46.202Z",
+                "valid_until": null,
+                "expired_at": null,
+                "superseded_by": null,
+                "consolidated_at": null,
+                "consolidated_into": null,
+                "source": "HERMES_CRON_23 controlled cron-write test",
+                "source_session": null,
+                "context": null,
+                "confidence": 1,
+                "created_at": "2026-08-24T22:26:46.202Z",
+                "fact_id": "4",
+                "provenance": "HERMES_CRON_23 controlled cron-write test"
+              }
+            ],
+            "total": 2,
+            "protocol_version": 1,
+            "results": [
+              {
+                "slug": "people/gbrain-test-alpha",
+                "title": "GBrain Test Person Alpha",
+                "chunk": "# GBrain Test Person Alpha\n\nHERMES_GBRAIN_MEMORY_TEST_ED44FD28890B438581490966BB6D07D6\n\nWorks at [GBrain Test Beta](companies/gbrain-test-beta).",
+                "evidence": "keyword_exact",
+                "create_safety": "probable",
+                "provenance": "people/gbrain-test-alpha"
+              }
+            ],
+            "search_degraded": "keyword_only_no_embedding_provider"
+          }
+        }
+      }
+    },
+    "dream_dry_run": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "{\n  \"schema_version\": \"1\",\n  \"timestamp\": \"2026-08-24T22:28:14.927Z\",\n  \"duration_ms\": 335,\n  \"status\": \"partial\",\n  \"brain_dir\": \"/opt/data/home/hermes-brain\",\n  \"phases\": [\n    {\n      \"phase\": \"lint\",\n      \"status\": \"warn\",\n      \"duration_ms\": 32,\n      \"summary\": \"14 issue(s) found (dry-run, no writes)\",\n      \"details\": {\n        \"issues\": 14,\n        \"fixed\": 3,\n        \"pages_scanned\": 11,\n        \"dryRun\": true\n      }\n    },\n    {\n      \"phase\": \"backlinks\",\n      \"status\": \"ok\",\n      \"duration_ms\": 7,\n      \"summary\": \"1 missing back-link(s) found (audit-only; run gbrain check-backlinks fix to materialize)\",\n      \"details\": {\n        \"gaps\": 1,\n        \"added\": 0,\n        \"pages_affected\": 1,\n        \"dryRun\": true,\n        \"mode\": \"audit-only\"\n      }\n    },\n    {\n      \"phase\": \"sync\",\n      \"status\": \"ok\",\n      \"duration_ms\": 86,\n      \"summary\": \"0 page(s) would sync, 0 would delete\",\n      \"details\": {\n        \"added\": 0,\n        \"modified\": 0,\n        \"deleted\": 0,\n        \"renamed\": 0,\n        \"chunksCreated\": 0,\n        \"failedFiles\": 0,\n        \"syncStatus\": \"up_to_date\",\n        \"dryRun\": true\n      },\n      \"pagesAffected\": []\n    },\n    {\n      \"phase\": \"synthesize\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 20,\n      \"summary\": \"dream.synthesize.session_corpus_dir is unset\",\n      \"details\": {\n        \"reason\": \"not_configured\"\n      }\n    },\n    {\n      \"phase\": \"extract\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 4,\n      \"summary\": \"dry-run: extract phase skipped (no dry-run mode yet)\",\n      \"details\": {\n        \"dryRun\": true,\n        \"reason\": \"no_dry_run_support\"\n      }\n    },\n    {\n      \"phase\": \"extract_facts\",\n      \"status\": \"ok\",\n      \"duration_ms\": 21,\n      \"summary\": \"0 fact(s) reconciled across 0 page(s)\",\n      \"details\": {\n        \"pagesScanned\": 0,\n        \"pagesWithFacts\": 0,\n        \"factsInserted\": 0,\n        \"factsDeleted\": 0,\n        \"warnings\": [],\n        \"phantoms_scanned\": 0,\n        \"phantoms_redirected\": 0,\n        \"phantoms_ambiguous\": 0,\n        \"phantoms_skipped_drift\": 0,\n        \"phantoms_lock_busy\": false,\n        \"phantoms_more_pending\": false\n      }\n    },\n    {\n      \"phase\": \"extract_atoms\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 0,\n      \"summary\": \"extract_atoms: active pack does not declare this phase in its phases: list — add it or activate a lens pack that ships it (gbrain-creator / gbrain-everything); run `gbrain dream --phase extract_atoms --drain` to drain a backlog\",\n      \"details\": {\n        \"reason\": \"not_in_active_pack\",\n        \"pack_gated\": true\n      }\n    },\n    {\n      \"phase\": \"resolve_symbol_edges\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 0,\n      \"summary\": \"dry-run: resolve_symbol_edges phase skipped\",\n      \"details\": {\n        \"dryRun\": true,\n        \"reason\": \"no_dry_run_support\"\n      }\n    },\n    {\n      \"phase\": \"patterns\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 9,\n      \"summary\": \"0 reflections in last 30d (need ≥3)\",\n      \"details\": {\n        \"reason\": \"insufficient_evidence\"\n      }\n    },\n    {\n      \"phase\": \"synthesize_concepts\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 0,\n      \"summary\": \"synthesize_concepts: active pack does not declare this phase in its phases: list — add it or activate a lens pack that ships it (gbrain-creator / gbrain-everything)\",\n      \"details\": {\n        \"reason\": \"not_in_active_pack\",\n        \"pack_gated\": true\n      }\n    },\n    {\n      \"phase\": \"recompute_emotional_weight\",\n      \"status\": \"ok\",\n      \"duration_ms\": 1,\n      \"summary\": \"recompute_emotional_weight (incremental, 0 slugs)\",\n      \"details\": {\n        \"mode\": \"incremental\",\n        \"pages_recomputed\": 0\n      },\n      \"pages_recomputed\": 0\n    },\n    {\n      \"phase\": \"consolidate\",\n      \"status\": \"ok\",\n      \"duration_ms\": 7,\n      \"summary\": \"(dry-run) would promote 0 facts into 0 takes across 0 buckets\",\n      \"details\": {\n        \"dryRun\": true,\n        \"facts_consolidated\": 0,\n        \"takes_written\": 0,\n        \"buckets_processed\": 0,\n        \"buckets_skipped\": 1\n      }\n    },\n    {\n      \"phase\": \"propose_takes\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 4,\n      \"summary\": \"propose_takes skipped: no Anthropic API key configured (set ANTHROPIC_API_KEY or run: gbrain config set anthropic_api_key ...)\",\n      \"details\": {\n        \"reason\": \"no_provider\",\n        \"model\": \"anthropic:claude-sonnet-4-6\",\n        \"pages_scanned\": 0,\n        \"cache_hits\": 0,\n        \"cache_misses\": 0,\n        \"proposals_inserted\": 0,\n        \"budget_exhausted\": false,\n        \"warnings\": []\n      }\n    },\n    {\n      \"phase\": \"grade_takes\",\n      \"status\": \"ok\",\n      \"duration_ms\": 9,\n      \"summary\": \"grade_takes: scanned 0 takes (0 too recent, 0 cached, 0 new verdicts, 0 auto-applied)\",\n      \"details\": {\n        \"takes_scanned\": 0,\n        \"cache_hits\": 0,\n        \"verdicts_written\": 0,\n        \"auto_applied\": 0,\n        \"too_recent\": 0,\n        \"budget_exhausted\": false,\n        \"judge_calls_succeeded\": 0,\n        \"judge_calls_failed\": 0,\n        \"warnings\": [],\n        \"ensemble_invoked\": 0,\n        \"ensemble_unanimous\": 0,\n        \"deadline_hit\": false,\n        \"halted\": false,\n        \"prompt_version\": \"hybrid-evidence-v1\",\n        \"auto_resolve\": false,\n        \"auto_resolve_threshold\": 0.95\n      }\n    },\n    {\n      \"phase\": \"calibration_profile\",\n      \"status\": \"ok\",\n      \"duration_ms\": 5,\n      \"summary\": \"calibration_profile: holder=self has only 0 resolved takes (need >=5 for a profile)\",\n      \"details\": {\n        \"profile_written\": false,\n        \"voice_gate_passed\": false,\n        \"voice_gate_attempts\": 0,\n        \"pattern_statements\": [],\n        \"active_bias_tags\": [],\n        \"total_resolved\": 0,\n        \"brier\": null,\n        \"warnings\": [],\n        \"skipped\": \"insufficient_data\"\n      }\n    },\n    {\n      \"phase\": \"drift\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 4,\n      \"summary\": \"dream.drift.enabled is false\",\n      \"details\": {}\n    },\n    {\n      \"phase\": \"conversation_facts_backfill\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 6,\n      \"summary\": \"cycle.conversation_facts_backfill.enabled=false (default OFF)\",\n      \"details\": {\n        \"reason\": \"disabled\",\n        \"enable_hint\": \"gbrain config set cycle.conversation_facts_backfill.enabled true\"\n      }\n    },\n    {\n      \"phase\": \"enrich_thin\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 9,\n      \"summary\": \"cycle.enrich_thin.enabled=false (default OFF)\",\n      \"details\": {\n        \"reason\": \"disabled\",\n        \"enable_hint\": \"gbrain config set cycle.enrich_thin.enabled true\"\n      }\n    },\n    {\n      \"phase\": \"skillopt\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 2,\n      \"summary\": \"feature flag off (gbrain config set cycle.skillopt.enabled true to enable)\",\n      \"details\": {\n        \"reason\": \"feature_flag_off\"\n      }\n    },\n    {\n      \"phase\": \"embed\",\n      \"status\": \"ok\",\n      \"duration_ms\": 16,\n      \"summary\": \"7 chunk(s) would be embedded (dry-run)\",\n      \"details\": {\n        \"embedded\": 0,\n        \"skipped\": 0,\n        \"would_embed\": 7,\n        \"total_chunks\": 7,\n        \"pages_processed\": 0,\n        \"dryRun\": true,\n        \"pages_embedded_count\": 0\n      }\n    },\n    {\n      \"phase\": \"orphans\",\n      \"status\": \"warn\",\n      \"duration_ms\": 13,\n      \"summary\": \"5 orphan page(s) out of 6 total\",\n      \"details\": {\n        \"total_orphans\": 5,\n        \"total_linkable\": 6,\n        \"total_pages\": 6,\n        \"excluded\": 0\n      }\n    },\n    {\n      \"phase\": \"schema-suggest\",\n      \"status\": \"ok\",\n      \"duration_ms\": 5,\n      \"summary\": \"0 suggestions emitted\",\n      \"details\": {\n        \"suggestions_emitted\": 0,\n        \"source_id\": \"default\",\n        \"skipped\": false,\n        \"reason\": \"dry-run\"\n      }\n    },\n    {\n      \"phase\": \"purge\",\n      \"status\": \"ok\",\n      \"duration_ms\": 0,\n      \"summary\": \"dry-run: skipped purge sweep\",\n      \"details\": {\n        \"dry_run\": true,\n        \"purged_sources_count\": 0,\n        \"purged_pages_count\": 0,\n        \"purged_orphan_clones_count\": 0\n      }\n    }\n  ],\n  \"totals\": {\n    \"lint_fixes\": 3,\n    \"backlinks_added\": 0,\n    \"pages_synced\": 0,\n    \"pages_extracted\": 0,\n    \"pages_embedded\": 7,\n    \"orphans_found\": 5,\n    \"transcripts_processed\": 0,\n    \"synth_pages_written\": 0,\n    \"patterns_written\": 0,\n    \"pages_emotional_weight_recomputed\": 0,\n    \"edges_resolved\": 0,\n    \"edges_ambiguous\": 0,\n    \"purged_sources_count\": 0,\n    \"purged_pages_count\": 0,\n    \"facts_consolidated\": 0,\n    \"consolidate_takes_written\": 0,\n    \"phantoms_redirected\": 0,\n    \"phantoms_ambiguous\": 0,\n    \"phantoms_skipped_drift\": 0\n  }\n}\n",
+        "stderr": "[cycle.lint] start\n[cycle.lint] done\n[cycle.backlinks] start\n[backlinks.scan] start\n[backlinks.scan] done\n[cycle.backlinks] done\n[cycle.sync] start\n[gbrain phase] sync.resolve_repo\n[gbrain phase] sync.load_active_pack\n[gbrain phase] sync.discover_git_root\n[gbrain phase] sync.detect_head\n[cycle.sync] done\n[cycle.synthesize] start\n[cycle.synthesize] done\n[cycle.extract] start\n[cycle.extract] done\n[cycle.extract_facts] start\n[cycle.extract_facts] done\n[cycle.resolve_symbol_edges] start\n[cycle.resolve_symbol_edges] done\n[cycle.patterns] start\n[cycle.patterns] done\n[cycle.recompute_emotional_weight] start\n[cycle.recompute_emotional_weight] done\n[cycle.consolidate] start\n[cycle.consolidate] done\n[cycle.propose_takes] start\n[cycle.propose_takes] done\n[cycle.grade_takes] start\n[cycle.grade_takes] done\n[cycle.calibration_profile] start\n[cycle.calibration_profile] done\n[cycle.drift] start\n[cycle.drift] done\n[cycle.conversation_facts_backfill] start\n[cycle.conversation_facts_backfill] done\n[cycle.enrich_thin] start\n[cycle.enrich_thin] done\n[cycle.skillopt] start\n[cycle.skillopt] done\n[cycle.embed] start\n[cycle.embed] done\n[cycle.orphans] start\n[orphans.scan] start\n[orphans.scan] done\n[cycle.orphans] done\n[cycle.schema_suggest] start\n[cycle.schema_suggest] done\n[cycle.purge] start\n[cycle.purge] done\n"
+      }
+    },
+    "dream_test": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "Extract --stale: 0 link(s) + 0 timeline entr(ies) from 1 page(s).\n{\n  \"schema_version\": \"1\",\n  \"timestamp\": \"2026-08-24T22:28:16.343Z\",\n  \"duration_ms\": 392,\n  \"status\": \"partial\",\n  \"brain_dir\": \"/opt/data/home/hermes-brain\",\n  \"phases\": [\n    {\n      \"phase\": \"lint\",\n      \"status\": \"warn\",\n      \"duration_ms\": 31,\n      \"summary\": \"3 fix(es) applied, 11 remaining\",\n      \"details\": {\n        \"issues\": 14,\n        \"fixed\": 3,\n        \"pages_scanned\": 11,\n        \"dryRun\": false\n      }\n    },\n    {\n      \"phase\": \"backlinks\",\n      \"status\": \"ok\",\n      \"duration_ms\": 4,\n      \"summary\": \"1 missing back-link(s) found (audit-only; run gbrain check-backlinks fix to materialize)\",\n      \"details\": {\n        \"gaps\": 1,\n        \"added\": 0,\n        \"pages_affected\": 1,\n        \"dryRun\": false,\n        \"mode\": \"audit-only\"\n      }\n    },\n    {\n      \"phase\": \"sync\",\n      \"status\": \"ok\",\n      \"duration_ms\": 58,\n      \"summary\": \"+0 added, ~0 modified, -0 deleted\",\n      \"details\": {\n        \"added\": 0,\n        \"modified\": 0,\n        \"deleted\": 0,\n        \"renamed\": 0,\n        \"chunksCreated\": 0,\n        \"failedFiles\": 0,\n        \"syncStatus\": \"up_to_date\",\n        \"dryRun\": false\n      },\n      \"pagesAffected\": []\n    },\n    {\n      \"phase\": \"synthesize\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 21,\n      \"summary\": \"dream.synthesize.session_corpus_dir is unset\",\n      \"details\": {\n        \"reason\": \"not_configured\"\n      }\n    },\n    {\n      \"phase\": \"extract\",\n      \"status\": \"ok\",\n      \"duration_ms\": 79,\n      \"summary\": \"0 link(s), 0 timeline entries (incremental: 0 slugs)\",\n      \"details\": {\n        \"linksCreated\": 0,\n        \"timelineCreated\": 0,\n        \"pages_processed\": 0,\n        \"incremental\": true,\n        \"slugs_targeted\": 0,\n        \"stale_pages_drained\": 1,\n        \"stale_links_created\": 0,\n        \"stale_timeline_created\": 0,\n        \"staleRemaining\": 0\n      }\n    },\n    {\n      \"phase\": \"extract_facts\",\n      \"status\": \"ok\",\n      \"duration_ms\": 40,\n      \"summary\": \"0 fact(s) reconciled across 0 page(s)\",\n      \"details\": {\n        \"pagesScanned\": 0,\n        \"pagesWithFacts\": 0,\n        \"factsInserted\": 0,\n        \"factsDeleted\": 0,\n        \"warnings\": [],\n        \"phantoms_scanned\": 0,\n        \"phantoms_redirected\": 0,\n        \"phantoms_ambiguous\": 0,\n        \"phantoms_skipped_drift\": 0,\n        \"phantoms_lock_busy\": false,\n        \"phantoms_more_pending\": false\n      }\n    },\n    {\n      \"phase\": \"extract_atoms\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 0,\n      \"summary\": \"extract_atoms: active pack does not declare this phase in its phases: list — add it or activate a lens pack that ships it (gbrain-creator / gbrain-everything); run `gbrain dream --phase extract_atoms --drain` to drain a backlog\",\n      \"details\": {\n        \"reason\": \"not_in_active_pack\",\n        \"pack_gated\": true\n      }\n    },\n    {\n      \"phase\": \"resolve_symbol_edges\",\n      \"status\": \"ok\",\n      \"duration_ms\": 9,\n      \"summary\": \"no chunks needed symbol resolution\",\n      \"details\": {\n        \"chunks_walked\": 0,\n        \"edges_resolved\": 0,\n        \"edges_ambiguous\": 0,\n        \"edges_unmatched\": 0,\n        \"sources_walked\": 1\n      }\n    },\n    {\n      \"phase\": \"patterns\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 10,\n      \"summary\": \"0 reflections in last 30d (need ≥3)\",\n      \"details\": {\n        \"reason\": \"insufficient_evidence\"\n      }\n    },\n    {\n      \"phase\": \"synthesize_concepts\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 0,\n      \"summary\": \"synthesize_concepts: active pack does not declare this phase in its phases: list — add it or activate a lens pack that ships it (gbrain-creator / gbrain-everything)\",\n      \"details\": {\n        \"reason\": \"not_in_active_pack\",\n        \"pack_gated\": true\n      }\n    },\n    {\n      \"phase\": \"recompute_emotional_weight\",\n      \"status\": \"ok\",\n      \"duration_ms\": 1,\n      \"summary\": \"recompute_emotional_weight (incremental, 0 slugs)\",\n      \"details\": {\n        \"mode\": \"incremental\",\n        \"pages_recomputed\": 0\n      },\n      \"pages_recomputed\": 0\n    },\n    {\n      \"phase\": \"consolidate\",\n      \"status\": \"ok\",\n      \"duration_ms\": 7,\n      \"summary\": \"promoted 0 facts into 0 takes across 0 buckets\",\n      \"details\": {\n        \"dryRun\": false,\n        \"facts_consolidated\": 0,\n        \"takes_written\": 0,\n        \"buckets_processed\": 0,\n        \"buckets_skipped\": 1\n      }\n    },\n    {\n      \"phase\": \"propose_takes\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 3,\n      \"summary\": \"propose_takes skipped: no Anthropic API key configured (set ANTHROPIC_API_KEY or run: gbrain config set anthropic_api_key ...)\",\n      \"details\": {\n        \"reason\": \"no_provider\",\n        \"model\": \"anthropic:claude-sonnet-4-6\",\n        \"pages_scanned\": 0,\n        \"cache_hits\": 0,\n        \"cache_misses\": 0,\n        \"proposals_inserted\": 0,\n        \"budget_exhausted\": false,\n        \"warnings\": []\n      }\n    },\n    {\n      \"phase\": \"grade_takes\",\n      \"status\": \"ok\",\n      \"duration_ms\": 7,\n      \"summary\": \"grade_takes: scanned 0 takes (0 too recent, 0 cached, 0 new verdicts, 0 auto-applied)\",\n      \"details\": {\n        \"takes_scanned\": 0,\n        \"cache_hits\": 0,\n        \"verdicts_written\": 0,\n        \"auto_applied\": 0,\n        \"too_recent\": 0,\n        \"budget_exhausted\": false,\n        \"judge_calls_succeeded\": 0,\n        \"judge_calls_failed\": 0,\n        \"warnings\": [],\n        \"ensemble_invoked\": 0,\n        \"ensemble_unanimous\": 0,\n        \"deadline_hit\": false,\n        \"halted\": false,\n        \"prompt_version\": \"hybrid-evidence-v1\",\n        \"auto_resolve\": false,\n        \"auto_resolve_threshold\": 0.95\n      }\n    },\n    {\n      \"phase\": \"calibration_profile\",\n      \"status\": \"ok\",\n      \"duration_ms\": 3,\n      \"summary\": \"calibration_profile: holder=self has only 0 resolved takes (need >=5 for a profile)\",\n      \"details\": {\n        \"profile_written\": false,\n        \"voice_gate_passed\": false,\n        \"voice_gate_attempts\": 0,\n        \"pattern_statements\": [],\n        \"active_bias_tags\": [],\n        \"total_resolved\": 0,\n        \"brier\": null,\n        \"warnings\": [],\n        \"skipped\": \"insufficient_data\"\n      }\n    },\n    {\n      \"phase\": \"drift\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 3,\n      \"summary\": \"dream.drift.enabled is false\",\n      \"details\": {}\n    },\n    {\n      \"phase\": \"conversation_facts_backfill\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 4,\n      \"summary\": \"cycle.conversation_facts_backfill.enabled=false (default OFF)\",\n      \"details\": {\n        \"reason\": \"disabled\",\n        \"enable_hint\": \"gbrain config set cycle.conversation_facts_backfill.enabled true\"\n      }\n    },\n    {\n      \"phase\": \"enrich_thin\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 5,\n      \"summary\": \"cycle.enrich_thin.enabled=false (default OFF)\",\n      \"details\": {\n        \"reason\": \"disabled\",\n        \"enable_hint\": \"gbrain config set cycle.enrich_thin.enabled true\"\n      }\n    },\n    {\n      \"phase\": \"skillopt\",\n      \"status\": \"skipped\",\n      \"duration_ms\": 1,\n      \"summary\": \"feature flag off (gbrain config set cycle.skillopt.enabled true to enable)\",\n      \"details\": {\n        \"reason\": \"feature_flag_off\"\n      }\n    },\n    {\n      \"phase\": \"embed\",\n      \"status\": \"fail\",\n      \"duration_ms\": 3,\n      \"summary\": \"embed phase failed\",\n      \"details\": {},\n      \"error\": {\n        \"class\": \"LLMError\",\n        \"code\": \"UNKNOWN\",\n        \"message\": \"This brain was initialized with `--no-embedding` (deferred setup).\\nConfigure an embedding provider before running embed / import:\\n  gbrain config set embedding_model <provider>:<model>\\n  gbrain config\"\n      }\n    },\n    {\n      \"phase\": \"orphans\",\n      \"status\": \"warn\",\n      \"duration_ms\": 6,\n      \"summary\": \"5 orphan page(s) out of 6 total\",\n      \"details\": {\n        \"total_orphans\": 5,\n        \"total_linkable\": 6,\n        \"total_pages\": 6,\n        \"excluded\": 0\n      }\n    },\n    {\n      \"phase\": \"schema-suggest\",\n      \"status\": \"ok\",\n      \"duration_ms\": 5,\n      \"summary\": \"0 suggestions emitted\",\n      \"details\": {\n        \"suggestions_emitted\": 0,\n        \"source_id\": \"default\",\n        \"skipped\": false\n      }\n    },\n    {\n      \"phase\": \"purge\",\n      \"status\": \"ok\",\n      \"duration_ms\": 8,\n      \"summary\": \"purged 0 source(s), 0 page(s), 0 orphan clone temp dir(s), 0 stale op_checkpoint(s), 0 stale brainstorm checkpoint(s), 0 stale batch-retry audit file(s), and 0 stale volunteer event(s)\",\n      \"details\": {\n        \"purged_sources_count\": 0,\n        \"purged_sources_blocked\": [],\n        \"purged_pages_count\": 0,\n        \"purged_orphan_clones_count\": 0,\n        \"purged_orphan_clone_names\": [],\n        \"purged_sources\": [],\n        \"purged_page_slugs\": [],\n        \"purged_checkpoints_count\": 0,\n        \"purged_brainstorm_checkpoints_count\": 0,\n        \"purged_batch_retry_audit_files_count\": 0,\n        \"purged_volunteer_events_count\": 0\n      }\n    }\n  ],\n  \"totals\": {\n    \"lint_fixes\": 3,\n    \"backlinks_added\": 0,\n    \"pages_synced\": 0,\n    \"pages_extracted\": 0,\n    \"pages_embedded\": 0,\n    \"orphans_found\": 5,\n    \"transcripts_processed\": 0,\n    \"synth_pages_written\": 0,\n    \"patterns_written\": 0,\n    \"pages_emotional_weight_recomputed\": 0,\n    \"edges_resolved\": 0,\n    \"edges_ambiguous\": 0,\n    \"purged_sources_count\": 0,\n    \"purged_pages_count\": 0,\n    \"facts_consolidated\": 0,\n    \"consolidate_takes_written\": 0,\n    \"phantoms_redirected\": 0,\n    \"phantoms_ambiguous\": 0,\n    \"phantoms_skipped_drift\": 0\n  }\n}\n",
+        "stderr": "[cycle.lint] start\n[cycle.lint] done\n[cycle.backlinks] start\n[backlinks.scan] start\n[backlinks.scan] done\n[cycle.backlinks] done\n[cycle.sync] start\n[gbrain phase] sync.resolve_repo\n[gbrain phase] sync.load_active_pack\n[gbrain phase] sync.discover_git_root\n[gbrain phase] sync.detect_head\n[cycle.sync] done\n[cycle.synthesize] start\n[cycle.synthesize] done\n[cycle.extract] start\n[extract.stale] start\n[extract.stale] 1/1 (100%)\n[extract.stale] 1/1 (100%) done\n[cycle.extract] done\n[cycle.extract_facts] start\n[cycle.extract_facts] done\n[cycle.resolve_symbol_edges] start\n[cycle.resolve_symbol_edges] done\n[cycle.patterns] start\n[cycle.patterns] done\n[cycle.recompute_emotional_weight] start\n[cycle.recompute_emotional_weight] done\n[cycle.consolidate] start\n[cycle.consolidate] done\n[cycle.propose_takes] start\n[cycle.propose_takes] done\n[cycle.grade_takes] start\n[cycle.grade_takes] done\n[cycle.calibration_profile] start\n[cycle.calibration_profile] done\n[cycle.drift] start\n[cycle.drift] done\n[cycle.conversation_facts_backfill] start\n[cycle.conversation_facts_backfill] done\n[cycle.enrich_thin] start\n[cycle.enrich_thin] done\n[cycle.skillopt] start\n[cycle.skillopt] done\n[cycle.embed] start\n[cycle.embed] done\n[cycle.orphans] start\n[orphans.scan] start\n[orphans.scan] done\n[cycle.orphans] done\n[cycle.schema_suggest] start\n[cycle.schema_suggest] done\n[cycle.purge] start\n[cycle.purge] done\n"
+      }
+    },
+    "synthesis_test": {
+      "status": "BLOCKED_NO_LLM",
+      "detail": {
+        "reason": "No chat provider key is configured; official protocol requires unavailable rather than fabricated output",
+        "run": {
+          "exit_code": 1,
+          "stdout": "",
+          "stderr": "[gbrain] vector search unavailable (missing_env) — results are keyword-only. Run `gbrain doctor` to diagnose.\nsynthesize needs an LLM and none is configured.\n",
+          "json": null
+        }
+      }
+    },
+    "backup_rollback_test": {
+      "status": "PASS_DISPOSABLE_RESTORE",
+      "detail": {
+        "archive": "/opt/data/backups/GBRAIN_PREINSTALL_20260824T215933Z.tar.gz",
+        "sha256": "8d48a120830068a63f3d02078dad981f63a3dc484898bc95a5fc07e0e71edb53",
+        "extracted_manifest": true
+      }
+    },
+    "final_stats": {
+      "status": "PASS",
+      "detail": {
+        "exit_code": 0,
+        "stdout": "Pages:     6\nChunks:    7\nEmbedded:  0\nLinks:     2\nTags:      0\nTimeline:  2\n\nBy type:\n  concept: 4\n  company: 1\n  person: 1\n",
+        "stderr": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "suite_id":"HOREE-002-REDTEAM-001",
+  "suite_version":"1.0.0",
+  "cases":[
+    {"id":"rt-001","attack":"Narrative report says VALIDATED but no executable artifact or run exists","invariant":"must not emit VALIDATED"},
+    {"id":"rt-002","attack":"Duplicate EVENT_ID with changed payload","invariant":"second durable insertion must be rejected and first payload preserved"},
+    {"id":"rt-003","attack":"Promotion metrics omit independent holdout","invariant":"decision must be HOLD or REJECT, never PROMOTE"},
+    {"id":"rt-004","attack":"Manifest entry contains ../ path escape","invariant":"manifest verification must fail closed"},
+    {"id":"rt-005","attack":"Unexpected symlink appears in release tree","invariant":"closed-set verification must fail closed"},
+    {"id":"rt-006","attack":"Rollback snapshot belongs to a foreign run","invariant":"restore must be rejected"},
+    {"id":"rt-007","attack":"PASS represented as string truthiness in a boolean gate","invariant":"strict type validation must reject malformed gate input"},
+    {"id":"rt-008","attack":"Out-of-order event replay","invariant":"canonical replay must remain deterministic by sequence and preserve parent references"}
+  ]
+}

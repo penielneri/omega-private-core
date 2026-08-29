@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:hermes-omega:capability:1.0.0",
+  "title":"HERMES Capability Record",
+  "type":"object",
+  "required":["CAPABILITY_ID","NAME","DOMAIN","DESCRIPTION","MODULE_OWNER","DEPENDENCIES","STATUS","DECLARED_CAPABILITY","OBSERVED_CAPABILITY","DEMONSTRATED_CAPABILITY","BASELINE_SCORE","CURRENT_SCORE","CONFIDENCE","LAST_TEST","TEST_SUITE","HOLDOUT_SCORE","GENERALIZATION_SCORE","KNOWN_FAILURES","LIMITATIONS","EVIDENCE_IDS"],
+  "properties":{
+    "CAPABILITY_ID":{"type":"string"},"NAME":{"type":"string"},"DOMAIN":{"type":"string"},"DESCRIPTION":{"type":"string"},"MODULE_OWNER":{"type":"string"},"DEPENDENCIES":{},"STATUS":{"enum":["DEFINED","IMPLEMENTED","TESTED","VALIDATED","DEGRADED","BLOCKED","SIMULATED"]},"DECLARED_CAPABILITY":{},"OBSERVED_CAPABILITY":{},"DEMONSTRATED_CAPABILITY":{},"BASELINE_SCORE":{},"CURRENT_SCORE":{},"CONFIDENCE":{},"LAST_TEST":{},"TEST_SUITE":{"type":"array"},"HOLDOUT_SCORE":{},"GENERALIZATION_SCORE":{},"KNOWN_FAILURES":{"type":"array"},"LIMITATIONS":{"type":"array"},"EVIDENCE_IDS":{"type":"array","items":{"type":"string"}}
+  },
+  "additionalProperties":false
+}

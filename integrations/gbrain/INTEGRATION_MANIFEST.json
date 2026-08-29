@@ -1,0 +1,14 @@
+{
+  "scope": [
+    "gateway.py",
+    "request.schema.json",
+    "README.md",
+    "test_gateway.py"
+  ],
+  "sha256": {
+    "gateway.py": "dc6b4b05fc5f59038afdb4561f0896bc4af705d2a79f071284c2610912ada51c",
+    "request.schema.json": "0f04852be47fbcc77f9307bd9f362021e0fa3eb18abda76baf8bf79e4644faa5",
+    "README.md": "4d51afc9501796cc284415a6be89f6fff393ebeedc1ef88e22a429565eb795da",
+    "test_gateway.py": "cbfa3746fa841bb48b8ce284b27663bbf7bacc73fc737ced4d724de6216fef8b"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "catalog_id": "HERMES-OMEGA-FEDERATION-001",
+  "status": "PASS_LOCAL_CATALOG_WITH_EXPLICIT_BLOCKERS",
+  "observed_at": "2026-08-28T05:14:23.514571+00:00",
+  "profile": "default",
+  "scope": "active MCPs and plugins plus disabled rollback records registered at the Omega control-plane boundary",
+  "source_inventory": {
+    "path": "artifacts/agent_reach_integration/HERMES_OMEGA_FEDERATION_INVENTORY_001.json",
+    "sha256": "d13b45f3fa85edd156570b9d9b0c42a456b4dd5d8b5121bf9f03cf66b7289bdb"
+  },
+  "components": [
+    {
+      "component_id": "mcp.gbrain",
+      "name": "GBrain MCP",
+      "kind": "mcp",
+      "source": "/opt/data/home/.bun/bin/gbrain",
+      "status": "ACTIVE_EXISTING_PROCESS_NATIVE_WRITE_SURFACE_EXPOSED",
+      "declared_capabilities": [
+        "recall",
+        "entity",
+        "context_pack",
+        "delta",
+        "remember",
+        "forget",
+        "synthesize"
+      ],
+      "safe_capabilities": [
+        "recall",
+        "entity",
+        "context_pack",
+        "delta"
+      ],
+      "blocked_capabilities": [
+        "remember",
+        "forget",
+        "synthesize"
+      ],
+      "effect_class": "memory_read_write_and_model_call",
+      "evidence": [
+        "live_mcp_recall",
+        "dashboard_owned_stdio_process"
+      ],
+      "notes": [
+        "mcp_test_second_instance_blocked_by_singleton_lock",
+        "native_write_filter_not_applied"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "CONFIGURED_READ_ONLY_FILTER_PENDING_RESTART",
+        "observed_operations": [
+          "recall"
+        ],
+        "probe": "read-only include filter is configured; current dashboard/gateway processes require restart before effective-tool verification",
+        "configured_read_only_tools": [
+          "context_pack",
+          "delta",
+          "entity",
+          "recall"
+        ],
+        "native_filter_effective": false
+      }
+    },
+    {
+      "component_id": "mcp.haesd-oracle",
+      "name": "HAESD-004 Oracle MCP",
+      "kind": "mcp",
+      "source": "/opt/data/hermes015_overlay/oracle_mcp.py",
+      "status": "ACTIVE_READ_ONLY_VERIFIED",
+      "declared_capabilities": [
+        "oracle_health",
+        "oracle_validate_artifacts",
+        "oracle_current_evidence"
+      ],
+      "safe_capabilities": [
+        "oracle_health",
+        "oracle_validate_artifacts",
+        "oracle_current_evidence"
+      ],
+      "blocked_capabilities": [],
+      "effect_class": "local_read_only",
+      "evidence": [
+        "hermes_mcp_test",
+        "oracle_health",
+        "oracle_current_evidence"
+      ],
+      "notes": [
+        "runtime_promotion_hold",
+        "synthetic_structural_evidence"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "PASS_READ_ONLY",
+        "observed_operations": [
+          "oracle_health",
+          "oracle_current_evidence"
+        ],
+        "probe": "health/evidence returned valid manifest and 7/7 local structural tests"
+      }
+    },
+    {
+      "component_id": "mcp.n8n",
+      "name": "n8n MCP",
+      "kind": "mcp",
+      "source": "/opt/data/mcp-installs/n8n/server.py",
+      "status": "BLOCKED_EXTERNAL_404",
+      "declared_capabilities": [
+        "health",
+        "list_workflows",
+        "get_workflow",
+        "find_workflows",
+        "list_executions",
+        "get_execution",
+        "recent_failures",
+        "export_workflow",
+        "activate_workflow",
+        "deactivate_workflow",
+        "container_logs"
+      ],
+      "safe_capabilities": [
+        "health",
+        "list_workflows",
+        "get_workflow",
+        "find_workflows",
+        "list_executions",
+        "get_execution",
+        "recent_failures",
+        "export_workflow"
+      ],
+      "blocked_capabilities": [
+        "activate_workflow",
+        "deactivate_workflow",
+        "container_logs"
+      ],
+      "effect_class": "external_api_read_write",
+      "evidence": [
+        "hermes_mcp_test",
+        "api_health_404",
+        "read_only_tool_selection"
+      ],
+      "notes": [
+        "base_url_returns_404",
+        "api_key_configured_but_not_proven_valid"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "BLOCKED_EXTERNAL_404",
+        "observed_operations": [
+          "health",
+          "list_workflows",
+          "recent_failures"
+        ],
+        "probe": "configured API returned 404 on root, healthz, health, api/v1/workflows, and rest/workflows"
+      }
+    },
+    {
+      "component_id": "mcp.omega-agent-reach",
+      "name": "Omega Agent Reach MCP",
+      "kind": "mcp",
+      "source": "${OMEGA_SOURCE_ROOT}/integrations/agent_reach_mcp/server.py",
+      "status": "ACTIVE_READ_ONLY_VERIFIED",
+      "declared_capabilities": [
+        "agent_reach_status",
+        "agent_reach_read_url",
+        "agent_reach_search",
+        "federation_status"
+      ],
+      "safe_capabilities": [
+        "agent_reach_status",
+        "agent_reach_read_url",
+        "agent_reach_search",
+        "federation_status"
+      ],
+      "blocked_capabilities": [],
+      "effect_class": "bounded_external_read",
+      "evidence": [
+        "hermes_mcp_test",
+        "protocol_smoke",
+        "federation_catalog_smoke",
+        "external_smoke",
+        "v2ex_exa_live_smoke"
+      ],
+      "notes": [
+        "semantic_quality_hold",
+        "authenticated_channels_conditional"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "PASS_READ_ONLY",
+        "observed_operations": [
+          "agent_reach_status",
+          "agent_reach_read_url",
+          "agent_reach_search",
+          "omega_federation_status"
+        ],
+        "probe": "MCP discovery and external read-only smoke passed"
+      }
+    },
+    {
+      "component_id": "plugin.email-platform",
+      "name": "Bundled Email Platform",
+      "kind": "plugin",
+      "source": "platforms/email",
+      "status": "DISABLED_OPERATOR_SELECTED",
+      "declared_capabilities": [
+        "imap_receive",
+        "smtp_send"
+      ],
+      "safe_capabilities": [],
+      "blocked_capabilities": [
+        "imap_receive",
+        "smtp_send"
+      ],
+      "effect_class": "external_messaging_read_write",
+      "evidence": [
+        "plugins_list_enabled",
+        "plugin_show"
+      ],
+      "notes": [
+        "disabled_by_operator_retained_for_rollback"
+      ],
+      "active": false,
+      "observation": {
+        "observed_status": "DISABLED_OPERATOR_SELECTED",
+        "observed_operations": [],
+        "probe": "bundled email platform disabled through supported Hermes plugin command; retained for rollback, no IMAP/SMTP action performed"
+      }
+    },
+    {
+      "component_id": "plugin.email-secure-hostinger",
+      "name": "User Email Secure Hostinger",
+      "kind": "plugin",
+      "source": "/opt/data/plugins/email-secure-hostinger",
+      "status": "ACTIVE_EXTERNAL_EFFECT_GATE",
+      "declared_capabilities": [
+        "imap_receive",
+        "smtp_send"
+      ],
+      "safe_capabilities": [],
+      "blocked_capabilities": [
+        "imap_receive",
+        "smtp_send"
+      ],
+      "effect_class": "external_messaging_read_write",
+      "evidence": [
+        "plugins_list_enabled",
+        "plugin_source_audit"
+      ],
+      "notes": [
+        "effective_email_registration_selected",
+        "profile_scoped_secret_reads_tested",
+        "release_manifest_present"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "PASS_PLUGIN_DOCTOR_EXTERNAL_EFFECT_NOT_PROBED",
+        "observed_operations": [],
+        "probe": "user plugin doctor, profile-scope tests, and 7-entry release manifest passed; no IMAP/SMTP connection or send performed",
+        "release_manifest_sha256": "9f9f507c201ad4f0fdd3e9c2b90868ab0e6b2651cf448dafcdd2ab57c10f796e"
+      }
+    },
+    {
+      "component_id": "plugin.hermes-omega",
+      "name": "Hermes Omega Observer Plugin",
+      "kind": "plugin",
+      "source": "/opt/data/plugins/hermes-omega",
+      "status": "ACTIVE_METADATA_ONLY_VERIFIED",
+      "declared_capabilities": [
+        "bounded_observe",
+        "metadata_digest"
+      ],
+      "safe_capabilities": [
+        "bounded_observe",
+        "metadata_digest"
+      ],
+      "blocked_capabilities": [],
+      "effect_class": "local_metadata_only",
+      "evidence": [
+        "live_plugin_bridge",
+        "bounded_state_permissions"
+      ],
+      "notes": [
+        "no_tools_or_provider_calls"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "PASS_METADATA_ONLY",
+        "observed_operations": [
+          "bounded_observe",
+          "metadata_digest"
+        ],
+        "probe": "live observer bridge and bounded state permissions passed"
+      }
+    },
+    {
+      "component_id": "plugin.raft-platform",
+      "name": "Bundled Raft Platform",
+      "kind": "plugin",
+      "source": "platforms/raft",
+      "status": "DISABLED_OPERATOR_SELECTED",
+      "declared_capabilities": [
+        "loopback_wake_hint",
+        "raft_read",
+        "raft_send"
+      ],
+      "safe_capabilities": [],
+      "blocked_capabilities": [
+        "loopback_wake_hint",
+        "raft_read",
+        "raft_send"
+      ],
+      "effect_class": "external_agent_messaging",
+      "evidence": [
+        "plugins_list_enabled",
+        "plugin_show"
+      ],
+      "notes": [
+        "live_transport_not_tested",
+        "wake_is_authenticated_control_trigger"
+      ],
+      "active": false,
+      "observation": {
+        "observed_status": "DISABLED_OPERATOR_SELECTED",
+        "observed_operations": [],
+        "probe": "bundled plugin doctor passed with hook-declaration warnings; no wake, read, send, or loopback transport action performed"
+      }
+    },
+    {
+      "component_id": "plugin.security-guidance",
+      "name": "Bundled Security Guidance",
+      "kind": "plugin",
+      "source": "security-guidance",
+      "status": "ACTIVE_LOCAL_HOOK_UNVERIFIED",
+      "declared_capabilities": [
+        "file_write_warning"
+      ],
+      "safe_capabilities": [
+        "file_write_warning"
+      ],
+      "blocked_capabilities": [],
+      "effect_class": "local_non_blocking_warning",
+      "evidence": [
+        "plugins_list_enabled",
+        "plugin_show"
+      ],
+      "notes": [
+        "warning_is_non_blocking"
+      ],
+      "active": true,
+      "observation": {
+        "observed_status": "PASS_PLUGIN_DOCTOR_LOCAL_HOOK_WITH_WARNINGS",
+        "observed_operations": [],
+        "probe": "bundled plugin doctor passed with hook-declaration warnings; no warning-hook mutation test performed"
+      }
+    }
+  ],
+  "active_component_count": 7,
+  "active_mcp_count": 4,
+  "active_plugin_count": 3,
+  "disabled_rollback_record_count": 2,
+  "operator_decisions_required": [
+    "provide or repair the n8n base URL before enabling n8n API reads",
+    "apply the new federation tool and native gbrain/Raft gates to the current gateway through authenticated restart",
+    "verify one-profile-per-process behavior in the live Hermes loader"
+  ],
+  "safety": {
+    "catalog_external_execution": false,
+    "catalog_external_write_scope": [],
+    "native_components_stay_at_hermes_boundary": true,
+    "credential_values_emitted": false,
+    "credential_values_propagated": false,
+    "mutating_native_operations_promoted": false
+  },
+  "non_claims": [
+    "Catalogue registration is not a proxy for semantic quality or production readiness.",
+    "A configured component is not necessarily operational; each observation retains its own status.",
+    "A read-only Omega boundary does not remove native external effects from email, Raft, or n8n."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "manifest_filename": "RELEASE-MANIFEST.json",
+  "source": {
+    "name": "Agent Reach",
+    "url": "https://github.com/Panniantong/agent-reach",
+    "version": "1.5.0",
+    "commit": "06c202b03400a7d31886bf4399213706da1a0324"
+  },
+  "entries": [
+    {
+      "path": "README.md",
+      "bytes": 3970,
+      "sha256": "3dab47952c741ee3af336484fd019d166a984d5dd399cd7ab4b5b7315b6565d6"
+    },
+    {
+      "path": "active_exa_smoke.py",
+      "bytes": 1850,
+      "sha256": "9513fd0fe64961f3a9d4b83dea79824852b7ea138607da8665dd424dbd71ca6b"
+    },
+    {
+      "path": "active_status_smoke.py",
+      "bytes": 1867,
+      "sha256": "8e4b67a93c51a3d400b01bfb39b48b1595116f6b6365002d4097350241420f2e"
+    },
+    {
+      "path": "external_smoke.py",
+      "bytes": 2820,
+      "sha256": "a633a7b6b0b84e181347a055d8b7e1445f4712e66d33a9d5bfc74d381323ce31"
+    },
+    {
+      "path": "manifest.py",
+      "bytes": 5064,
+      "sha256": "d3ee2c1f15ea322fdc7c491e1e39c8408698dea0556262756f581b9abfdd23f3"
+    },
+    {
+      "path": "omega_federation_catalog.json",
+      "bytes": 11677,
+      "sha256": "3eb421db13256282fc450fc3956333394fffc44ac1bf6023750eb9405faa849a"
+    },
+    {
+      "path": "protocol_smoke.py",
+      "bytes": 2493,
+      "sha256": "cb2c3352ea9c4b8e54b5f38e6222b841b2ae0f4693d415c2a17c232e6c96b058"
+    },
+    {
+      "path": "semantic_eval.py",
+      "bytes": 8671,
+      "sha256": "0f2a85d74013790eb57b4f28d03b7d0be8d9bcf76963ef588911c1ebceca797d"
+    },
+    {
+      "path": "semantic_holdout.py",
+      "bytes": 29492,
+      "sha256": "2aff00d729f661346ae5b2f1682181ba2af9abb8e1209dbbbf72e977b46282a1"
+    },
+    {
+      "path": "semantic_holdout_inputs_v1.json",
+      "bytes": 2066,
+      "sha256": "e20c389c8c2dc9942bedcc11aa9697a76c6aa81bf46ec5cf28bece3f2e1125ff"
+    },
+    {
+      "path": "server.py",
+      "bytes": 42998,
+      "sha256": "374ae5999890b7f275b54282a3494fc3deeb4735b13222ebfb2344e5e513ac54"
+    },
+    {
+      "path": "tests/test_manifest.py",
+      "bytes": 2233,
+      "sha256": "673f23bfc4a4dc59662526b9e1843fe959fdca631f20bbc59bd7bab3b3d0cf71"
+    },
+    {
+      "path": "tests/test_semantic_holdout.py",
+      "bytes": 5525,
+      "sha256": "060bf8a140781d31933747b31b2e1dde285dfa743aa3b84f3f1d8bb83769ca86"
+    },
+    {
+      "path": "tests/test_server.py",
+      "bytes": 20048,
+      "sha256": "c6a7bda776719f90e4ce96b040dd2f0d45e233bd67b631497711db101a202c7a"
+    },
+    {
+      "path": "youtube_smoke.py",
+      "bytes": 2581,
+      "sha256": "b06df7ce2df4f4a746cff2c822e1e25e67ae4412099ce6349d377c77f8409eb5"
+    }
+  ]
+}

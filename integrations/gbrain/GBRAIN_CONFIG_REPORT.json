@@ -1,0 +1,32 @@
+{
+  "protocol": "HERMES_GBRAIN_COGNITIVE_MEMORY_INTEGRATION",
+  "version": "HGCMI-001",
+  "repository": "https://github.com/garrytan/gbrain",
+  "install_ref": "github:garrytan/gbrain#latest-stable",
+  "install_commit": "67e7e8a9246b75b9aec359e17dc3e5746d62fc62",
+  "gbrain_version": "0.46.28.0",
+  "bun_version": "1.4.0",
+  "install_method": "bun global GitHub package; official fallback binary extraction was used only for Bun because unzip was unavailable",
+  "database": "PGLite",
+  "database_path": "/opt/data/home/.gbrain/brain.pglite",
+  "schema_version": 140,
+  "brain_repo": "/opt/data/home/hermes-brain",
+  "search_mode": "balanced",
+  "embedding_capability": "KEYWORD_ONLY",
+  "embedding_provider": null,
+  "reranker": "disabled; no provider key and ZeroEntropy sunset avoided",
+  "chat_capability": "NOT_CONFIGURED_FOR_GBRAIN",
+  "mcp_surface": "verbs",
+  "mcp_tools": 7,
+  "mcp_canonical": "enabled; add-time handshake passed",
+  "mcp_independent_test": "Hermes temporary profile test passed; canonical second-process test is blocked by PGlite single-writer by design",
+  "source_default": {"id":"default","local_path":"/opt/data/home/hermes-brain"},
+  "last_observed_stats": {"pages":4,"chunks":8,"embedded":0,"links":2,"timeline":2},
+  "promotion": "HOLD_EXPERIMENTAL_MEMORY_MODE",
+  "primary_long_term_memory": false,
+  "non_claims": [
+    "No semantic search, reranking, synthesis, capability gain, generalization, weight update, or production improvement was demonstrated.",
+    "GBrain is not the HERMES cognitive kernel.",
+    "Cron 23-25 prompt bridges are configured, but a real scheduled learning episode has not yet been observed writing validated knowledge."
+  ]
+}

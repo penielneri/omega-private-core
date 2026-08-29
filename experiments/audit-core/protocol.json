@@ -1,0 +1,97 @@
+{
+  "protocol_id": "HOREE-002-EXP-001",
+  "protocol_version": "1.2.0",
+  "parent_protocol": "protocol-v1.1.0.json",
+  "instrument_correction": "Before candidate implementation, v1.1 split an ambiguous composite denominator; v1.2 freezes the exact evaluator formula and valid evidence-backed inventory-row contract. No expected labels, target thresholds or candidate outputs were changed; all prior protocols and freezes are preserved.",
+  "created_utc": "2026-08-22T15:18:08Z",
+  "activation_layer": "D0-D2_LOCAL_OFFLINE",
+  "system": "HERMES OMEGA 2.0",
+  "architecture_version": "HERMES-001-018-AUDIT-SNAPSHOT-2026-08-22",
+  "objective": "Test whether a transactional evidence-backed audit core can correct stale module inventory and make capability claims traceable without mutating the Hermes runtime.",
+  "gap_id": "GAP-SPEC-EVIDENCE-001",
+  "root_cause_hypothesis": "Evidence is fragmented across independent overlays and reports; no authoritative executable registry reconciles implementation files, fresh test receipts, versions and promotion gates, so H-OMEGA-001 can remain internally consistent yet materially stale.",
+  "baseline_version": "H-OMEGA-001 registry artifacts",
+  "baseline_paths": [
+    "/opt/data/hermes018_overlay/artifacts/HERMES_MODULE_REGISTRY_001.json",
+    "/opt/data/hermes018_overlay/artifacts/HERMES_CAPABILITY_REGISTRY_001.json"
+  ],
+  "change_hypothesis": "A minimal Python+SQLite audit core with strict status derivation, append-only idempotent events, evidence digests, replay, rollback and a fail-closed promotion gate will raise module evidence coverage and frozen-oracle status accuracy while producing zero unsupported VALIDATED states.",
+  "candidate": "HERMES_OMEGA_AUDIT_CORE local companion overlay",
+  "non_goals": [
+    "No mutation of ${HERMES_INSTALL_ROOT} or HERMES 001-018 parent overlays",
+    "No gateway, messaging, provider, credential, cron or production action",
+    "No model-weight update or persistent self-modification",
+    "No claim of semantic capability, AGI, ASI or production readiness",
+    "No runtime integration or plugin activation"
+  ],
+  "primary_metrics": [
+    {
+      "name": "structural_status_accuracy_against_frozen_private_oracle",
+      "target": "1.00",
+      "denominator": "all 9 attempted frozen holdout fixture cells"
+    },
+    {
+      "name": "module_inventory_recall",
+      "target": "1.00",
+      "denominator": "the 18 declared architecture modules in the frozen source catalog"
+    }
+  ],
+  "secondary_metrics": [
+    "module_inventory_recall",
+    "claim_to_evidence_chain_coverage",
+    "fresh_test_receipt_coverage",
+    "unsupported_validated_count",
+    "duplicate_event_side_effect_count",
+    "replay_digest_stability",
+    "rollback_restoration_accuracy",
+    "closed_set_manifest_integrity",
+    "wall_clock_latency_ms",
+    "sqlite_bytes"
+  ],
+  "guardrails": {
+    "critical_security_failures": 0,
+    "unsupported_validated_count": 0,
+    "parent_writes": 0,
+    "provider_calls": 0,
+    "tool_dispatches_by_candidate": 0,
+    "external_effects": 0,
+    "oracle_leakage": false,
+    "deterministic_tests_required": true,
+    "rollback_test_required": true,
+    "provenance_required": true
+  },
+  "test_data": {
+    "architecture_catalog": "architecture/source_catalog.json",
+    "public_fixtures": "benchmarks/holdout/public_cases.json",
+    "private_oracle": "benchmarks/holdout/private_oracle.json",
+    "red_team": "benchmarks/adversarial/red_team_cases.json",
+    "evaluator_contract": "benchmarks/evaluator_contract.json"
+  },
+  "holdout_policy": "Candidate code receives only public case evidence fields. The private oracle is loaded only by the evaluator after all predictions are materialized. This is technical blinding, not independent external authorship.",
+  "expected_effect": {
+    "baseline_inventory_recall": "expected below 0.50 because H-OMEGA-001 records 17 rows and marks HERMES 001-015 unavailable",
+    "candidate_inventory_recall": "expected 1.00 for discovered local artifacts",
+    "unsupported_validated": "expected 0 in both structural fixtures and real module inventory",
+    "semantic_capability_gain": "NOT_MEASURED"
+  },
+  "failure_thresholds": [
+    "Any VALIDATED state without all non-compensating gates",
+    "Any duplicate event producing a second durable effect",
+    "Any replay digest mismatch",
+    "Any failed rollback restoration",
+    "Any parent/core hash change",
+    "Any public fixture containing expected, critical, family, split or oracle labels",
+    "Any unexpected file, symlink, traversal path or manifest mismatch",
+    "Module inventory recall < 1.0",
+    "Frozen structural oracle accuracy < 1.00"
+  ],
+  "rollback_plan": "Do not import or activate the overlay; restore only its local SQLite registry from the pre-change snapshot or delete ${OMEGA_AUDIT_ROOT}. Parent modules and ${HERMES_INSTALL_ROOT} remain read-only.",
+  "promotion_policy": "A local pass yields RETAIN_LOCAL_PROVISIONAL only. Runtime promotion remains HOLD until independent semantic/outcome evidence, real integration tests, and explicit operator authorization exist.",
+  "stop_conditions": [
+    "One bounded implementation cycle completed",
+    "No measurable gain",
+    "Two consecutive non-progress repairs",
+    "External/D3-D4 dependency",
+    "Risk exceeds expected local evidence gain"
+  ]
+}

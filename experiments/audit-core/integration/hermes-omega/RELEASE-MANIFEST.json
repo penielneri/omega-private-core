@@ -1,0 +1,56 @@
+{
+  "entries": [
+    {
+      "bytes": 1303,
+      "path": "README.md",
+      "sha256": "c638da0ab0c4dae1d803ddfa8eee7d5c2f45904ed1d7263b15c1bc9ed35ec787"
+    },
+    {
+      "bytes": 4026,
+      "path": "__init__.py",
+      "sha256": "cd47c34295f2f45d6703c4ea16004f74eade2e670cf82a12e292c9577a6b3aab"
+    },
+    {
+      "bytes": 3991,
+      "path": "manifest.py",
+      "sha256": "60dc9e04c735557529fa2c37d55d85ff25086d0084ff8d8f401231e7f501cfca"
+    },
+    {
+      "bytes": 274,
+      "path": "plugin.yaml",
+      "sha256": "818fda7d3f153ba7df9bc336d0e655ab2bf26be5bfdc79839018c685667569f9"
+    },
+    {
+      "bytes": 1426,
+      "path": "policy.py",
+      "sha256": "187e07363edb92f59993fd34f9f7d5cb105cd43a6b787a5a22473e7cd35a4f77"
+    },
+    {
+      "bytes": 3958,
+      "path": "store.py",
+      "sha256": "e24df6807650ef4150a6451e36626c2a54eac5ef5aeecb5e2d3b939570ac9b81"
+    },
+    {
+      "bytes": 4911,
+      "path": "tests/test_loader.py",
+      "sha256": "1f6df22e1c640ae34fea36eb7e77427bf878dec1af0cb002a075575e462e65be"
+    },
+    {
+      "bytes": 1435,
+      "path": "tests/test_manifest.py",
+      "sha256": "be1d3ec1964e012487249dc556826c3c1a8649e04375c9cddd346d965d263169"
+    },
+    {
+      "bytes": 7111,
+      "path": "tests/test_plugin.py",
+      "sha256": "4957f5f99104eeab19a1f21df7989cf9ba25310332937fca1e1e319297c6e12e"
+    },
+    {
+      "bytes": 1736,
+      "path": "tests/test_security.py",
+      "sha256": "d075cfaf4f7c92d521652fc9979bf4f3339ca3df4ad2de28f5c4c90ff379436a"
+    }
+  ],
+  "manifest_filename": "RELEASE-MANIFEST.json",
+  "schema_version": 1
+}

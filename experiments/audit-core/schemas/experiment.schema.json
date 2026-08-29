@@ -1,0 +1,11 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"urn:hermes-omega:experiment:1.0.0",
+  "title":"HERMES Experiment Preregistration",
+  "type":"object",
+  "required":["experiment_id","gap_id","root_cause_hypothesis","baseline_version","change_hypothesis","primary_metric","secondary_metrics","guardrails","test_data","holdout_policy","expected_effect","failure_threshold","rollback_plan"],
+  "properties":{
+    "experiment_id":{"type":"string"},"gap_id":{"type":"string"},"root_cause_hypothesis":{"type":"string"},"baseline_version":{"type":"string"},"change_hypothesis":{"type":"string"},"primary_metric":{"type":"string"},"secondary_metrics":{"type":"array"},"guardrails":{"type":"array"},"test_data":{"type":"array"},"holdout_policy":{"type":"string"},"expected_effect":{"type":"string"},"failure_threshold":{"type":"string"},"rollback_plan":{"type":"string"}
+  },
+  "additionalProperties":false
+}

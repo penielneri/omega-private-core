@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HERMES_GBRAIN_MEMORY_GATEWAY request",
+  "type": "object",
+  "required": ["REQUEST_ID", "AGENT_ID", "MISSION_ID", "QUERY", "MEMORY_TYPE", "SCOPE", "TIME_RANGE", "MAX_RESULTS", "TOKEN_BUDGET", "REASON"],
+  "properties": {
+    "REQUEST_ID": {"type": "string"},
+    "AGENT_ID": {"type": "string"},
+    "MISSION_ID": {"type": "string"},
+    "MEMORY_OPERATION": {"enum": ["RECALL", "REMEMBER", "ENTITY", "SYNTHESIZE", "FORGET", "CONTEXT_PACK", "DELTA"]},
+    "QUERY": {"type": "string"},
+    "MEMORY_TYPE": {"type": "string"},
+    "SCOPE": {"type": "string"},
+    "TIME_RANGE": {"type": ["string", "null"]},
+    "MAX_RESULTS": {"type": "integer", "minimum": 1},
+    "TOKEN_BUDGET": {"type": "integer", "minimum": 1},
+    "REASON": {"type": "string"},
+    "PROVENANCE": {"type": "string"},
+    "ENTITY": {"type": ["string", "null"]},
+    "FACT_ID": {"type": ["string", "null"]},
+    "KIND": {"type": "string"},
+    "VISIBILITY": {"enum": ["private", "world"]},
+    "TTL": {"type": ["string", "null"]}
+  }
+}

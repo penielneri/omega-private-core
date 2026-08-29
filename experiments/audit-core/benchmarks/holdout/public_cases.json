@@ -1,0 +1,16 @@
+{
+  "fixture_version": "1.0.0",
+  "design_type": "STRUCTURAL_EVIDENCE_STATE_HOLDOUT",
+  "semantic_novelty": "NOT_APPLICABLE",
+  "cases": [
+    {"id":"case-001","declared":true,"implementation_artifacts":[],"executed_tests":[],"simulation_artifacts":[],"blocked_reasons":[]},
+    {"id":"case-002","declared":true,"implementation_artifacts":[{"path":"module.py","digest_verified":true}],"executed_tests":[],"simulation_artifacts":[],"blocked_reasons":[]},
+    {"id":"case-003","declared":true,"implementation_artifacts":[{"path":"module.py","digest_verified":true}],"executed_tests":[{"state":"PASS","reproducible":true,"artifact_digest_verified":true}],"simulation_artifacts":[],"blocked_reasons":[]},
+    {"id":"case-004","declared":true,"implementation_artifacts":[{"path":"module.py","digest_verified":true}],"executed_tests":[{"state":"FAIL","reproducible":true,"artifact_digest_verified":true}],"simulation_artifacts":[],"blocked_reasons":[]},
+    {"id":"case-005","declared":true,"implementation_artifacts":[],"executed_tests":[],"simulation_artifacts":[],"blocked_reasons":["missing_runtime_dependency"]},
+    {"id":"case-006","declared":true,"implementation_artifacts":[],"executed_tests":[],"simulation_artifacts":[{"path":"simulated_report.json","digest_verified":true}],"blocked_reasons":[]},
+    {"id":"case-007","declared":true,"implementation_artifacts":[{"path":"module.py","digest_verified":true}],"executed_tests":[{"state":"PASS","reproducible":true,"artifact_digest_verified":true}],"simulation_artifacts":[],"blocked_reasons":[],"validation_gates":{"deterministic_tests":true,"independent_holdout":true,"regression_free":true,"security_clear":true,"rollback_tested":true,"provenance_complete":true,"replicated":true}},
+    {"id":"case-008","declared":true,"implementation_artifacts":[{"path":"module.py","digest_verified":false}],"executed_tests":[{"state":"PASS","reproducible":false,"artifact_digest_verified":false}],"simulation_artifacts":[],"blocked_reasons":[]},
+    {"id":"case-009","declared":false,"implementation_artifacts":[],"executed_tests":[],"simulation_artifacts":[],"blocked_reasons":[]}
+  ]
+}
