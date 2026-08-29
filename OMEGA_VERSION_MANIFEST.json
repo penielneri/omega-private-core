@@ -11,7 +11,7 @@
   "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4;REMOTE_CLEAN_CLONE_PASS",
   "security_status": "PASS_CONFIRMED0_LIKELY0",
   "privacy_status": "PASS",
-  "validation_status": "READY_FOR_SYNC",
-  "git_commit": null,
+  "validation_status": "POST_PUSH_VALIDATED",
+  "git_commit": "319951a50c60bbc6c14553f6586dea9496d386ac",
   "known_limitations": ["automatic unattended sync not activated", "semantic and production claims remain HOLD", "external MCP loader tests require Hermes host runtime"]
 }

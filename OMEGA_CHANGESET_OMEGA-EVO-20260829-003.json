@@ -17,6 +17,6 @@
   "migration_required": false,
   "rollback_available": true,
   "tests": {"runtime_core": 47, "plugin": 17, "audit_core": 29, "controls": 4},
-  "evidence": ["README/logo created", "local tests and scans pending final rerun", "no runtime files changed"],
-  "status": "READY_FOR_SYNC"
+  "evidence": ["README/logo created", "local tests passed", "scans passed", "no runtime files changed", "private sync passed", "clean-clone validation passed"],
+  "status": "POST_PUSH_VALIDATED"
 }
