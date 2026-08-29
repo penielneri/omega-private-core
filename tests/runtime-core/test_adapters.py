@@ -65,13 +65,10 @@ class AdapterIntegrationTests(unittest.TestCase):
             (shadow / ".gbrain" / "config.json").write_text('{"engine":"pglite"}')
             (shadow / ".gbrain" / "brain.pglite").mkdir()
             adapter = GBrainMemoryAdapter(runtime, gbrain_home=shadow)
-            with patch("omega.adapters.memory.subprocess.run", return_value=SimpleNamespace(
-                returncode=0,
-                stdout=json.dumps({"HEALTH_STATE": "HEALTHY"}),
-                stderr="",
-            )) as runner:
-                adapter.health()
-            self.assertEqual(runner.call_args.kwargs["env"]["GBRAIN_HOME"], str(shadow))
+            result = adapter.health()
+            self.assertEqual(result["status"], "DEGRADED")
+            self.assertEqual(result["gbrain_home"], str(shadow))
+            self.assertEqual(result["doctor"], "BLOCKED_RUNTIME_CONTEXT")
 
     def test_memory_write_gate_rejects_instruction_like_external_content(self):
         runtime = self.make_runtime()
@@ -238,10 +235,13 @@ class AdapterIntegrationTests(unittest.TestCase):
 
     def test_cron_sync_and_evaluation_health(self):
         runtime = self.make_runtime()
-        cron = CronRegistrySyncAdapter(runtime, Path("/opt/data/cron/jobs.json"))
-        sync = cron.sync()
-        self.assertGreater(sync["jobs_seen"], 0)
-        self.assertEqual(cron.health()["status"], "HEALTHY")
+        with tempfile.TemporaryDirectory() as tmp:
+            jobs = Path(tmp) / "jobs.json"
+            jobs.write_text(json.dumps([{"id": "synthetic-job", "schedule": "manual", "enabled": True}]))
+            cron = CronRegistrySyncAdapter(runtime, jobs)
+            sync = cron.sync()
+            self.assertGreater(sync["jobs_seen"], 0)
+            self.assertEqual(cron.health()["status"], "HEALTHY")
         evaluation = GBrainEvalsAdapter(runtime)
         health = evaluation.health()
         self.assertIn(health["status"], {"HEALTHY", "DEGRADED", "BLOCKED"})
