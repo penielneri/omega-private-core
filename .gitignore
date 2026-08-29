@@ -8,6 +8,7 @@
 *.pfx
 credentials*
 secret*
+!scripts/secret_scan.py
 auth.json
 token.json
 

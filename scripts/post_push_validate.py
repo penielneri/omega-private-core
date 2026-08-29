@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import subprocess
 import tempfile
@@ -8,7 +9,10 @@ from pathlib import Path
 
 
 def run(args: list[str], cwd: Path) -> dict:
-    result = subprocess.run(args, cwd=cwd, text=True, capture_output=True, check=False)
+    env = os.environ.copy()
+    if args[:2] == ['uv', 'run']:
+        env['PYTHONPATH'] = 'experiments/audit-core/src'
+    result = subprocess.run(args, cwd=cwd, text=True, capture_output=True, env=env, check=False)
     return {'command': ' '.join(args[:3]), 'returncode': result.returncode, 'status': 'PASS' if result.returncode == 0 else 'FAIL'}
 
 
@@ -22,7 +26,9 @@ def main() -> int:
         clone = Path(tmp) / 'repo'
         checks.append(run(['git', 'clone', '--branch', args.ref, f'https://github.com/{args.remote}.git', str(clone)], Path(tmp)))
         if checks[-1]['returncode'] == 0:
-            checks.append(run(['python3', '-m', 'pytest', '-q'], clone))
+            checks.append(run(['uv', 'run', '--with', 'pytest', 'pytest', '-q'], clone))
+            checks.append(run(['uv', 'run', '--with', 'pytest', 'pytest', 'agents/hermes_omega_plugin/tests', '-q'], clone))
+            checks.append(run(['uv', 'run', '--with', 'pytest', 'pytest', 'experiments/audit-core/tests', '-q'], clone))
             checks.append(run(['python3', 'scripts/secret_scan.py', '.'], clone))
             checks.append(run(['python3', 'scripts/pii_scan.py', '.'], clone))
             checks.append(run(['python3', 'scripts/private_memory_scan.py', '.'], clone))
