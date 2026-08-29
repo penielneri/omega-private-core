@@ -1,60 +1,215 @@
-# OMEGA Private Core
+<p align="center">
+  <img src="docs/assets/omega-logo.svg" alt="OMEGA Private Core" width="720">
+</p>
 
-Sanitized, versioned, reproducible private mirror of the OMEGA core architecture. This repository is **not** the live runtime and is never a substitute for `/opt/hermes` or local operational state.
+<h1 align="center">OMEGA Private Core</h1>
 
-## Status
+<p align="center">
+  <strong>Sanitized · Versioned · Reproducible · Evidence-Bounded</strong><br>
+  Private source mirror of the OMEGA core architecture
+</p>
 
-- Mirror state: sanitized source baseline.
-- Runtime source: the reversible Python/SQLite overlay represented by `omega/runtime-core`.
-- Active boundaries: read-only Agent Reach MCP and bounded `hermes-omega` observer/plugin adapter.
-- `main`: latest locally validated sanitized mirror only.
-- Publication lock: enabled; no automation may change the GitHub repository to public.
-- Automatic evolution sync: implemented as a guarded tool, not activated as an unattended scheduler in this boot.
+<p align="center">
+  <a href="https://github.com/penielneri/omega-private-core/actions"><img src="https://github.com/penielneri/omega-private-core/actions/workflows/quality.yml/badge.svg" alt="Quality gates"></a>
+  <img src="https://img.shields.io/badge/visibility-private-6f42c1" alt="Private repository">
+  <img src="https://img.shields.io/badge/version-0.1.2-147d64" alt="Version 0.1.2">
+  <img src="https://img.shields.io/badge/status-post--push%20validated-147d64" alt="Post-push validated">
+</p>
 
-## Layout
+> **Important:** this repository is a sanitized development and recovery mirror. It is **not** the live OMEGA runtime and never replaces the installed host runtime or its operational state.
 
-- `omega/runtime-core/` — sanitized OMEGA runtime core source.
-- `agents/hermes_omega_plugin/` — sanitized plugin boundary and tests.
-- `integrations/agent_reach_mcp/` — read-only MCP integration.
-- `integrations/gbrain/` — generic integration code and schema only; live memory is excluded.
-- `experiments/audit-core/` — separate OMEGA 2 audit-core experiment, not active runtime.
-- `schemas/`, `docs/`, `tests/`, `scripts/` — contracts, architecture, controls, and verification.
-- `OMEGA_SOURCE_INVENTORY.json` — discovery and classification ledger.
-- `docs/evolution/EVOLUTION_LEDGER.jsonl` — append-only sanitized evolution records.
+## At a glance
 
-## Reproduce locally
+| Property | State |
+|---|---|
+| Visibility | `PRIVATE` — publication lock enabled |
+| Branch policy | `main` contains the latest validated sanitized mirror |
+| Current version | `0.1.2` |
+| Source boundary | Reversible Python/SQLite OMEGA overlay |
+| Validation | Local tests, GitHub Actions, and clean-clone post-push validation |
+| Automatic sync | Guarded tooling implemented; unattended scheduler not activated |
+| Production claims | `HOLD_EXTERNAL_EVIDENCE` |
+
+## What OMEGA is
+
+OMEGA is a bounded runtime architecture for durable state, event journaling, mission/task orchestration, checkpoints, recovery, adapters, evaluation, observability, and controlled integration boundaries.
+
+The mirror preserves the **architecture and implementation contracts** while deliberately excluding private or operational content. It is designed to answer:
+
+- What components exist and how do they interact?
+- Which state transitions and safety boundaries are explicit?
+- Can the sanitized source be tested and reconstructed independently?
+- What changed between validated versions?
+- Which claims remain unverified or environment-dependent?
+
+## Architecture map
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│                    OMEGA RUNTIME (external)                 │
+└──────────────────────────────┬───────────────────────────────┘
+                               │ bounded / read-only boundary
+                               ▼
+┌──────────────────────────────────────────────────────────────┐
+│                 SANITIZED PRIVATE SOURCE MIRROR             │
+│                                                              │
+│  runtime-core  ·  adapters  ·  state  ·  events  · recovery  │
+│  plugin        ·  MCP       ·  schemas · tests · governance  │
+└──────────────────────────────┬───────────────────────────────┘
+                               │
+                               ▼
+              validation → sanitization → versioning
+                    → private sync → clean clone
+```
+
+## Repository layout
+
+```text
+omega-private-core/
+├── omega/runtime-core/          # OMEGA runtime core source
+├── agents/hermes_omega_plugin/  # bounded plugin boundary
+├── integrations/
+│   ├── agent_reach_mcp/         # read-only MCP integration
+│   └── gbrain/                  # generic adapter/schema only
+├── experiments/audit-core/      # separate non-loading experiment
+├── schemas/                     # runtime contracts
+├── tests/                       # core and control tests
+├── scripts/                     # scans, detection, sync, validation
+├── docs/evolution/              # evolution ledger and evidence
+├── ARCHITECTURE.md              # component boundaries
+├── SECURITY.md                  # security controls
+├── PRIVACY.md                   # exclusion policy
+├── GOVERNANCE.md                # authority and promotion rules
+├── OMEGA_SOURCE_INVENTORY.json  # discovery/classification inventory
+├── OMEGA_VERSION                # semantic version
+└── OMEGA_GITHUB_SYNC_STATE.json # sync health and lock state
+```
+
+## Reproduce and validate
+
+### Install the test runner
 
 ```bash
 uv run --with pytest pytest -q
-PYTHONPATH=omega/runtime-core/src python3 -m unittest discover -s tests/runtime-core -p 'test_*.py' -v
-PYTHONPATH=experiments/audit-core/src python3 -m unittest discover -s experiments/audit-core/tests -p 'test_*.py' -v
+```
+
+### Run the validation suites
+
+```bash
+# Core runtime and sanitization controls
+uv run --with pytest pytest -q
+
+# Plugin boundary
+uv run --with pytest pytest agents/hermes_omega_plugin/tests -q
+
+# Audit-core experiment
+PYTHONPATH=experiments/audit-core/src \
+  uv run --with pytest pytest experiments/audit-core/tests -q
+```
+
+### Run privacy and security gates
+
+```bash
 python3 scripts/secret_scan.py .
 python3 scripts/pii_scan.py .
 python3 scripts/private_memory_scan.py .
-python3 scripts/reconcile.py --repo . --remote penielneri/omega-private-core
+python3 scripts/version.py .
 ```
 
-## Safe evolution flow
+### Validate a clean remote clone
+
+```bash
+python3 scripts/post_push_validate.py \
+  --remote penielneri/omega-private-core \
+  --ref main
+```
+
+The validator clones the remote into a temporary directory and reruns the suites and privacy/security gates. It does not modify the live runtime.
+
+## Safe evolution lifecycle
+
+Every repository-relevant evolution follows:
 
 ```text
-change detected
-→ baseline captured
-→ tests and regression
-→ secret/PII/private-memory scans
-→ sanitized diff review
-→ version + changelog
-→ guarded private-remote sync
-→ clean clone
-→ post-push tests
-→ sync receipt
+DETECT
+  → BASELINE
+  → IMPLEMENT
+  → TEST
+  → REGRESSION
+  → SECURITY / PRIVACY REVIEW
+  → SANITIZE
+  → VERSION + CHANGELOG
+  → GUARDED PRIVATE SYNC
+  → CLEAN CLONE
+  → POST-PUSH VALIDATION
+  → SYNC RECEIPT
 ```
 
-Use `scripts/evolution_detector.py` to classify changes. Use `scripts/repo_sync.py` only after local validation and explicit operational authorization; it refuses public remotes, failed scans, dirty preconditions, or missing lock state. `--execute` is required for a push.
+Use:
 
-## What is excluded
+```bash
+python3 scripts/evolution_detector.py .
+python3 scripts/reconcile.py --repo . --remote penielneri/omega-private-core
+python3 scripts/repo_sync.py --repo . \
+  --remote penielneri/omega-private-core \
+  --evolution-id OMEGA-EVO-YYYYMMDD-NNN
+```
 
-Raw conversations, personal memories, live runtime state, SQLite/vector databases, logs, caches, credentials, private keys, operational artifacts, and unreviewed external-effect scripts are excluded or classified for review. See `PRIVACY.md` and the inventory.
+`repo_sync.py` performs a dry run by default. A push requires `--execute` and is refused if the remote is not private, the publication lock is off, a critical scan fails, or the diff is invalid.
 
-## Limitations
+## Versioning and evidence
 
-This mirror proves a sanitized source snapshot and its tests. It does not prove production integration, semantic generalization, AGI/ASI capability, external effect safety beyond the listed gates, or continuous sync activation. Automatic sync remains `IMPLEMENTED_NOT_ACTIVE` until an explicitly authorized scheduler or event hook is installed and independently tested.
+OMEGA uses semantic versioning:
+
+- **PATCH** — documentation, reliability, or small compatible fixes;
+- **MINOR** — new compatible capabilities, modules, or workflows;
+- **MAJOR** — incompatible architecture or schema changes.
+
+Each material change records:
+
+- an `EVOLUTION_ID`;
+- previous and new version;
+- affected components;
+- security, privacy, compatibility, and rollback impact;
+- test evidence;
+- evolution commit;
+- post-push `SYNC_RECEIPT`.
+
+The evolution commit and the later receipt bookkeeping commit are intentionally distinct. See [`docs/evolution/COMMIT_SEMANTICS.md`](docs/evolution/COMMIT_SEMANTICS.md).
+
+## Privacy and security boundary
+
+This mirror must never contain:
+
+- raw conversations or private prompts;
+- personal memories, private preferences, embeddings, or knowledge records;
+- user identifiers, personal contact data, private URLs, or sensitive documents;
+- API keys, passwords, tokens, cookies, private keys, or credential files;
+- SQLite/vector databases, logs, caches, uploads, or live runtime artifacts.
+
+A confirmed secret, PII finding, private-memory finding, public remote, failed validation, or broken provenance reference blocks synchronization. Findings are reported by class and location only; values are not copied into reports.
+
+Read [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md) before contributing.
+
+## Current limitations
+
+- The live runtime remains outside this repository.
+- The GBrain integration is represented by generic code and schemas; live memory and embeddings are excluded.
+- Some MCP/host-loader tests require the installed Hermes environment and are intentionally not part of the portable core gate.
+- Clean-clone reproducibility is validated; production integration and semantic generalization are not claimed.
+- Guarded evolution detection and synchronization tooling exist, but unattended automatic synchronization is not active.
+
+## Documentation
+
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — system components and boundaries
+- [`SECURITY.md`](SECURITY.md) — credential and security controls
+- [`PRIVACY.md`](PRIVACY.md) — prohibited and permitted content
+- [`GOVERNANCE.md`](GOVERNANCE.md) — authority, promotion, and rollback
+- [`OMEGA_SOURCE_INVENTORY.json`](OMEGA_SOURCE_INVENTORY.json) — discovery evidence
+- [`docs/evolution/EVOLUTION_LEDGER.jsonl`](docs/evolution/EVOLUTION_LEDGER.jsonl) — versioned evolution history
+
+## Maintainer principle
+
+> **No measurement, no improvement claim.**
+>
+> Preserve the source boundary, keep the mirror private, validate before promotion, and never confuse a successful copy with a validated capability.
