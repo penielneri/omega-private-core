@@ -19,8 +19,11 @@ _lock = threading.RLock()
 
 
 def _active_home() -> Path:
-    from hermes_constants import get_hermes_home
-
+    try:
+        from hermes_constants import get_hermes_home
+    except ModuleNotFoundError:
+        # The sanitized mirror runs without the host Hermes package.
+        return Path(os.environ.get("HERMES_HOME", Path.home())).resolve()
     return Path(get_hermes_home()).resolve()
 
 
