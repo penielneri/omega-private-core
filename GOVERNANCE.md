@@ -21,3 +21,5 @@ Every material evolution records the previous version, commit, rollback commit, 
 ## Capability truth
 
 `DEFINED` is not `IMPLEMENTED`; `IMPLEMENTED` is not `TESTED`; `TESTED` is not `VALIDATED`; local validation is not remote validation; a guarded sync script is not automatic sync.
+
+The 0.2.0 promotion is limited to the portable overlay's executed health probes and local-memory deduplication. The Agent Shard Fabric and production-hardening staging candidates remain `IMPLEMENTED`/`TESTED` only within isolated structural fixtures and are not promoted as active or production capabilities.

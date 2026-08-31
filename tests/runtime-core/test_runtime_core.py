@@ -246,6 +246,7 @@ class RuntimeCoreTests(unittest.TestCase):
 
     def test_resource_measurement_and_health(self):
         runtime = self.make_runtime()
+        runtime.boot()
         runtime.resources.record_model_call(tokens=42, estimated_cost=0.12)
         runtime.resources.record_tool_call()
         report = runtime.health.health()

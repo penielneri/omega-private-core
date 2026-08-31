@@ -1,0 +1,53 @@
+{
+  "failure_receipt_id": "FAILURE_RECEIPT_OMEGA-EVO-20260831-001",
+  "evolution_id": "OMEGA-EVO-20260831-001",
+  "captured_at": "2026-08-31T20:34:15Z",
+  "failures": [
+    {
+      "failure_id": "OMEGA-FAIL-20260831-001",
+      "stage": "TDD_BASELINE_RED",
+      "error_class": "EXPECTED_RED",
+      "description": "The two new behavioral tests failed against the 0.1.3 remote baseline: health lacked executed probe metadata and duplicate writes returned different IDs.",
+      "retryable": false,
+      "remediation": "Implemented the minimal health and memory changes; targeted GREEN passed 2/2.",
+      "status": "RESOLVED"
+    },
+    {
+      "failure_id": "OMEGA-FAIL-20260831-002",
+      "stage": "INSTALLED_PLUGIN_TESTING",
+      "error_class": "BLOCKED_BY_HOST_AND_DEPENDENCY_CONTEXT",
+      "description": "Installed plugin loader tests could not complete in standalone invocation because host dependency/module context was unavailable.",
+      "retryable": false,
+      "remediation": "Do not copy the installed plugin or its environment-specific paths; preserve the limitation and rely only on portable overlay evidence for this update.",
+      "status": "BLOCKED_NOT_PROMOTED"
+    },
+    {
+      "failure_id": "OMEGA-FAIL-20260831-003",
+      "stage": "STAGING_SHARD_CANARY_REVIEW",
+      "error_class": "NOT_CANONICAL",
+      "description": "The shard-canary source candidate had no canonical runtime composition and its standalone source manifest included VCS/cache artifacts.",
+      "retryable": false,
+      "remediation": "Exclude the shard and production-hardening candidate from this promotion; retain its structural results only as rejected evidence.",
+      "status": "REJECTED"
+    },
+    {
+      "failure_id": "OMEGA-FAIL-20260831-004",
+      "stage": "EVOLUTION_DETECTOR_AUDIT",
+      "error_class": "TIMEOUT_ON_LARGE_DIRTY_RUNTIME",
+      "description": "The repository evolution detector did not complete against the full dirty runtime tree within the bounded execution window.",
+      "retryable": false,
+      "remediation": "Preserve the timeout as INCONCLUSIVE evidence; use the explicit runtime-to-remote file comparison and allowlisted staging classification instead of retrying the same broad scan.",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "failure_id": "OMEGA-FAIL-20260831-005",
+      "stage": "INDEPENDENT_CODE_REVIEW",
+      "error_class": "LOGIC_REVIEW_FINDING",
+      "description": "The first independent review identified a tautological event-bus health check and requested stronger evidence for cross-connection memory idempotency.",
+      "retryable": false,
+      "remediation": "Added a failing incomplete-event-schema regression, implemented schema/row validation, added cross-connection coverage, and reran the full local gates; the second independent review passed with non-blocking follow-up suggestions.",
+      "status": "RESOLVED"
+    }
+  ],
+  "raw_values_recorded": false
+}

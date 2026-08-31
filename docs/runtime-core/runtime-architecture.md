@@ -23,11 +23,15 @@ HERMESOmegaRuntime
 └── integrations/agent_reach_mcp → active read-only MCP (`status`, `read_url`, `search`, `federation_status`)
 ```
 
+`HealthManager` executes and records bounded probes for runtime state, SQLite connectivity/integrity, persisted events, workspace serialization, and registry persistence. It reports only `HEALTHY`, `DEGRADED`, `UNAVAILABLE`, `RECOVERING`, or `UNKNOWN`; an unbooted or missing dependency is not silently promoted to healthy.
+
 The overlay uses only Python stdlib and SQLite. The federated adapter registers the four active MCPs and three active plugins, plus two disabled rollback records, as native Hermes boundaries without copying their source, spawning them, or assuming their effects are safe. Agent Reach is referenced as an external pinned capability dependency; its upstream source is not vendored or modified. The active MCP process is lazy-loaded by Hermes and reports `omega.agent-reach.mcp` so the effective implementation root is auditable.
 
 ## State ownership
 
 `runtime_state` stores the current global state. Missions and tasks have their own rows. Events are append-oriented and queryable. Checkpoints contain a sanitized runtime-state snapshot and mission/task snapshot. The plugin database is a different schema and different owner under `${HERMES_HOME}/hermes-omega-plugin-state`; `HermesOmegaPluginBridge` reads it immutably instead of opening it as an Omega core database.
+
+The local memory adapter keeps contradiction metadata and treats an identical active `(content, provenance, source)` write as an idempotent replay. It emits only bounded metadata for the deduplication event; private memory content remains outside the mirror.
 
 ## Safety boundary
 

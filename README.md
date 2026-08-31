@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://github.com/penielneri/omega-private-core/actions"><img src="https://github.com/penielneri/omega-private-core/actions/workflows/quality.yml/badge.svg" alt="Quality gates"></a>
   <img src="https://img.shields.io/badge/visibility-private-6f42c1" alt="Private repository">
-  <img src="https://img.shields.io/badge/version-0.1.2-147d64" alt="Version 0.1.2">
-  <img src="https://img.shields.io/badge/status-post--push%20validated-147d64" alt="Post-push validated">
+  <img src="https://img.shields.io/badge/version-0.2.0-147d64" alt="Version 0.2.0">
+  <img src="https://img.shields.io/badge/status-pre--sync%20validated-147d64" alt="Pre-sync validated">
 </p>
 
 > **Important:** this repository is a sanitized development and recovery mirror. It is **not** the live OMEGA runtime and never replaces the installed host runtime or its operational state.
@@ -24,15 +24,17 @@
 |---|---|
 | Visibility | `PRIVATE` — publication lock enabled |
 | Branch policy | `main` contains the latest validated sanitized mirror |
-| Current version | `0.1.2` |
+| Current version | `0.2.0` |
 | Source boundary | Reversible Python/SQLite OMEGA overlay |
-| Validation | Local tests, GitHub Actions, and clean-clone post-push validation |
+| Validation | Local candidate gates passed; remote CI and clean-clone validation pending |
 | Automatic sync | Guarded tooling implemented; unattended scheduler not activated |
 | Production claims | `HOLD_EXTERNAL_EVIDENCE` |
 
 ## What OMEGA is
 
-OMEGA is a bounded runtime architecture for durable state, event journaling, mission/task orchestration, checkpoints, recovery, adapters, evaluation, observability, and controlled integration boundaries.
+OMEGA is a bounded runtime architecture for durable state, event journaling, mission/task orchestration, checkpoints, recovery, adapters, evaluation, evidence-based health, observability, and controlled integration boundaries.
+
+The 0.2.0 mirror adds executed health probes and idempotent local-memory writes. These are implemented and locally tested in the reversible overlay; they are not claims that the installed Hermes process is running this source revision.
 
 The mirror preserves the **architecture and implementation contracts** while deliberately excluding private or operational content. It is designed to answer:
 
@@ -196,7 +198,9 @@ Read [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md) before contribu
 - The live runtime remains outside this repository.
 - The GBrain integration is represented by generic code and schemas; live memory and embeddings are excluded.
 - Some MCP/host-loader tests require the installed Hermes environment and are intentionally not part of the portable core gate.
-- Clean-clone reproducibility is validated; production integration and semantic generalization are not claimed.
+- The 0.1.3 clean-clone was validated; 0.2.0 clean-clone validation is pending. Production integration and semantic generalization are not claimed.
+- Executed health probes and local-memory write deduplication are validated only in the portable overlay; live installation composition remains unvalidated.
+- The Agent Shard Fabric candidate was tested as a staging-only structural experiment and was deliberately not promoted to `main`.
 - Guarded evolution detection and synchronization tooling exist, but unattended automatic synchronization is not active.
 
 ## Documentation

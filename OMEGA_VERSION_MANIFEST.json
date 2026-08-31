@@ -1,17 +1,31 @@
 {
-  "omega_version": "0.1.3",
-  "previous_version": "0.1.2",
-  "evolution_id": "OMEGA-EVO-20260829-003",
-  "timestamp": "2026-08-29T13:56:32Z",
-  "source_version": "sanitized-mirror-0.1.2",
-  "components_changed": ["documentation", "identity"],
-  "capabilities_added": ["professional-readme-and-vector-identity"],
-  "capabilities_modified": ["repository-discoverability"],
+  "omega_version": "0.2.0",
+  "previous_version": "0.1.3",
+  "evolution_id": "OMEGA-EVO-20260831-001",
+  "timestamp": "2026-08-31T20:15:15Z",
+  "source_version": "external-omega-runtime-overlay-unversioned",
+  "components_changed": ["health", "memory", "observability", "tests", "documentation"],
+  "capabilities_added": ["executed-evidence-based-health-probes", "idempotent-local-memory-writes"],
+  "capabilities_modified": ["health-status-truth-semantics", "memory-duplicate-state-handling"],
   "capabilities_removed": [],
-  "tests": "LOCAL_PASS_RUNTIME47_PLUGIN17_AUDIT29_CONTROLS4;REMOTE_CLEAN_CLONE_PASS",
-  "security_status": "PASS_CONFIRMED0_LIKELY0",
-  "privacy_status": "PASS",
-  "validation_status": "POST_PUSH_VALIDATED",
-  "git_commit": "319951a50c60bbc6c14553f6586dea9496d386ac",
-  "known_limitations": ["automatic unattended sync not activated", "semantic and production claims remain HOLD", "external MCP loader tests require Hermes host runtime"]
+  "tests": {
+    "targeted_red": "PASS_EXPECTED_FAILURE_ON_0.1.3",
+    "targeted_green": "PASS_4",
+    "clean_staging_core_and_controls": "PASS_51",
+    "clean_staging_plugin": "PASS_17",
+    "clean_staging_audit_core": "PASS_29",
+    "remote_main_baseline": "PASS_47_AT_400b4861b12073676da19c95543a989877c737ed",
+    "remote_ci_baseline": "PASS_RUN_33256406454",
+    "independent_code_review": "PASS_NON_BLOCKING_SUGGESTIONS_RETAINED"
+  },
+  "security_status": "PASS_PRE_COMMIT_CONFIRMED0_LIKELY0",
+  "privacy_status": "PASS_CANDIDATE_SCOPE",
+  "validation_status": "READY_FOR_SYNC",
+  "git_commit": null,
+  "known_limitations": [
+    "installed Hermes composition and active plugin were not changed",
+    "production, provider billing, semantic quality, external telemetry, and live shard-fleet claims remain HOLD_EXTERNAL_EVIDENCE",
+    "Agent Shard Fabric staging candidate was tested but not promoted because canonical integration was not validated",
+    "GitHub branch protection and rulesets are unavailable for this private repository plan"
+  ]
 }

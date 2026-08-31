@@ -30,6 +30,8 @@ memory-data/
 uploads/
 artifacts/
 reports/
+releases/
+OMEGA_UPDATE_BASELINE_*.json
 
 # Tool/build noise
 .git/
