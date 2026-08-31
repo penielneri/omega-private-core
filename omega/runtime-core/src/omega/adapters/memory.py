@@ -48,15 +48,34 @@ class LocalMemoryAdapter(MemoryAdapter):
             raise ValidationError("memory write gate rejected instruction-like content")
         signature = _claim_signature(clean)
         contradictions=[]
+        duplicate_record = None
         with self.runtime.db.transaction() as conn:
-            existing = conn.execute("SELECT memory_id,content FROM memory_records WHERE status='ACTIVE'").fetchall()
-            conn.execute("INSERT INTO memory_records(memory_id,validation_state,content,source,provenance,confidence,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",(memory_id,state,clean,source,provenance,confidence,now,now))
-            if signature:
-                base, polarity = signature
-                for row in existing:
-                    prior = _claim_signature(row["content"])
-                    if prior and prior[0] == base and prior[1] != polarity:
-                        contradictions.append({"memory_ids":[row["memory_id"],memory_id],"claim":sorted(base),"polarities":[prior[1],polarity]})
+            duplicate = conn.execute(
+                "SELECT * FROM memory_records WHERE status='ACTIVE' AND content=? AND provenance=? AND source=? ORDER BY created_at, memory_id LIMIT 1",
+                (clean, provenance, source),
+            ).fetchone()
+            if duplicate is not None:
+                duplicate_record = dict(duplicate)
+            else:
+                existing = conn.execute(
+                    "SELECT memory_id,content FROM memory_records WHERE status='ACTIVE'"
+                ).fetchall()
+                conn.execute(
+                    "INSERT INTO memory_records(memory_id,validation_state,content,source,provenance,confidence,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?)",
+                    (memory_id,state,clean,source,provenance,confidence,now,now),
+                )
+                if signature:
+                    base, polarity = signature
+                    for row in existing:
+                        prior = _claim_signature(row["content"])
+                        if prior and prior[0] == base and prior[1] != polarity:
+                            contradictions.append({"memory_ids":[row["memory_id"],memory_id],"claim":sorted(base),"polarities":[prior[1],polarity]})
+        if duplicate_record is not None:
+            self.runtime.emit(
+                "MEMORY_DEDUPLICATED",
+                {"memory_id": duplicate_record["memory_id"], "source": source},
+            )
+            return duplicate_record
         if contradictions:
             self.runtime.state.contradictions.extend(contradictions)
             self.runtime._persist_state()
