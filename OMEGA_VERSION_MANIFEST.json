@@ -16,12 +16,15 @@
     "clean_staging_audit_core": "PASS_29",
     "remote_main_baseline": "PASS_47_AT_400b4861b12073676da19c95543a989877c737ed",
     "remote_ci_baseline": "PASS_RUN_33256406454",
-    "independent_code_review": "PASS_NON_BLOCKING_SUGGESTIONS_RETAINED"
+    "independent_code_review": "PASS_NON_BLOCKING_SUGGESTIONS_RETAINED",
+    "post_push_clean_clone": "PASS_51_17_29",
+    "post_push_validator": "PASS",
+    "remote_merge_commit": "1cf89003a8eef16ebf5cb6ff20e9bed6385080dd"
   },
-  "security_status": "PASS_PRE_COMMIT_CONFIRMED0_LIKELY0",
-  "privacy_status": "PASS_CANDIDATE_SCOPE",
-  "validation_status": "READY_FOR_SYNC",
-  "git_commit": null,
+  "security_status": "PASS_CONFIRMED0_LIKELY0",
+  "privacy_status": "PASS",
+  "validation_status": "POST_PUSH_VALIDATED",
+  "git_commit": "76141da1e6dc282016358296e029eaac9c766c9a",
   "known_limitations": [
     "installed Hermes composition and active plugin were not changed",
     "production, provider billing, semantic quality, external telemetry, and live shard-fleet claims remain HOLD_EXTERNAL_EVIDENCE",
