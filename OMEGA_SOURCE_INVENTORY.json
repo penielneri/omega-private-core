@@ -48,8 +48,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "CHANGELOG.md",
-      "sha256": "a3838a32e5236f21d36bbfc9a6bd0c159f6b70523ab9d85891d58a7e6d80487e",
-      "size": 3067
+      "sha256": "c5eb645bfd496f9cb490f7ebbbdb53a1e715456948aa42f46be56ead43acd817",
+      "size": 3126
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -78,8 +78,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "README.md",
-      "sha256": "bbc79c49b62ad083442124197cd26ddebfa1f55ab12a71bd7aa38c68dd248b85",
-      "size": 9669
+      "sha256": "ac1544696637895010b26dac676d004bc02967703b65cc92ea9bf9c9dcf3bb35",
+      "size": 9639
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -180,8 +180,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/EVOLUTION_LEDGER.jsonl",
-      "sha256": "8c0e0331f5dc14f71bc448dfbbb24ddebe52b3684904a061615300ad82604466",
-      "size": 1803
+      "sha256": "28c210c7cd8f7f01464c48d955a023880eb7e7b74772e49eb3472b0134dd1404",
+      "size": 1829
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -192,8 +192,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/OMEGA-EVO-20260831-001.md",
-      "sha256": "de6172fc9cfba708878a58f659fded7ebc1aaa3a3660eedb8dcbed147dfa876c",
-      "size": 3742
+      "sha256": "7fdb70b94e9d9a29268262f2c0e48b41478b0585695939dcb3642eee0d185654",
+      "size": 3735
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1195,7 +1195,7 @@
     "runtime artifacts and generated reports",
     "sync receipts and evolving manifests"
   ],
-  "generated_at": "2026-08-31T20:59:50Z",
+  "generated_at": "2026-08-31T21:09:36Z",
   "inventory_version": "2.0",
   "non_claims": [
     "Inventory coverage is file-level and does not prove runtime activation or production behavior.",

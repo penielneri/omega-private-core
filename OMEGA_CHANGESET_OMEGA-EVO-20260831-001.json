@@ -58,9 +58,12 @@
         "REVIEW: second independent code review PASS; non-blocking suggestions retained as follow-up",
         "SECURITY: candidate scan found 0 confirmed and 0 likely secrets",
         "PRIVACY: candidate PII and private-memory scans passed",
-        "HIGH_ENTROPY: 10 new possible candidates reviewed as paths, status/provenance strings, or test identifiers; no credential assignment was present; raw values were not recorded"
+        "HIGH_ENTROPY: 10 new possible candidates reviewed as paths, status/provenance strings, or test identifiers; no credential assignment was present; raw values were not recorded",
+        "PUSH_AND_MERGE: PR 1 merged; main merge commit 1cf89003a8eef16ebf5cb6ff20e9bed6385080dd",
+        "POST_PUSH: clean clone and post_push_validate.py passed",
+        "REPRODUCIBILITY: PASS from repository, documented dependencies, and external-secret placeholders only"
       ],
-      "status": "VALIDATED_LOCAL_PENDING_REMOTE"
+      "status": "POST_PUSH_VALIDATED"
     }
   ],
   "rejected_or_held_candidates": [
@@ -143,5 +146,5 @@
     "excluded": ["runtime state", "private memory", "databases", "logs", "caches", "reports", "generated artifacts", "credentials", "personal data", "staging-only shard and hardening code"],
     "coverage_gap": "NONE_DETECTED_FOR_PROMOTED_PATHS"
   },
-  "promotion_status": "VALIDATED_LOCAL_PENDING_REMOTE"
+  "promotion_status": "POST_PUSH_VALIDATED"
 }

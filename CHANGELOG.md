@@ -35,6 +35,7 @@
 - Full clean-staging validation: core/control 51 passed, plugin 17 passed, audit-core 29 passed.
 - Independent code review: PASS; non-blocking follow-up suggestions retained.
 - Remote baseline at `400b4861b12073676da19c95543a989877c737ed`: 47 passed.
+- Post-push clean clone and `post_push_validate.py`: PASS.
 - Production, provider, semantic-quality, and live Hermes integration claims remain `HOLD_EXTERNAL_EVIDENCE`.
 
 ### Known Limitations
