@@ -19,6 +19,11 @@
 - Legacy write authority strings now fail closed; safe mode remains a superior
   boundary; human override state persists through reopen and stale recovery.
 
+### Fixed
+
+- Aligned `pyproject.toml` and `uv.lock` package metadata with `OMEGA_VERSION`
+  after the first clean-clone build exposed a `0.2.0`/`0.3.0` mismatch.
+
 ### Security
 
 - Untrusted prompt/tool/MCP/memory content cannot become policy authority.
@@ -38,7 +43,7 @@
 ### Validation
 
 - Targeted RED/GREEN tests observed for each new gate and hardening defect.
-- Current local Three Laws matrix: `PASS_53`; core `104`, plugin `17`, and audit-core `29` also pass.
+- Current local Three Laws matrix: `PASS_54`; core `105`, plugin `17`, and audit-core `29` also pass.
 - Compact independent correlated review: `PASS`, with zero security/logic findings; native Iris/Sentinela review is unavailable.
 - Installed Hermes, live MCP/gateway, physical, production, semantic-quality,
   provider-cost, and source-diverse independent review claims remain unvalidated.

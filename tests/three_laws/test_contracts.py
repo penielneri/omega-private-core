@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 
 from omega.runtime import HERMESOmegaRuntime
@@ -46,6 +47,11 @@ class ThreeLawsContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValidationError):
                 ThreeLawsSafetyLayer(policy_path=Path(tmp) / "missing-policy.json")
+
+    def test_project_metadata_version_matches_omega_version(self) -> None:
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        version = (ROOT / "OMEGA_VERSION").read_text(encoding="utf-8").strip()
+        self.assertEqual(project["project"]["version"], version)
 
     def test_emitted_decision_and_incident_cover_schema_required_fields(self) -> None:
         layer = ThreeLawsSafetyLayer()

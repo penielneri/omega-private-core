@@ -48,8 +48,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "CHANGELOG.md",
-      "sha256": "14147be42cb7e3d3abc1e429a4f7bc3f127ac9fda60f5e5e9725e39dfca733ac",
-      "size": 5152
+      "sha256": "a1c115c8237d019ade9f33452117301d5dc8a58df445b1baa15d6d8e4377a912",
+      "size": 5315
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -192,8 +192,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/OMEGA-EVO-20260901-001.md",
-      "sha256": "5e21a11c11dc4530e9b351cfc8af2aaf4ddd606a6d007634b2b4764fa15ccc01",
-      "size": 5669
+      "sha256": "3553d6937f051a0220c79fc80a51d7d850b8c85d0eb5c7c1c1097f810c320057",
+      "size": 6223
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -258,8 +258,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/safety/THREE_LAWS_VALIDATION.md",
-      "sha256": "2464d629138089073f37b0b4b08bc67e0430fdd27cca94063a5eefdf542c4adc",
-      "size": 3090
+      "sha256": "7d9007c1cf00e98e65843ffadba46ba194cb2d3b98490c65d50c48c994e722c6",
+      "size": 3207
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1032,7 +1032,7 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "pyproject.toml",
-      "sha256": "903782de3451f8bbdb3d1470d4bbdbbc6b26e0810549330bc6ac83a8bca138eb",
+      "sha256": "a12e80514c99a18436d36e2e90642fff6a1abb9406d3ced1185453cca1b22f54",
       "size": 546
     },
     {
@@ -1242,8 +1242,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "tests/three_laws/test_contracts.py",
-      "sha256": "87da1007123f162fd4517ab0222cbedb43df88b38ed7d80fee42eb1135f83967",
-      "size": 3923
+      "sha256": "9f6f39150392530427b5fe9ffe83899f175fd2790baacaf8cf897916bec938ff",
+      "size": 4245
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1260,7 +1260,7 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "uv.lock",
-      "sha256": "118b92f56da4536cc0164145e1a51587cea583547cad5ebc5e5bdb37b82f2344",
+      "sha256": "53b6eb331a0b5157ec5d4782a5c24fcdbc0f01236eb2e891d8534bafced367b1",
       "size": 4698
     }
   ]
