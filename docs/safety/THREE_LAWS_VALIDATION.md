@@ -11,6 +11,7 @@
 | Tool, memory, learning, MCP-boundary and side-effect paths recheck it | `IMPLEMENTED` / `TESTED` | runtime integration tests |
 | Override persistence and recovery precedence | `IMPLEMENTED` / `TESTED` | runtime reopen and stale-checkpoint tests |
 | Compact independent review | `PASS` / correlated static invariant review | `docs/safety/THREE_LAWS_REVIEW.md` |
+| Package metadata/version parity | `TESTED` / `PASS` | `tests/three_laws/test_contracts.py` and clean-clone build |
 | Installed Hermes runtime is protected by this layer | `NOT_TESTED` | mirror boundary is separate from installed runtime |
 | Live MCP/tool/gateway enforcement | `NOT_TESTED` | no live external effects authorized in this local cycle |
 | Physical-system safety | `NOT_AVAILABLE` | no physical actuator boundary exists |

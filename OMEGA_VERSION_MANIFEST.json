@@ -41,17 +41,18 @@
   "capabilities_removed": [],
   "tests": {
     "targeted_red_green": "PASS; RED observed for missing gate, bypasses, non-persistent override, stale recovery overwrite, malformed request, and policy not loaded",
-    "three_laws_suite": "PASS_53",
-    "core_controls_suite": "PASS_104",
+    "three_laws_suite": "PASS_54",
+    "core_controls_suite": "PASS_105",
     "plugin_suite": "PASS_17",
     "audit_core_suite": "PASS_29",
     "secret_pii_private_memory_scans": "PASS; confirmed=0; likely=0",
-    "independent_reviews": "PASS_COMPACT_CORRELATED; native Iris/Sentinela NOT_AVAILABLE"
+    "independent_reviews": "PASS_COMPACT_CORRELATED; native Iris/Sentinela NOT_AVAILABLE",
+    "clean_clone_build": "PASS_0.3.0_AFTER_METADATA_AND_LOCK_FIX"
   },
   "security_status": "PASS_LOCAL_COMPACT_REVIEW",
   "privacy_status": "PASS",
-  "validation_status": "VALIDATED_LOCAL_PENDING_SYNC",
-  "git_commit": null,
+  "validation_status": "POST_PUSH_VALIDATED_PENDING_RECEIPT_MERGE",
+  "git_commit": "b26d5384dcd2fe9c7f8a4bb14bbb56f99edce659",
   "known_limitations": [
     "installed Hermes runtime and active gateway are not modified",
     "human identity authentication is an integration boundary, not provided by this portable overlay",

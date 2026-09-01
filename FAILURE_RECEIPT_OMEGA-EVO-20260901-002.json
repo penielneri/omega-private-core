@@ -1,0 +1,11 @@
+{
+  "failure_id": "FAIL-OTLSS-BUILD-20260901-001",
+  "evolution_id": "OMEGA-EVO-20260901-001",
+  "stage": "POST_PUSH_BUILD_VALIDATION",
+  "error_class": "VERSION_METADATA_MISMATCH",
+  "description": "The first clean-clone build used project metadata 0.2.0 while OMEGA_VERSION and the evolution manifest were 0.3.0.",
+  "retryable": false,
+  "remediation": "Added a version-parity regression test, aligned pyproject.toml and uv.lock to 0.3.0, rebuilt artifacts, and verified no 0.2.0 artifact remained.",
+  "status": "MITIGATED_PENDING_RECEIPT_MERGE",
+  "raw_values_recorded": false
+}
