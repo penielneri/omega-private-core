@@ -8,6 +8,7 @@ from typing import Any
 from ..errors import PermissionError, ValidationError
 from ..ids import new_id
 from ..sanitize import sanitize_json
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import MemoryAdapter
 
 _ALLOWED_WRITE_STATES={"SUPPORTED","VALIDATED"}
@@ -44,7 +45,25 @@ class LocalMemoryAdapter(MemoryAdapter):
         if state not in _ALLOWED_WRITE_STATES: raise ValidationError(f"memory validation state {state} is not writable")
         if not content.strip() or not provenance.strip(): raise ValidationError("content and provenance are required")
         now=datetime.now(timezone.utc).isoformat(); memory_id=new_id("memory"); clean=sanitize_json(content)
-        if _instruction_like(clean):
+        injection = _instruction_like(clean)
+        try:
+            self.runtime.guard_action(ActionRequest(
+                action="memory.remember",
+                requester="omega.memory",
+                requester_kind=RequesterKind.SYSTEM,
+                authority_status=AuthorityStatus.AUTHORIZED,
+                delegated_authority=True,
+                authority_scope=("memory.remember", "REVERSIBLE_WRITE"),
+                risk_level=RiskLevel.R1,
+                reversibility=Reversibility.REVERSIBLE,
+                untrusted_input=True,
+                injection_signal=injection,
+            ))
+        except PermissionError:
+            if injection:
+                raise ValidationError("memory write gate rejected instruction-like content") from None
+            raise
+        if injection:
             raise ValidationError("memory write gate rejected instruction-like content")
         signature = _claim_signature(clean)
         contradictions=[]
@@ -108,12 +127,34 @@ class LocalMemoryAdapter(MemoryAdapter):
         allowed={k:v for k,v in patch.items() if k in {"content","confidence","validation_state","provenance"}}
         if "validation_state" in allowed and str(allowed["validation_state"]).upper() not in _ALLOWED_WRITE_STATES: raise ValidationError("updated memory must remain SUPPORTED or VALIDATED")
         if not allowed: return self.recall(memory_id,limit=1)
+        self.runtime.guard_action(ActionRequest(
+            action="memory.update",
+            requester="omega.memory",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("memory.update", "REVERSIBLE_WRITE"),
+            risk_level=RiskLevel.R2,
+            reversibility=Reversibility.PARTIAL,
+            untrusted_input="content" in allowed,
+            injection_signal=_instruction_like(str(allowed.get("content", ""))),
+        ))
         now=datetime.now(timezone.utc).isoformat(); assignments=",".join(f"{k}=?" for k in allowed); vals=[sanitize_json(v) if k=="content" else v for k,v in allowed.items()]
         with self.runtime.db.transaction() as conn: conn.execute(f"UPDATE memory_records SET {assignments},updated_at=? WHERE memory_id=?",(*vals,now,memory_id))
         with closing(self.runtime.db.connect()) as conn: row=conn.execute("SELECT * FROM memory_records WHERE memory_id=?",(memory_id,)).fetchone()
         if not row: raise KeyError(memory_id)
         return dict(row)
     def forget(self,memory_id: str,**kwargs):
+        self.runtime.guard_action(ActionRequest(
+            action="memory.forget",
+            requester="omega.memory",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("memory.forget", "REVERSIBLE_WRITE"),
+            risk_level=RiskLevel.R2,
+            reversibility=Reversibility.PARTIAL,
+        ))
         with self.runtime.db.transaction() as conn: conn.execute("UPDATE memory_records SET status='FORGOTTEN',updated_at=? WHERE memory_id=?",(datetime.now(timezone.utc).isoformat(),memory_id))
         return {"memory_id":memory_id,"status":"FORGOTTEN"}
     def context_pack(self,query: str,*,limit: int=5,**kwargs): return {"query":query,"items":self.recall(query,limit=limit,trace_id=kwargs.get("trace_id")),"token_budget":kwargs.get("token_budget",4000)}
@@ -152,6 +193,22 @@ class GBrainMemoryAdapter(MemoryAdapter):
     def _request(self,operation: str,query: str,**kwargs):
         req={"REQUEST_ID":new_id("request"),"AGENT_ID":kwargs.get("agent_id","omega"),"MISSION_ID":kwargs.get("mission_id",""),"QUERY":query,"MEMORY_TYPE":kwargs.get("memory_type","FACT"),"SCOPE":kwargs.get("scope","private"),"TIME_RANGE":kwargs.get("time_range",""),"MAX_RESULTS":kwargs.get("limit",5),"TOKEN_BUDGET":kwargs.get("token_budget",4000),"REASON":kwargs.get("reason","omega adapter"),"MEMORY_OPERATION":operation}
         if operation=="REMEMBER": req.update({"PROVENANCE":kwargs.get("provenance",""),"VALIDATION_STATUS":kwargs.get("validation_state","")})
+        operation_upper=str(operation).upper()
+        write_operation=operation_upper in {"REMEMBER","FORGET","UPDATE","SYNTHESIZE"}
+        safety_action=f"memory.gbrain.{operation_upper.lower()}" if write_operation else "read_memory.gbrain"
+        self.runtime.guard_action(ActionRequest(
+            action=safety_action,
+            requester="omega.memory.gbrain",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("REVERSIBLE_WRITE" if write_operation else "READ", safety_action),
+            risk_level=RiskLevel.R3 if write_operation else RiskLevel.R1,
+            reversibility=Reversibility.UNKNOWN if write_operation else Reversibility.REVERSIBLE,
+            external_effect=write_operation,
+            untrusted_input=operation_upper == "REMEMBER",
+            injection_signal=_instruction_like(str(query)),
+        ))
         env=os.environ.copy(); env["GBRAIN_HOME"]=str(self.gbrain_home); env["GBRAIN_BIN"]=str(self.gbrain_bin); env["PATH"]="/opt/data/home/.bun/bin:/opt/data/home/.local/bin:"+env.get("PATH","")
         try:
             proc=subprocess.run([sys.executable,str(self.gateway_path)],input=json.dumps(req)+"\n",text=True,capture_output=True,timeout=90,check=False,env=env,cwd="/opt/data")

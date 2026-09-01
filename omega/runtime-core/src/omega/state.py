@@ -55,6 +55,7 @@ class RuntimeState:
     resource_usage: dict[str, Any] = field(default_factory=dict)
     memory_references: list[str] = field(default_factory=list)
     evidence_references: list[str] = field(default_factory=list)
+    safety_override: dict[str, Any] = field(default_factory=dict)
     last_checkpoint: str | None = None
 
     def to_dict(self) -> dict[str, Any]:

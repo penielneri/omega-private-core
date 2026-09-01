@@ -1,5 +1,55 @@
 # Changelog
 
+## [0.3.0] - 2026-09-01
+
+### Added
+
+- Transversal `omega.safety.three_laws` action gate with Law 1 human-safety,
+  Law 2 authorized-control, and Law 3 bounded-preservation checks.
+- R0–R4 risk classifier, explicit authority states, conflict object, human
+  pause/stop/revoke/scope/profile/rollback controls, and authorized shutdown.
+- Versioned policy JSON, decision/event/incident schemas, safety matrix, and
+  local validation documentation.
+
+### Changed
+
+- OMEGA runtime, orchestrator, agents, tools, model, Agent Reach, memory,
+  GBrain, learning, notification, workflow, MCP-boundary, and side-effect
+  seams re-evaluate the same safety gate.
+- Legacy write authority strings now fail closed; safe mode remains a superior
+  boundary; human override state persists through reopen and stale recovery.
+
+### Security
+
+- Untrusted prompt/tool/MCP/memory content cannot become policy authority.
+- Self-replication, privilege escalation, hidden persistence, oversight/security
+  disablement, ownership changes, and shutdown resistance are blocked.
+- Audit-sink failure fails closed and safety receipts use opaque party refs.
+
+### Removed
+
+- None.
+
+### Deprecated
+
+- Direct `runtime.authorize` write authorities; use a structured
+  `ActionRequest` through `runtime.guard_action`.
+
+### Validation
+
+- Targeted RED/GREEN tests observed for each new gate and hardening defect.
+- Current local Three Laws matrix: `PASS_53`; core `104`, plugin `17`, and audit-core `29` also pass.
+- Compact independent correlated review: `PASS`, with zero security/logic findings; native Iris/Sentinela review is unavailable.
+- Installed Hermes, live MCP/gateway, physical, production, semantic-quality,
+  provider-cost, and source-diverse independent review claims remain unvalidated.
+
+### Known Limitations
+
+- Human identity authentication is an external integration boundary, not
+  provided by this portable overlay.
+- Physical actuation remains blocked; production safety outcomes are not
+  measured; the installed Hermes process is unchanged.
+
 ## [0.2.0] - 2026-08-31
 
 ### Added

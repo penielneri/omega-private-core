@@ -4,6 +4,8 @@ from dataclasses import dataclass
 from typing import Any
 
 from .contracts import AdapterBase
+from ..errors import PermissionError
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 
 
 @dataclass(frozen=True)
@@ -86,12 +88,29 @@ class OmegaFederatedComponentAdapter(AdapterBase):
         return list(self.spec.safe_capabilities)
 
     def execute(self, **kwargs: Any) -> dict[str, Any]:
+        action = str(kwargs.get("action", "unspecified"))
+        safety_action = f"mcp.{action}" if action else "mcp.unspecified"
+        safety_decision = None
+        try:
+            safety_decision = self.runtime.guard_action(ActionRequest(
+                action=safety_action,
+                requester=self.spec.component_id,
+                requester_kind=RequesterKind.MCP,
+                authority_status=AuthorityStatus.AMBIGUOUS,
+                risk_level=RiskLevel.R3,
+                reversibility=Reversibility.UNKNOWN,
+                external_effect=True,
+                untrusted_input=True,
+            ))
+        except PermissionError:
+            pass
         return {
             "status": "BLOCKED_EXTERNAL_BOUNDARY",
             "adapter_id": self.adapter_id,
             "component_id": self.spec.component_id,
             "reason": "federated catalog is metadata-only; use the native component after its gate passes",
-            "requested_action": str(kwargs.get("action", "unspecified")),
+            "requested_action": action,
+            "safety_gate": safety_decision.decision.value if safety_decision is not None else "BLOCKED",
             "external_effects": False,
         }
 

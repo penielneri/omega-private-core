@@ -64,6 +64,7 @@ class RuntimeCoreTests(unittest.TestCase):
 
     def test_side_effect_executor_executes_successful_operation_once(self):
         runtime = self.make_runtime()
+        runtime.boot()
         executor = IdempotentSideEffectExecutor(runtime)
         calls = []
 

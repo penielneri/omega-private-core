@@ -26,6 +26,7 @@ class Evolution20260831Tests(unittest.TestCase):
     def test_duplicate_local_memory_write_is_idempotent(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             runtime = HERMESOmegaRuntime(Path(tmp) / "omega.db")
+            runtime.boot()
             memory = LocalMemoryAdapter(runtime)
             first = memory.remember(
                 "durable memory can be recovered",
@@ -61,7 +62,9 @@ class Evolution20260831Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "omega.db"
             first_runtime = HERMESOmegaRuntime(path)
+            first_runtime.boot()
             second_runtime = HERMESOmegaRuntime(path)
+            second_runtime.boot()
             first_memory = LocalMemoryAdapter(first_runtime)
             second_memory = LocalMemoryAdapter(second_runtime)
 

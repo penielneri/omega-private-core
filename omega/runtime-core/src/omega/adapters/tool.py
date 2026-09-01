@@ -1,6 +1,7 @@
 from __future__ import annotations
 from typing import Any
 from ..errors import PermissionError, ValidationError
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import ToolAdapter
 
 class DeterministicToolAdapter(ToolAdapter):
@@ -19,6 +20,17 @@ class DeterministicToolAdapter(ToolAdapter):
         validation=self.validate_input(payload)
         if not validation["valid"]: raise ValidationError("; ".join(validation["errors"]))
         if authority not in {"READ","SIMULATE","DRAFT","RECOMMEND","REVERSIBLE_WRITE"}: raise PermissionError(f"{authority} is not permitted for {self.adapter_id}")
+        self.runtime.guard_action(ActionRequest(
+            action=self.adapter_id,
+            requester="omega.tool",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=(authority, self.adapter_id, self.name),
+            risk_level=(RiskLevel.R0 if authority == "READ" else RiskLevel.R1),
+            reversibility=Reversibility.REVERSIBLE,
+            metadata={"tool_id": self.adapter_id},
+        ))
         self.runtime.resources.record_tool_call(); self.runtime.emit("TOOL_CALL",{"tool_id":self.adapter_id,"authority":authority},trace_id=trace_id)
         result={"status":"SUCCESS","tool_id":self.adapter_id,"result":payload["text"],"run_id":run_id,"trace_id":trace_id}
         self.runtime.emit("TOOL_RESULT",{"tool_id":self.adapter_id,"status":"SUCCESS"},trace_id=trace_id)

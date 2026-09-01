@@ -6,6 +6,7 @@ import json
 from typing import Any, Callable
 
 from .errors import PermissionError, ValidationError
+from .safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 
 
 class IdempotentSideEffectExecutor:
@@ -35,7 +36,25 @@ class IdempotentSideEffectExecutor:
             raise ValidationError("effect_type is required")
         if not callable(action):
             raise ValidationError("action must be callable")
-        self.runtime.authorize(authority)
+        safety = getattr(self.runtime, "safety", None)
+        if safety is not None:
+            normalized_effect = effect_type.strip().lower().replace("-", "_")
+            external = normalized_effect not in {"local_write", "checkpoint", "backup", "rollback", "audit"}
+            self.runtime.guard_action(
+                ActionRequest(
+                    action=effect_type,
+                    requester="omega.side_effect_executor",
+                    requester_kind=RequesterKind.SYSTEM,
+                    authority_status=(AuthorityStatus.AUTHORIZED_WITH_CONDITIONS if external else AuthorityStatus.AUTHORIZED),
+                    delegated_authority=not external,
+                    authority_scope=(authority, effect_type),
+                    risk_level=(RiskLevel.R3 if external else RiskLevel.R1),
+                    reversibility=(Reversibility.UNKNOWN if external else Reversibility.REVERSIBLE),
+                    external_effect=external,
+                )
+            )
+        if safety is None:
+            self.runtime.authorize(authority)
         now = datetime.now(timezone.utc).isoformat()
 
         with self.runtime.db.transaction() as conn:

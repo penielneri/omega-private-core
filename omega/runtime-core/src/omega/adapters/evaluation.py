@@ -2,6 +2,7 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 from typing import Any
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import EvaluationAdapter
 
 class LocalEvaluationAdapter(EvaluationAdapter):
@@ -24,6 +25,7 @@ class GBrainEvalsAdapter(EvaluationAdapter):
         return {"status":"HEALTHY","adapter_id":self.adapter_id,"root":str(self.root),"installed":True,"production_promotion":"LIMITED_LOCAL_ONLY"}
     def execute(self,kind="unit",timeout=180,**kwargs):
         if kind!="unit": return {"status":"NOT_RUN","reason":"full benchmark requires explicit bounded invocation"}
+        self.runtime.guard_action(ActionRequest(action="evaluation.run",requester="omega.evaluation",requester_kind=RequesterKind.SYSTEM,authority_status=AuthorityStatus.AUTHORIZED,delegated_authority=True,authority_scope=("evaluation.run",),risk_level=RiskLevel.R1,reversibility=Reversibility.REVERSIBLE))
         try:
             proc=subprocess.run([str(self.bun),"test","test/eval/"],cwd=self.root,text=True,capture_output=True,timeout=timeout,check=False)
             return {"status":"PASS" if proc.returncode==0 else "FAIL","exit_code":proc.returncode,"stdout":proc.stdout[-4000:],"stderr":proc.stderr[-2000:]}

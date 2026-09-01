@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://github.com/penielneri/omega-private-core/actions"><img src="https://github.com/penielneri/omega-private-core/actions/workflows/quality.yml/badge.svg" alt="Quality gates"></a>
   <img src="https://img.shields.io/badge/visibility-private-6f42c1" alt="Private repository">
-  <img src="https://img.shields.io/badge/version-0.2.0-147d64" alt="Version 0.2.0">
-  <img src="https://img.shields.io/badge/status-post--push%20validated-147d64" alt="Post-push validated">
+  <img src="https://img.shields.io/badge/version-0.3.0-147d64" alt="Version 0.3.0">
+  <img src="https://img.shields.io/badge/status-local%20validated%20pending%20sync-c58b00" alt="Local validated pending sync">
 </p>
 
 > **Important:** this repository is a sanitized development and recovery mirror. It is **not** the live OMEGA runtime and never replaces the installed host runtime or its operational state.
@@ -24,17 +24,26 @@
 |---|---|
 | Visibility | `PRIVATE` — publication lock enabled |
 | Branch policy | `main` contains the latest validated sanitized mirror |
-| Current version | `0.2.0` |
+| Current version | `0.3.0` candidate |
 | Source boundary | Reversible Python/SQLite OMEGA overlay |
-| Validation | Local tests, GitHub Actions, and clean-clone post-push validation |
+| Validation | Local tests/scans pass; remote sync and clean-clone gates pending |
 | Automatic sync | Guarded tooling implemented; unattended scheduler not activated |
+| Three Laws safety | Local action-gate boundary implemented and tested; installed Hermes activation not claimed |
 | Production claims | `HOLD_EXTERNAL_EVIDENCE` |
 
 ## What OMEGA is
 
 OMEGA is a bounded runtime architecture for durable state, event journaling, mission/task orchestration, checkpoints, recovery, adapters, evaluation, evidence-based health, observability, and controlled integration boundaries.
 
-The 0.2.0 mirror adds executed health probes and idempotent local-memory writes. These are implemented and locally tested in the reversible overlay; they are not claims that the installed Hermes process is running this source revision.
+The 0.2.0 mirror added executed health probes and idempotent local-memory writes. The 0.3.0 candidate retains those controls and adds the Three Laws safety layer; these are implemented and locally tested in the reversible overlay, not claims that the installed Hermes process is running this source revision.
+
+The staged Three Laws safety evolution adds a transversal, fail-closed
+`omega.safety.three_laws` action gate for the OMEGA overlay. It covers structured
+risk and authority decisions, human override, bounded authorized shutdown,
+subagent/tool/MCP/memory/learning/effect rechecks, and safety event/incident
+contracts. Its local status is `IMPLEMENTED_LOCAL_BOUNDARY`; it is not a claim
+that the installed Hermes process, live gateways, live MCP clients, or physical
+systems are governed by this mirror.
 
 The mirror preserves the **architecture and implementation contracts** while deliberately excluding private or operational content. It is designed to answer:
 
@@ -57,6 +66,7 @@ The mirror preserves the **architecture and implementation contracts** while del
 │                                                              │
 │  runtime-core  ·  adapters  ·  state  ·  events  · recovery  │
 │  plugin        ·  MCP       ·  schemas · tests · governance  │
+│  safety        ·  policy    ·  audit  ·  validation           │
 └──────────────────────────────┬───────────────────────────────┘
                                │
                                ▼
@@ -69,6 +79,7 @@ The mirror preserves the **architecture and implementation contracts** while del
 ```text
 omega-private-core/
 ├── omega/runtime-core/          # OMEGA runtime core source
+├── omega/safety/                 # Three Laws policy and action gate
 ├── agents/hermes_omega_plugin/  # bounded plugin boundary
 ├── integrations/
 │   ├── agent_reach_mcp/         # read-only MCP integration
@@ -76,6 +87,7 @@ omega-private-core/
 ├── experiments/audit-core/      # separate non-loading experiment
 ├── schemas/                     # runtime contracts
 ├── tests/                       # core and control tests
+│   └── three_laws/               # safety matrix and integration tests
 ├── scripts/                     # scans, detection, sync, validation
 ├── docs/evolution/              # evolution ledger and evidence
 ├── ARCHITECTURE.md              # component boundaries
@@ -84,7 +96,8 @@ omega-private-core/
 ├── GOVERNANCE.md                # authority and promotion rules
 ├── OMEGA_SOURCE_INVENTORY.json  # discovery/classification inventory
 ├── OMEGA_VERSION                # semantic version
-└── OMEGA_GITHUB_SYNC_STATE.json # sync health and lock state
+├── OMEGA_GITHUB_SYNC_STATE.json # sync health and lock state
+└── docs/safety/                  # safety architecture and validation
 ```
 
 ## Reproduce and validate
@@ -100,6 +113,10 @@ uv run --with pytest pytest -q
 ```bash
 # Core runtime and sanitization controls
 uv run --with pytest pytest -q
+
+# Three Laws safety matrix (dependency-free path is also supported)
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=omega/runtime-core/src \
+  python3 -m unittest discover -s tests/three_laws -p 'test_*.py' -v
 
 # Plugin boundary
 uv run --with pytest pytest agents/hermes_omega_plugin/tests -q
@@ -198,8 +215,10 @@ Read [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md) before contribu
 - The live runtime remains outside this repository.
 - The GBrain integration is represented by generic code and schemas; live memory and embeddings are excluded.
 - Some MCP/host-loader tests require the installed Hermes environment and are intentionally not part of the portable core gate.
-- The 0.2.0 clean-clone and post-push validation passed. Production integration and semantic generalization are not claimed.
+- The 0.2.0 clean-clone and post-push validation passed; 0.3.0 remote/clean-clone validation remains pending until sync closes.
 - Executed health probes and local-memory write deduplication are validated only in the portable overlay; live installation composition remains unvalidated.
+- The staged Three Laws safety layer is not active in the installed Hermes process; all built-in Hermes tools and inherited shell capabilities require a separate host integration review.
+- Iris and Sentinela profile availability is not evidence of an executed independent validation or red-team run for this mirror.
 - The Agent Shard Fabric candidate was tested as a staging-only structural experiment and was deliberately not promoted to `main`.
 - Guarded evolution detection and synchronization tooling exist, but unattended automatic synchronization is not active.
 
@@ -209,6 +228,9 @@ Read [`SECURITY.md`](SECURITY.md) and [`PRIVACY.md`](PRIVACY.md) before contribu
 - [`SECURITY.md`](SECURITY.md) — credential and security controls
 - [`PRIVACY.md`](PRIVACY.md) — prohibited and permitted content
 - [`GOVERNANCE.md`](GOVERNANCE.md) — authority, promotion, and rollback
+- [`docs/safety/THREE_LAWS_ARCHITECTURE.md`](docs/safety/THREE_LAWS_ARCHITECTURE.md) — Three Laws placement and boundaries
+- [`docs/safety/THREE_LAWS_VALIDATION.md`](docs/safety/THREE_LAWS_VALIDATION.md) — local validation matrix and non-claims
+- [`docs/safety/THREE_LAWS_REVIEW.md`](docs/safety/THREE_LAWS_REVIEW.md) — independent review disposition and limitations
 - [`OMEGA_SOURCE_INVENTORY.json`](OMEGA_SOURCE_INVENTORY.json) — discovery evidence
 - [`docs/evolution/EVOLUTION_LEDGER.jsonl`](docs/evolution/EVOLUTION_LEDGER.jsonl) — versioned evolution history
 

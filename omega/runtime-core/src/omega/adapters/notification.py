@@ -5,6 +5,7 @@ import hashlib, os
 from typing import Any
 from ..errors import PermissionError
 from ..ids import new_id
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import NotificationAdapter
 
 class LocalNotificationAdapter(NotificationAdapter):
@@ -14,6 +15,16 @@ class LocalNotificationAdapter(NotificationAdapter):
     def capabilities(self): return ["queue","status","mark_sending","mark_delivered","mark_failed","idempotency"]
     def _key(self,run_id,event_type,channel): return hashlib.sha256(f"{run_id}|{event_type}|{channel}".encode()).hexdigest()
     def queue(self,*,run_id: str,event_type: str,channel: str,content: str):
+        self.runtime.guard_action(ActionRequest(
+            action="notification.queue",
+            requester="omega.notification",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("notification.queue",),
+            risk_level=RiskLevel.R1,
+            reversibility=Reversibility.REVERSIBLE,
+        ))
         now=datetime.now(timezone.utc).isoformat(); key=self._key(run_id,event_type,channel); nid=new_id("notification")
         with self.runtime.db.transaction() as conn:
             conn.execute("INSERT OR IGNORE INTO notifications(notification_id,dedupe_key,run_id,event_type,channel,content,state,created_at,updated_at) VALUES(?,?,?,?,?,?,?, ?,?)",(nid,key,run_id,event_type,channel,content,"QUEUED",now,now))
