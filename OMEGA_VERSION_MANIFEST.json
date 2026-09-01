@@ -47,11 +47,12 @@
     "audit_core_suite": "PASS_29",
     "secret_pii_private_memory_scans": "PASS; confirmed=0; likely=0",
     "independent_reviews": "PASS_COMPACT_CORRELATED; native Iris/Sentinela NOT_AVAILABLE",
-    "clean_clone_build": "PASS_0.3.0_AFTER_METADATA_AND_LOCK_FIX"
+    "clean_clone_build": "PASS_0.3.0_AFTER_METADATA_AND_LOCK_FIX",
+    "post_push_validator": "PASS_MAIN_0ab2215e85971509b6d69e636b8ebd869406c837"
   },
   "security_status": "PASS_LOCAL_COMPACT_REVIEW",
   "privacy_status": "PASS",
-  "validation_status": "POST_PUSH_VALIDATED_PENDING_RECEIPT_MERGE",
+  "validation_status": "POST_PUSH_VALIDATED",
   "git_commit": "b26d5384dcd2fe9c7f8a4bb14bbb56f99edce659",
   "known_limitations": [
     "installed Hermes runtime and active gateway are not modified",

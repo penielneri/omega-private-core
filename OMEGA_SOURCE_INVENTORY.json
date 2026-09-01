@@ -48,8 +48,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "CHANGELOG.md",
-      "sha256": "a1c115c8237d019ade9f33452117301d5dc8a58df445b1baa15d6d8e4377a912",
-      "size": 5315
+      "sha256": "b65a5a04cfe8747399503f124ca3418ecc7ae17fe23521f17e09eb22bcfa2a24",
+      "size": 5547
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -72,8 +72,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "README.md",
-      "sha256": "9136e5da62bad1592a6ea87820da58664921453df65d35efdbc878872ece4385",
-      "size": 11558
+      "sha256": "ff8b114d764ddc6b9b8655a7d397d991df06d01c8468cb1184d7d922f52d956e",
+      "size": 11596
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -174,8 +174,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/EVOLUTION_LEDGER.jsonl",
-      "sha256": "109a7d214cd2a69bd5795b7978ca7736e2cf0600b6c8fe0c4df47b9f83db14e5",
-      "size": 2246
+      "sha256": "62dc0e9433badab6d4854b05d706053031ec4416c5d23431eed0d7400e7372f5",
+      "size": 2253
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -192,8 +192,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/OMEGA-EVO-20260901-001.md",
-      "sha256": "3553d6937f051a0220c79fc80a51d7d850b8c85d0eb5c7c1c1097f810c320057",
-      "size": 6223
+      "sha256": "eedbda94a84b0f22dab4c5c92de4e3fd6ba6812b06a415200bf8aa8801d356c1",
+      "size": 6307
     },
     {
       "classification": "SAFE_TO_COPY",

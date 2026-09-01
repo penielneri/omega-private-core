@@ -7,16 +7,16 @@
   "local_version": "0.3.0",
   "remote_version": "0.3.0",
   "latest_commit": "a0b5418c4bcfade97b2b2454f0a24b55f66bcd2e",
-  "last_successful_sync": "2026-09-01T02:44:04Z",
-  "pending_evolutions": ["OMEGA-EVO-20260901-001:RECEIPT_PENDING"],
+  "last_successful_sync": "2026-09-01T03:02:02Z",
+  "pending_evolutions": [],
   "failed_syncs": [],
   "security_status": "PASS_LOCAL_COMPACT_REVIEW",
   "privacy_status": "PASS",
-  "reproducibility_status": "PENDING_POST_PUSH",
+  "reproducibility_status": "PASS_CLEAN_CLONE",
   "automatic_evolution_detection": "IMPLEMENTED_NOT_ACTIVE",
   "automatic_sync": "IMPLEMENTED_NOT_ACTIVE",
   "latest_evolution_commit": "b26d5384dcd2fe9c7f8a4bb14bbb56f99edce659",
   "remote_merge_commit": "a0b5418c4bcfade97b2b2454f0a24b55f66bcd2e",
   "receipt_commit": null,
-  "sync_status": "PENDING_RECEIPT_MERGE"
+  "sync_status": "SYNCED"
 }

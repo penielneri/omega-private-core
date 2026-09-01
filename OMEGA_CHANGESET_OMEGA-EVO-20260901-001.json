@@ -56,7 +56,9 @@
     "targeted_red_green": "Observed during staged implementation",
     "local_three_laws_tests": "PASS_54; core=105; plugin=17; audit_core=29",
     "clean_clone_build": "PASS_0.3.0_AFTER_METADATA_AND_LOCK_FIX",
+    "post_push_clean_clone": "PASS_0ab2215e85971509b6d69e636b8ebd869406c837",
+    "post_push_validator": "PASS",
     "external_production_evidence": "HOLD_EXTERNAL_EVIDENCE"
   },
-  "status": "POST_PUSH_VALIDATED_PENDING_RECEIPT_MERGE"
+  "status": "POST_PUSH_VALIDATED"
 }

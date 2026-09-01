@@ -1,0 +1,30 @@
+{
+  "sync_id": "SYNC-OMEGA-EVO-20260901-001",
+  "evolution_ids": ["OMEGA-EVO-20260901-001"],
+  "version": "0.3.0",
+  "commit_sha": "b26d5384dcd2fe9c7f8a4bb14bbb56f99edce659",
+  "branch": "main",
+  "timestamp": "2026-09-01T03:02:02Z",
+  "source_main_before_receipt": "0ab2215e85971509b6d69e636b8ebd869406c837",
+  "files_changed": {
+    "evolution_pr": 46,
+    "packaging_receipt_pr": 11,
+    "final_closure_files": 10
+  },
+  "secret_scan": "PASS; confirmed=0; likely=0; possible_high_entropy_reviewed=479",
+  "pii_scan": "PASS",
+  "private_memory_scan": "PASS",
+  "credential_scan": "PASS",
+  "high_entropy_scan": "PASS_REVIEWED_PROVENANCE_AND_TEST_CANDIDATES",
+  "security_status": "PASS_LOCAL_COMPACT_CORRELATED_REVIEW",
+  "test_status": "PASS; three_laws=54; core=105; plugin=17; audit_core=29",
+  "regression_status": "PASS",
+  "post_push_validation": "PASS; clean_clone_head=0ab2215e85971509b6d69e636b8ebd869406c837; post_push_validate.py=PASS",
+  "reproducibility": "PASS_CLEAN_CLONE_BUILD_0.3.0",
+  "repository_private": true,
+  "publication_lock": true,
+  "automatic_evolution_detection": "IMPLEMENTED_NOT_ACTIVE",
+  "automatic_sync": "IMPLEMENTED_NOT_ACTIVE",
+  "status": "SYNCED",
+  "raw_values_recorded": false
+}
