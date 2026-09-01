@@ -45,6 +45,8 @@
 - Targeted RED/GREEN tests observed for each new gate and hardening defect.
 - Current local Three Laws matrix: `PASS_54`; core `105`, plugin `17`, and audit-core `29` also pass.
 - Compact independent correlated review: `PASS`, with zero security/logic findings; native Iris/Sentinela review is unavailable.
+- PR #3 and PR #4 remote `validate` workflows: `PASS`.
+- Final clean clone at `0ab2215e85971509b6d69e636b8ebd869406c837`: core `105`, plugin `17`, audit-core `29`, scans, lock, build `0.3.0`, and `post_push_validate.py` all `PASS`.
 - Installed Hermes, live MCP/gateway, physical, production, semantic-quality,
   provider-cost, and source-diverse independent review claims remain unvalidated.
 

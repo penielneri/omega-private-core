@@ -6,6 +6,6 @@
   "description": "The first clean-clone build used project metadata 0.2.0 while OMEGA_VERSION and the evolution manifest were 0.3.0.",
   "retryable": false,
   "remediation": "Added a version-parity regression test, aligned pyproject.toml and uv.lock to 0.3.0, rebuilt artifacts, and verified no 0.2.0 artifact remained.",
-  "status": "MITIGATED_PENDING_RECEIPT_MERGE",
+  "status": "CLOSED",
   "raw_values_recorded": false
 }
