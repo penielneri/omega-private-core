@@ -3,6 +3,7 @@ import hashlib, json, os, subprocess
 from typing import Any
 from ..errors import ModelError
 from ..ids import new_id
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import ModelGatewayAdapter
 
 class DeterministicModelGateway(ModelGatewayAdapter):
@@ -43,6 +44,16 @@ class HermesModelGatewayAdapter(ModelGatewayAdapter):
             return {"status":"BLOCKED_EXTERNAL","error":"External provider invocation is disabled without explicit allow_external opt-in"}
         if not isinstance(prompt,str) or not prompt.strip():
             return {"status":"FAILED","error":"prompt is required"}
+        self.runtime.guard_action(ActionRequest(
+            action="model.complete",
+            requester="omega.model",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("MODEL_CALL", "model.complete"),
+            risk_level=RiskLevel.R1,
+            reversibility=Reversibility.REVERSIBLE,
+        ))
         provider=self.provider or "openai-codex"
         model=self.model or "gpt-5.6-luna"
         argv=[self.hermes_bin,"chat","--query-file","-","-Q","--provider",provider,"--model",model,"--toolsets","safe","--ignore-rules","--max-turns","1","--reasoning","minimal","--source","omega-runtime-model","--in",os.path.dirname(self.runtime.db_path)]

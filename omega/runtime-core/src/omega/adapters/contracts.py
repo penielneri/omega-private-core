@@ -44,6 +44,6 @@ class WorkflowAdapter(AdapterBase):
     def start(self, **kwargs): raise NotImplementedError
     def signal(self, **kwargs): raise NotImplementedError
     def status(self, **kwargs): raise NotImplementedError
-    def cancel(self, **kwargs): raise NotImplementedError
+    def cancel(self, mission_id: str, reason: str = "cancelled", **kwargs): raise NotImplementedError
     def resume(self, **kwargs): raise NotImplementedError
 class NotificationAdapter(AdapterBase): pass

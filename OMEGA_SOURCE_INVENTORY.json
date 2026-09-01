@@ -10,10 +10,10 @@
     "EXCLUDE_SECRET": 0,
     "EXCLUDE_TEMPORARY": 0,
     "REVIEW_REQUIRED": 0,
-    "SAFE_TO_COPY": 195,
+    "SAFE_TO_COPY": 208,
     "SANITIZE_BEFORE_COPY": 0
   },
-  "coverage_scope": "portable repository files; evolving sync metadata, receipts, and failure receipts are intentionally outside this closed source set",
+  "coverage_scope": "portable repository files, including omega/safety, runtime safety code, schemas, tests, and docs/safety; sync metadata/receipts/failure receipts and source/runtime-core host-only files remain outside this closed source set",
   "entries": [
     {
       "classification": "SAFE_TO_COPY",
@@ -42,14 +42,14 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "ARCHITECTURE.md",
-      "sha256": "12d0467faf47af88538672f2ad8b1c2f6aa13b5d28b605ac662b58493b2b09e0",
-      "size": 3267
+      "sha256": "9241c176af8fae86e9915ef43547b3965b4cb2df477c115c05b0814b403a21c6",
+      "size": 6318
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "CHANGELOG.md",
-      "sha256": "c5eb645bfd496f9cb490f7ebbbdb53a1e715456948aa42f46be56ead43acd817",
-      "size": 3126
+      "sha256": "14147be42cb7e3d3abc1e429a4f7bc3f127ac9fda60f5e5e9725e39dfca733ac",
+      "size": 5152
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -60,32 +60,26 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "GOVERNANCE.md",
-      "sha256": "bb8dd93f25dc5d103627e11865ed291217438f973ee67de6188d1fc6f445727a",
-      "size": 1654
-    },
-    {
-      "classification": "SAFE_TO_COPY",
-      "relative_path": "OMEGA_VERSION",
-      "sha256": "1f930dd1f133c1f97a94fe3acb8db34372cf4c01ffdb2b3ff4ca72f9494121e9",
-      "size": 6
+      "sha256": "e018fe9b410b2bcf963c2dda8926318567851f7c1b3f130667f39a8df37f89a0",
+      "size": 2892
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "PRIVACY.md",
-      "sha256": "69ae08f71ce9ca90daa4e7f51e9d41e32642c320968549b30e820bce7b3c6ec3",
-      "size": 945
+      "sha256": "363ca713c4b4a15fe87e68ff5564d2b693e9216be096cca462d8fae4501e9a26",
+      "size": 1424
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "README.md",
-      "sha256": "ac1544696637895010b26dac676d004bc02967703b65cc92ea9bf9c9dcf3bb35",
-      "size": 9639
+      "sha256": "9136e5da62bad1592a6ea87820da58664921453df65d35efdbc878872ece4385",
+      "size": 11558
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "SECURITY.md",
-      "sha256": "f3138c4491cd794a7c5e52b9124e883d65bb027b6dfbee9a4d944a3dfed6b7c2",
-      "size": 1865
+      "sha256": "f779c08e7bb8daf0485f5c20822b92f399b8e657da34c770310515c5a9f1b983",
+      "size": 2942
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -180,8 +174,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/EVOLUTION_LEDGER.jsonl",
-      "sha256": "28c210c7cd8f7f01464c48d955a023880eb7e7b74772e49eb3472b0134dd1404",
-      "size": 1829
+      "sha256": "109a7d214cd2a69bd5795b7978ca7736e2cf0600b6c8fe0c4df47b9f83db14e5",
+      "size": 2246
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -194,6 +188,12 @@
       "relative_path": "docs/evolution/OMEGA-EVO-20260831-001.md",
       "sha256": "7fdb70b94e9d9a29268262f2c0e48b41478b0585695939dcb3642eee0d185654",
       "size": 3735
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/evolution/OMEGA-EVO-20260901-001.md",
+      "sha256": "5e21a11c11dc4530e9b351cfc8af2aaf4ddd606a6d007634b2b4764fa15ccc01",
+      "size": 5669
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -242,6 +242,24 @@
       "relative_path": "docs/runtime-core/state-machine.md",
       "sha256": "f514e7749ae8e4e380d643bc9ebc0178dcdd598b906da549a37790c7d5e7d8c7",
       "size": 900
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/safety/THREE_LAWS_ARCHITECTURE.md",
+      "sha256": "548f2aa7f94d3f590550b89cce0224098e6c1ce718a677487e7b7b44d6f533ef",
+      "size": 3348
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/safety/THREE_LAWS_REVIEW.md",
+      "sha256": "65024f22025dec5cf641ee9a858ec75321f864fae7b99d29e1803ab5ea2dcec2",
+      "size": 1141
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/safety/THREE_LAWS_VALIDATION.md",
+      "sha256": "2464d629138089073f37b0b4b08bc67e0430fdd27cca94063a5eefdf542c4adc",
+      "size": 3090
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -798,8 +816,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/__init__.py",
-      "sha256": "fef4919a40b7362883180caed4449373955d432b00b0615045d3af4a4ed240f5",
-      "size": 179
+      "sha256": "3abcea9fa3db1a91fffe797e3b289a95c9347cd1c228b2ab4ddf6e9fa743ce9c",
+      "size": 307
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -816,14 +834,14 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/agent_reach.py",
-      "sha256": "6552d6b5ada47de15397befa9618c4aa65d3128ce71fe4376667bbe9e9b0f4f9",
-      "size": 22062
+      "sha256": "20080d5b7d54beceaf09170ce9e88c8dbe3c1ae14724b1058a65a0320cf22142",
+      "size": 22588
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/agents.py",
-      "sha256": "5229c9de1360a6dea143bc6349ac050ecbb62c093edc76dbd26db28d987b3fe7",
-      "size": 3654
+      "sha256": "2ca4aa9a539a106a8083a67c123e1e8524959482b6a4cf73320d68a7381c7f84",
+      "size": 4404
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -834,44 +852,44 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/contracts.py",
-      "sha256": "3f133e4871430690c9d378d2245156e725b955b0e2dd84c89008ca2ff9bb9300",
-      "size": 2729
+      "sha256": "96fe8e3d4e9db5c8ca286784f3ae62c60f5b491fa02eb060946a39fba5bf1c9c",
+      "size": 2773
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/cron.py",
-      "sha256": "25ab1f3f4ae85d0a6aab124dd6a0196aad2347f171ac1dd1ccb5b11e10af666f",
-      "size": 6764
+      "sha256": "b97c82a13a8a21faaee745c82d56ad9aee444a5e76e0c35945744be6248cfb6d",
+      "size": 8933
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/evaluation.py",
-      "sha256": "63f4148dd9b74e393a4c0d65c8d74c88a21e89baa9ff2a8fc9370d9a6e10c43d",
-      "size": 2084
+      "sha256": "330c23c00e915d2ac43aa95d68edf7866210cb8bd353d8ad64c64620aeae767b",
+      "size": 2484
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/federation.py",
-      "sha256": "7050eb8847b08a55c09a4787dc514ec69aea6127fcea7c9e17c4a058925b1ffc",
-      "size": 9747
+      "sha256": "04d5742c21e96d9005f3848813192b5b95d48a70b5d74b77235880f465d76a7d",
+      "size": 10626
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/memory.py",
-      "sha256": "5a1ae53f32860a76aeace9550cafa2de1feb0a08318f408d2b7cdf52cc3bcc91",
-      "size": 12149
+      "sha256": "80f3acd0f03e3edfbde948d96dd50017a7a0b7bd648fd23f0c1b7c59f1f00fde",
+      "size": 14976
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/model.py",
-      "sha256": "cc887e12aea7f78f2ae9265f5ce05f2bd054c46d82db84a5d31b55320535ee13",
-      "size": 7070
+      "sha256": "647c8344cb5b1526fd15becc29daa4782fa83a039d4a45f0a64a7062dbece69b",
+      "size": 7592
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/notification.py",
-      "sha256": "52ac79171ab5731ead243c9c3d65ef00f98810b9a896fedc5bcfea14ed698f11",
-      "size": 3067
+      "sha256": "ae86c2ea4082441704c2904324c6ece9f4dfa078953c578d4bac0f86793b6821",
+      "size": 3591
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -894,14 +912,14 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/tool.py",
-      "sha256": "1886fdae342a0dcd4824357486aaf10b3554a03e94879a47ebddd6422ade0c45",
-      "size": 2022
+      "sha256": "68216965d7449e818b4fb19a71d382caf219fa992d9e14c0254ebf1554ce5575",
+      "size": 2643
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/adapters/workflow.py",
-      "sha256": "11d56af95c2601104247e1ce3fdc2b86d46ab7fb46e060d81ff3122c35f35772",
-      "size": 1493
+      "sha256": "4ccb94fb52af064f1fd0eaf3f27ca40b6ffda31acdf0853875a8b3d2028e4bf0",
+      "size": 2128
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -912,8 +930,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/effects.py",
-      "sha256": "fad2d41c0dee9f46bb5b06ae6419f7ef825f76c3066b9d6b07987eac547226b9",
-      "size": 4409
+      "sha256": "6f0e15a00a77f731616802adbbdc60a00d1e7c687fad4fea8101087ce0b1c18d",
+      "size": 5531
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -942,8 +960,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/orchestrator.py",
-      "sha256": "75796f43309c0c899620c31e038ab23ff5820bedb99471779a448d59d2094da4",
-      "size": 7838
+      "sha256": "a38308fb197915b000abbb0557f9cccbd844b02b2bce9f92302ec8419115cdb7",
+      "size": 10193
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -972,8 +990,20 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/runtime.py",
-      "sha256": "59e1b0d0679e6b4c1b859e3775686e1e23c8a3559bfa8eb2fb4087ae2e4dd512",
-      "size": 6978
+      "sha256": "225c10ab80ef564c640fe642b1ccd20ce0408c403f83f6f6f9fea43a66bbb9bb",
+      "size": 9998
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "omega/runtime-core/src/omega/safety/__init__.py",
+      "sha256": "e01ea1e55b0a8c7d9c2647b4764da0bf7af207757f6dacb3b6ea6f4eafc2fee2",
+      "size": 700
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "omega/runtime-core/src/omega/safety/three_laws.py",
+      "sha256": "9637a85b0a36cebd4bb6702699bc116730a9bce7cc95d8b14276904ee3462463",
+      "size": 46189
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -984,14 +1014,38 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "omega/runtime-core/src/omega/state.py",
-      "sha256": "7e16e8ed115f3c8496ba6f73a6a8f15448ec80dc3795f0cb0fc3e7af1b1fba08",
-      "size": 2968
+      "sha256": "5ffbd846566f1c4c7dbacb899167e9bbddbbf0fe93867b2e5693fb79b52f6f9b",
+      "size": 3034
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "omega/safety/THREE_LAWS_POLICY.md",
+      "sha256": "5edbfa0dd71a0cc01c143548ae30d9305bac4985e9188671d8a9c00dc4454e23",
+      "size": 4127
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "omega/safety/three_laws_policy.json",
+      "sha256": "8bf565b77e079dd64577b104136b932954dc7d19607d2c1f73acb3b3803575ba",
+      "size": 2230
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "pyproject.toml",
       "sha256": "903782de3451f8bbdb3d1470d4bbdbbc6b26e0810549330bc6ac83a8bca138eb",
       "size": 546
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "schemas/omega_safety_event.schema.json",
+      "sha256": "55f08382187c2eae730d002020689f55095b07cf2e587edf6dc373f0110f0e20",
+      "size": 1410
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "schemas/omega_safety_incident.schema.json",
+      "sha256": "5d0e87b9fa086128e440a2300ec6947d6632f120895a217a26513959877e52e0",
+      "size": 1322
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1002,8 +1056,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "schemas/runtime-core/global-state.schema.json",
-      "sha256": "5e477a87bcba2b4eff03302db97cbdd1d81a240010a190f272c61e2aeccb5516",
-      "size": 803
+      "sha256": "59c169246fa5d313f18cbb6efdd962c42bd2047c4d7f1d416073de267dfa4148",
+      "size": 839
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1016,6 +1070,12 @@
       "relative_path": "schemas/runtime-core/task.schema.json",
       "sha256": "d93d853ba755481d7218c5c5fc9568a7a3683396a9c5c6fad5220a701f5b901c",
       "size": 540
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "schemas/three_laws_decision.schema.json",
+      "sha256": "2d7f92cf520377e3d8a09d5a3bbb75bd563747c1c8c60223d9264a3bdaf45ef9",
+      "size": 2260
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1158,8 +1218,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "tests/runtime-core/test_evolution_20260831.py",
-      "sha256": "a35a0bc53896a0b4eeeb53ddc21c4e6229ab47f9a0e08ac168070c7a24d30221",
-      "size": 3706
+      "sha256": "aab71a7bf4d1ec4994c3474b05e4450eae7d95f187cf0b44f07b1582abfb30c2",
+      "size": 3800
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1170,8 +1230,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "tests/runtime-core/test_runtime_core.py",
-      "sha256": "3bde3e27b3880aeaf01c76022015d1e78cc46a202213541b0a0646231cd30b31",
-      "size": 12050
+      "sha256": "e36de2106d3176d2962b694303d3d2a568cade2635f4975f3362bc769e56473c",
+      "size": 12073
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1181,37 +1241,27 @@
     },
     {
       "classification": "SAFE_TO_COPY",
+      "relative_path": "tests/three_laws/test_contracts.py",
+      "sha256": "87da1007123f162fd4517ab0222cbedb43df88b38ed7d80fee42eb1135f83967",
+      "size": 3923
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "tests/three_laws/test_runtime_integration.py",
+      "sha256": "e1f439ca326f510a89c6703a8f0edd474c8d381fb5f06cab47b9f15a9aec68bd",
+      "size": 16798
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "tests/three_laws/test_three_laws.py",
+      "sha256": "99ec983afacbc591d86ea52ab460bec6affceb3a6ca767dd4b863594c344112a",
+      "size": 18538
+    },
+    {
+      "classification": "SAFE_TO_COPY",
       "relative_path": "uv.lock",
       "sha256": "118b92f56da4536cc0164145e1a51587cea583547cad5ebc5e5bdb37b82f2344",
       "size": 4698
     }
-  ],
-  "excluded_policy_classes": [
-    "personal data",
-    "secrets and credentials",
-    "private memory",
-    "databases and vector stores",
-    "logs and caches",
-    "runtime artifacts and generated reports",
-    "sync receipts and evolving manifests"
-  ],
-  "generated_at": "2026-08-31T21:09:36Z",
-  "inventory_version": "2.0",
-  "non_claims": [
-    "Inventory coverage is file-level and does not prove runtime activation or production behavior.",
-    "SHA-256 values identify repository bytes and are not secrets."
-  ],
-  "policy": "Only SAFE_TO_COPY repository source, tests, generic integrations, documentation, and templates are inventoried; runtime/private state is excluded by path and class.",
-  "roots": [
-    ".github",
-    "agents",
-    "docs",
-    "experiments",
-    "integrations",
-    "omega",
-    "schemas",
-    "scripts",
-    "tests"
-  ],
-  "source_system": "OMEGA sanitized private mirror"
+  ]
 }

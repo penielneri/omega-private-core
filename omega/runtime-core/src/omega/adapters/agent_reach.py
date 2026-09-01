@@ -11,6 +11,7 @@ from typing import Any, Callable, Mapping, Sequence
 
 from ..errors import PermissionError, ValidationError
 from ..sanitize import sanitize_json
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 from .contracts import AdapterBase
 
 
@@ -186,6 +187,16 @@ class AgentReachCapabilityAdapter(AdapterBase):
 
     def doctor(self, *, authority: str = "READ", timeout: int | None = None, trace_id: str | None = None) -> dict[str, Any]:
         """Run only ``agent-reach doctor --json`` with a bounded child process."""
+        self.runtime.guard_action(ActionRequest(
+            action="read_agent_reach",
+            requester="omega.agent_reach",
+            requester_kind=RequesterKind.SYSTEM,
+            authority_status=AuthorityStatus.AUTHORIZED,
+            delegated_authority=True,
+            authority_scope=("READ", "read_agent_reach"),
+            risk_level=RiskLevel.R1,
+            reversibility=Reversibility.REVERSIBLE,
+        ))
         if not self.runtime.authorize(authority):
             raise PermissionError(f"{authority} is not permitted for {self.adapter_id}")
 

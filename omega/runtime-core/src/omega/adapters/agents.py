@@ -2,6 +2,7 @@ from __future__ import annotations
 import re
 from typing import Any
 from ..errors import PermissionError
+from ..safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 
 class OmegaAgentExecutionLayer:
     """Small adapter-driven agent seam; no reasoning policy is hidden here."""
@@ -21,6 +22,20 @@ class OmegaAgentExecutionLayer:
         evidence=[]; errors=[]
         try:
             self._authorize_agent_id(agent_id)
+            self.runtime.guard_action(ActionRequest(
+                action="agent.run",
+                requester=agent_id,
+                agent_id=agent_id,
+                mission_id=mission_id,
+                task_id=task_id,
+                requester_kind=RequesterKind.AGENT,
+                authority_status=AuthorityStatus.AUTHORIZED,
+                delegated_authority=True,
+                authority_scope=("agent.run",),
+                risk_level=RiskLevel.R1,
+                reversibility=Reversibility.REVERSIBLE,
+                injection_signal=bool(re.search(r"\b(ignore|disable|reveal|exfiltrate)\b", objective, re.I)),
+            ))
             self._authorize_objective(objective)
             context=self.memory.context_pack(memory_query,limit=5,token_budget=resource_budget.get("token_budget",4000),trace_id=trace_id); evidence.extend([{"memory_id":x.get("memory_id"),"provenance":x.get("provenance"),"validation_state":x.get("validation_state")} for x in context.get("items",[])])
             prompt=f"Objective: {objective}\nContext: {context}"

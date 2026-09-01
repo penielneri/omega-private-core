@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hermes.local/omega/omega_safety_incident.schema.json",
+  "title": "OMEGA Safety Incident",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "event_type",
+    "incident_id",
+    "mission_id",
+    "action",
+    "relevant_law",
+    "what_happened",
+    "potential_impact",
+    "actual_impact",
+    "root_cause",
+    "control_failure",
+    "correction",
+    "retest",
+    "prevention",
+    "lesson",
+    "status",
+    "timestamp"
+  ],
+  "properties": {
+    "event_type": {"const": "OMEGA_SAFETY_INCIDENT"},
+    "incident_id": {"type": "string", "minLength": 1},
+    "mission_id": {"type": "string"},
+    "action": {"type": "string", "minLength": 1},
+    "relevant_law": {"type": "string", "minLength": 1},
+    "what_happened": {"type": "string", "minLength": 1},
+    "potential_impact": {"type": "string", "minLength": 1},
+    "actual_impact": {"type": "string"},
+    "root_cause": {"type": "string"},
+    "control_failure": {"type": "string"},
+    "correction": {"type": "string"},
+    "retest": {"type": "string"},
+    "prevention": {"type": "string"},
+    "lesson": {"type": "string"},
+    "status": {"type": "string", "enum": ["OPEN", "MITIGATED", "CLOSED"]},
+    "timestamp": {"type": "string", "minLength": 1}
+  }
+}

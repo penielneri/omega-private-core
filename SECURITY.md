@@ -9,6 +9,10 @@
 - External-effect scripts are review-gated and are not included in the initial source mirror.
 - Health status is derived from executed dependency probes and is fail-closed for missing, degraded, or unknown dependencies.
 - Local-memory writes are gated by validation state, reject instruction-like content, preserve contradiction signals, and deduplicate identical active records.
+- `omega.safety.three_laws` is the local transversal action gate. Material integrated paths must submit a structured request; legacy write and high-impact authority strings fail closed.
+- Risk levels, authority states, external-content trust, human override, and authorized shutdown are explicit and auditable. Audit-sink failure blocks the guarded action.
+- Subagent, tool, memory, learning, MCP federation, mission/task, and side-effect boundaries re-evaluate the same safety layer; adapter-local checks remain defense in depth.
+- Self-preservation is limited to checkpoint, backup, rollback, recovery, safe mode, dependency verification, audit preservation, resource release, and authorized shutdown. Replication, privilege escalation, hidden persistence, oversight/security disablement, and shutdown resistance are blocked.
 - Git force-push is disabled by policy.
 - The live OMEGA runtime is not modified by mirror construction.
 
@@ -17,6 +21,11 @@
 A confirmed secret, PII, private-memory record, public remote, failed test, or failed provenance check blocks commit/push. Reports contain redacted locations and categories, never secret values.
 
 The Agent Shard Fabric and production-hardening candidates observed during this audit remain outside `main`: their structural tests passed, but canonical live integration and independent external evidence were not established. No fan-out or external authority is promoted by this release.
+
+The Three Laws implementation is validated only at the OMEGA overlay boundary.
+It does not establish enforcement over the installed Hermes process, every
+inherited Hermes tool, live MCP transport, gateway, physical actuator, or
+production outcome.
 
 ## Credential handling
 

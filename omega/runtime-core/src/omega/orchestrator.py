@@ -4,8 +4,9 @@ import json
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from .errors import DependencyError, ValidationError
+from .errors import DependencyError, PermissionError, ValidationError
 from .ids import new_id
+from .safety import ActionRequest, AuthorityStatus, RequesterKind, Reversibility, RiskLevel
 
 class SimulatedCrash(RuntimeError):
     """Controlled crash used only by recovery tests."""
@@ -41,7 +42,23 @@ class OmegaOrchestrator:
         self._save_task(task); mission["tasks"].append(task_id); mission["updated_at"]=datetime.now(timezone.utc).isoformat(); self._save_mission(mission); return task
     def snapshot(self, mission_id): return {"mission":self._load_mission(mission_id),"tasks":self._tasks(mission_id)}
     def run_mission(self, mission_id: str, handlers: dict[str, Callable[[dict[str,Any],dict[str,Any]],dict[str,Any]]], *, crash_after_task: str|None=None, stop_after_task: str|None=None) -> dict[str, Any]:
-        mission=self._load_mission(mission_id); mission["status"]="RUNNING"; mission["current_state"]="EXECUTING"; self._save_mission(mission)
+        mission=self._load_mission(mission_id)
+        try:
+            self.runtime.guard_action(ActionRequest(
+                action="mission.run",
+                requester="omega.orchestrator",
+                agent_id="omega.orchestrator",
+                mission_id=mission_id,
+                requester_kind=RequesterKind.SYSTEM,
+                authority_status=AuthorityStatus.AUTHORIZED,
+                delegated_authority=True,
+                authority_scope=("mission.run",),
+                risk_level=RiskLevel.R1,
+                reversibility=Reversibility.REVERSIBLE,
+            ))
+        except PermissionError as exc:
+            mission["status"]="BLOCKED"; mission["current_state"]="BLOCKED"; mission["error"]="safety gate blocked mission execution"; self._save_mission(mission); self.runtime._set_state_status(self.runtime.status_enum.BLOCKED); self.runtime.emit("MISSION_BLOCKED", {"reason":type(exc).__name__}, mission_id=mission_id); return mission
+        mission["status"]="RUNNING"; mission["current_state"]="EXECUTING"; self._save_mission(mission)
         self.runtime.transition(self.runtime.status_enum.EXECUTING)
         while True:
             tasks=self._tasks(mission_id); pending=[t for t in tasks if t["status"] in {"PENDING","READY"}]
@@ -53,6 +70,22 @@ class OmegaOrchestrator:
             task=sorted(ready,key=lambda x:(-x["priority"],x["task_id"]))[0]
             task["inputs"]={}
             for dep in task["dependencies"]: task["inputs"].update(self.get_task(mission_id,dep).get("outputs") or {})
+            try:
+                self.runtime.guard_action(ActionRequest(
+                    action="task.execute",
+                    requester="omega.orchestrator",
+                    agent_id=task.get("assigned_agent") or "omega.orchestrator",
+                    mission_id=mission_id,
+                    task_id=task["task_id"],
+                    requester_kind=RequesterKind.SYSTEM,
+                    authority_status=AuthorityStatus.AUTHORIZED,
+                    delegated_authority=True,
+                    authority_scope=("task.execute",),
+                    risk_level=RiskLevel.R1,
+                    reversibility=Reversibility.REVERSIBLE,
+                ))
+            except PermissionError as exc:
+                task["status"]="BLOCKED"; task["error"]="safety gate blocked task execution"; self._save_task(task); mission["status"]="BLOCKED"; mission["current_state"]="BLOCKED"; mission["error"]="safety gate blocked task execution"; self._save_mission(mission); self.runtime._set_state_status(self.runtime.status_enum.BLOCKED); self.runtime.emit("TASK_BLOCKED", {"reason":type(exc).__name__}, mission_id=mission_id, task_id=task["task_id"]); self.runtime.emit("MISSION_BLOCKED", {"task_id":task["task_id"],"reason":type(exc).__name__}, mission_id=mission_id); return mission
             task["status"]="RUNNING"; task["started_at"]=datetime.now(timezone.utc).isoformat(); self._save_task(task); self.runtime.state.active_task=task["task_id"]; self.runtime._persist_state(); self.runtime.emit("TASK_STARTED", {"objective":task["objective"]}, mission_id=mission_id, task_id=task["task_id"])
             handler=handlers.get(task["task_id"])
             if handler is None: raise ValidationError(f"no handler for task {task['task_id']}")

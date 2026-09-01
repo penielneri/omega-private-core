@@ -1,0 +1,11 @@
+{
+  "failure_id": "FAIL-OTLSS-REVIEW-20260901-001",
+  "evolution_id": "OMEGA-EVO-20260901-001",
+  "stage": "INDEPENDENT_REVIEW",
+  "error_class": "DELEGATED_REVIEW_NO_STRUCTURED_RESULT",
+  "description": "Two broad read-only delegated reviews were stopped after exceeding the bounded review time without emitting the required JSON result. A separate compact independent invariant review completed with PASS and zero security or logic findings.",
+  "retryable": false,
+  "remediation": "Count only the compact correlated review as independent local evidence; keep native Iris/Sentinela and full source-diverse review as unvalidated limitations; retain non-blocking follow-up suggestions.",
+  "status": "RECORDED_NOT_RELEASE_BLOCKING",
+  "raw_values_recorded": false
+}
