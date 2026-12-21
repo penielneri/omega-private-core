@@ -1,7 +1,7 @@
 {
   "repository": "penielneri/omega-private-core",
-  "visibility": "private",
-  "private": true,
+  "visibility": "public",
+  "private": false,
   "publication_lock": true,
   "source_runtime": "external-live-runtime-not-in-repo",
   "local_version": "0.3.0",
@@ -18,5 +18,7 @@
   "latest_evolution_commit": "b26d5384dcd2fe9c7f8a4bb14bbb56f99edce659",
   "remote_merge_commit": "a0b5418c4bcfade97b2b2454f0a24b55f66bcd2e",
   "receipt_commit": null,
-  "sync_status": "SYNCED"
+  "sync_status": "BLOCKED_PUBLIC_DESTINATION",
+  "scope": "Private sync policy for the public distribution. Commit and validation fields refer to the last private sync.",
+  "last_private_sync_receipt": "docs/evolution/receipts/SYNC_RECEIPT_OMEGA-EVO-20260901-001.json"
 }

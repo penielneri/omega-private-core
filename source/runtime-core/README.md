@@ -1,5 +1,7 @@
 # HERMES Omega Runtime Core
 
+> Historical layout from the original environment. In this repository, use the [current source](../../omega/runtime-core/src/omega/) and [test instructions](../../docs/testes.md).
+
 HOREP-CORE-001 is a local, reversible Python standard-library overlay that provides the smallest executable runtime foundation for HERMES Omega.
 
 ## Scope
@@ -24,7 +26,7 @@ The active integration is deliberately split at boundaries: Omega owns the imple
 
 The core overlay is not a replacement for the live Hermes process. The read-only MCP and observer plugin are active through their documented boundaries; the core test itself does not invoke model, Telegram, CRON, Phoenix, Temporal, or external writes.
 
-## Run
+## Historical commands for the original directory layout
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_*.py' -v

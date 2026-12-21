@@ -1,8 +1,16 @@
 # Security Policy
 
+## Reporting a concern
+
+Keep sensitive details out of public issues, pull requests and test logs. Use private vulnerability reporting on GitHub if enabled, or an established private channel with the maintainer. Share a minimal reproduction with synthetic data and the affected version. Never include a working credential or a copy of an operational database.
+
+## Scope
+
+Public review covers the versioned source and synthetic examples. The original private synchronization controls remain in place to keep host data out of this distribution. Historical receipts describe the repository at the time of each check.
+
 ## Controls
 
-- `PUBLICATION_LOCK` is always true and remote visibility must be verified as private before sync.
+- The private sync helper requires `PUBLICATION_LOCK` and a verified private destination. It refuses public destinations. Use the [contribution process](CONTRIBUTING.md) for reviewed source changes.
 - Secrets, credentials, private keys, high-entropy candidates, and credential assignments are scanned before staging and push.
 - PII and private-memory scans are separate gates.
 - Runtime databases, logs, caches, memory stores, and generated artifacts are excluded.

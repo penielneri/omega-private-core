@@ -10,10 +10,10 @@
     "EXCLUDE_SECRET": 0,
     "EXCLUDE_TEMPORARY": 0,
     "REVIEW_REQUIRED": 0,
-    "SAFE_TO_COPY": 208,
+    "SAFE_TO_COPY": 212,
     "SANITIZE_BEFORE_COPY": 0
   },
-  "coverage_scope": "portable repository files, including omega/safety, runtime safety code, schemas, tests, and docs/safety; sync metadata/receipts/failure receipts and source/runtime-core host-only files remain outside this closed source set",
+  "coverage_scope": "Portable repository files, including code, tests, schemas and documentation. Excludes the inventory itself, root version and sync records, historical JSON in docs/evolution/{changesets,receipts,failures} and original source/runtime-core host notes.",
   "entries": [
     {
       "classification": "SAFE_TO_COPY",
@@ -42,8 +42,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "ARCHITECTURE.md",
-      "sha256": "9241c176af8fae86e9915ef43547b3965b4cb2df477c115c05b0814b403a21c6",
-      "size": 6318
+      "sha256": "be49656c341c3fa8d2948ecc26979c50a4a86fbe9273aa59faa879cea4622c21",
+      "size": 6631
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -54,14 +54,14 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "CONTRIBUTING.md",
-      "sha256": "3ab643a7be164b4d062befa52c20cc6d27aecaae9f9b650def563e6a99aa642a",
-      "size": 779
+      "sha256": "5a1d528e59c5d61cb10d29a4fd5fd3875650d55b7a74d4c5eab9b5ceb609c998",
+      "size": 1810
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "GOVERNANCE.md",
-      "sha256": "e018fe9b410b2bcf963c2dda8926318567851f7c1b3f130667f39a8df37f89a0",
-      "size": 2892
+      "sha256": "c3d133f0b58a2cef1074d74c9ad8a6c23914f1e740c47a5480b33de926639721",
+      "size": 3302
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -71,15 +71,21 @@
     },
     {
       "classification": "SAFE_TO_COPY",
+      "relative_path": "README.en.md",
+      "sha256": "22f685c56c26d0a10fdc3ce254ee9ebbd2ac218b5ee714dc9ca700b134b4fbf5",
+      "size": 3428
+    },
+    {
+      "classification": "SAFE_TO_COPY",
       "relative_path": "README.md",
-      "sha256": "ff8b114d764ddc6b9b8655a7d397d991df06d01c8468cb1184d7d922f52d956e",
-      "size": 11596
+      "sha256": "4d865e1d0165fd426c658e377ab14ccb6c999ff87c53737bc3ff913ca84109b4",
+      "size": 4665
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "SECURITY.md",
-      "sha256": "f779c08e7bb8daf0485f5c20822b92f399b8e657da34c770310515c5a9f1b983",
-      "size": 2942
+      "sha256": "4507660dfb6ee2ebdf8f511d99c905baae39a38fe08b79527616c406b8fa3f29",
+      "size": 3656
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -155,15 +161,21 @@
     },
     {
       "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/README.md",
+      "sha256": "b27f7b7dee096190be8a4751118c9a36d0813ba41f05247e147cf9d7c94c9457",
+      "size": 2969
+    },
+    {
+      "classification": "SAFE_TO_COPY",
       "relative_path": "docs/SOURCE_MIRROR.md",
-      "sha256": "55cf7dde7687356fcd776362e8f0f280f45a2b11aca33f5d3b1bcfe46c487c3b",
-      "size": 563
+      "sha256": "0650228eaef834d1449e5a776fc4934d7977c1faf536ae196a35003d6abe584a",
+      "size": 1226
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/assets/omega-logo.svg",
-      "sha256": "704827ca3ceeeded617ca7cb70970e410d69873941b31dc3efebf7c518c6e8fc",
-      "size": 2085
+      "sha256": "68981f747eed8d6cc5b1c69a64fec5f5418a611f625605fe20b2a32568ea9f30",
+      "size": 2047
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -192,14 +204,20 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/OMEGA-EVO-20260901-001.md",
-      "sha256": "eedbda94a84b0f22dab4c5c92de4e3fd6ba6812b06a415200bf8aa8801d356c1",
-      "size": 6307
+      "sha256": "54e6f0002363e99890557a69c01497d1a854c6d531f88cd2b9ab10e17f5cc087",
+      "size": 6346
     },
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "docs/evolution/README.md",
-      "sha256": "b476b3569c9d5231e37ade5f83278060cebac022d6a750152d49c7943e9ac5d9",
-      "size": 150
+      "sha256": "0836f7c34b708893cdadff9cc8ca9e591bc66955dad7124b7b7785d4c147f266",
+      "size": 2627
+    },
+    {
+      "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/primeira-missao.md",
+      "sha256": "ed42b6b2d0de019e0b44f6fa6e900d22ada94dafb8f371a87e389575481db867",
+      "size": 3340
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -263,6 +281,12 @@
     },
     {
       "classification": "SAFE_TO_COPY",
+      "relative_path": "docs/testes.md",
+      "sha256": "51cb99b8eea800db8a7b265ae042413db325d07b3f6262b24065d0b58e784e78",
+      "size": 3004
+    },
+    {
+      "classification": "SAFE_TO_COPY",
       "relative_path": "experiments/audit-core/.gitignore",
       "sha256": "6d822900828917105bcaa238fdf143e9488e21be20a49dbc2dd308ff9bafa2fc",
       "size": 76
@@ -276,8 +300,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "experiments/audit-core/README.md",
-      "sha256": "4ee5359e8f50e712940e32f1cbbc4e173b78d9ed943953f3de4848cc638bca3d",
-      "size": 760
+      "sha256": "8d2b0617a93f1dcf8f4adbad23837950384c37b5d94bf6d38ae65e33c40c5834",
+      "size": 1302
     },
     {
       "classification": "SAFE_TO_COPY",
@@ -1032,8 +1056,8 @@
     {
       "classification": "SAFE_TO_COPY",
       "relative_path": "pyproject.toml",
-      "sha256": "a12e80514c99a18436d36e2e90642fff6a1abb9406d3ced1185453cca1b22f54",
-      "size": 546
+      "sha256": "072fbd5f33f044506e05234009d1b938b19ce2cf3ebb64a7bf63e13ee1ebb153",
+      "size": 568
     },
     {
       "classification": "SAFE_TO_COPY",

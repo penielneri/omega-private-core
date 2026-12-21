@@ -1,5 +1,9 @@
 # OMEGA Architecture
 
+[Documentation](docs/README.md) · [First mission](docs/primeira-missao.md) · [Validation](docs/testes.md)
+
+The Python implementation lives in [omega/runtime-core/src/omega](omega/runtime-core/src/omega/). The [source notes](docs/SOURCE_MIRROR.md) describe the original deployment context and historical paths.
+
 ## Runtime boundary
 
 The discovered OMEGA implementation is a reversible Python standard-library/SQLite overlay. The installed Hermes runtime remains outside this repository. The mirror contains sanitized source, schemas, tests, generic integration code, and documentation only.

@@ -4,6 +4,10 @@
 
 The live runtime and this mirror have separate boundaries. Human authorization is required for repository visibility changes, external writes, runtime mutation, credential changes, and promotion of material evolutions.
 
+## Public source and private operations
+
+This distribution retains the original project history. A public source change does not deploy any component or authorize access to the live environment. Historical private sync receipts record the conditions at the time of validation. The private sync helper stays restricted to private destinations. Use the [contribution guide](CONTRIBUTING.md) for source updates.
+
 ## Promotion states
 
 `DETECTED` → `PROPOSED` → `IMPLEMENTED` → `TESTING` → `VALIDATED` → `SANITIZING` → `READY_FOR_SYNC` → `COMMITTED` → `PUSHED` → `POST_PUSH_VALIDATED` → `CLOSED`.

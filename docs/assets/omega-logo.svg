@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title desc">
-  <title id="title">OMEGA Private Core</title>
-  <desc id="desc">A stylized omega symbol inside a dark gradient field, representing a guarded architecture mirror.</desc>
+  <title id="title">OMEGA</title>
+  <desc id="desc">Símbolo do Ômega ao lado do nome do núcleo e das tecnologias Python e SQLite.</desc>
   <defs>
     <linearGradient id="field" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b1220"/>
@@ -22,7 +22,7 @@
   <path d="M72 78c5-22 24-36 45-36 28 0 49 22 49 52 0 29-19 54-49 84-30-30-49-55-49-84 0-6 1-11 4-16" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
   <path d="M86 116l17 22 14-17 14 17 16-22" fill="none" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="214" y="105" fill="#f5f7ff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="8">OMEGA</text>
-  <text x="219" y="143" fill="#9eafd2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="3">PRIVATE CORE · SANITIZED MIRROR</text>
+  <text x="219" y="143" fill="#9eafd2" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" letter-spacing="3">PYTHON · SQLITE · HERMES</text>
   <circle cx="222" cy="174" r="5" fill="#61e7ff"/>
-  <text x="240" y="180" fill="#778bb5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="1.5">EVIDENCE · PRIVACY · REPRODUCIBILITY</text>
+  <text x="240" y="180" fill="#778bb5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="1.5">TAREFAS · MEMÓRIA · RECUPERAÇÃO</text>
 </svg>
